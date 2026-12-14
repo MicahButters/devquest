@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev Quest</title>
+<meta name="description" content="Level-up tracker for learning to make games as a team.">
+<meta name="theme-color" content="#0e2b2a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ecdc,#0e2b2a);--panel:light-dark(#fffaf0,#143836);--ink:light-dark(#1b2a29,#f4ecdc);--mute:light-dark(#5a6563,#a8bcb8);--line:light-dark(#dccfb6,#24504d);--gold:#e8b23a;--hot:#ff6b4a;--hot-ink:light-dark(#c9411f,#ff8a6e);--done:light-dark(#2f8f5b,#5fd49a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.px{font-family:"Pixelify Sans",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);padding:8px 16px;font-weight:800}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--ink);color:var(--bg);padding:28px 0 32px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,7vw,64px);color:var(--gold)}
+.hero p{margin:10px 0 0;max-width:46ch;opacity:.9}
+.card{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;border:3px solid var(--gold)}
+.lvl{display:flex;gap:16px;align-items:center}
+.badge{flex:none;width:84px;height:84px;border-radius:16px;background:var(--gold);color:#1b2a29;display:grid;place-items:center;text-align:center}
+.badge b{font:700 40px/1 "Pixelify Sans",sans-serif;display:block}.badge small{font-size:12px;font-weight:800}
+.rank{font:700 26px/1.1 "Pixelify Sans",sans-serif}
+.bar{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .5s}
+.meta{font-size:14px;color:var(--mute);margin-top:4px}
+.next{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.next div{flex:1 1 220px}.next small{display:block;font-weight:800;color:var(--hot-ink);font-size:13px}
+.go{background:var(--hot);border-color:var(--hot);color:#fff}
+.how{font-size:14px;margin-top:14px;opacity:.85}
+.pathl{font-size:13px;font-weight:800;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mini{min-height:32px;padding:2px 10px;font-size:13px;border-width:1px}
+</style>
+
+<style>
+.gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:20px}
+.gate[hidden]{display:none}
+.gate>div{max-width:440px;text-align:center}
+.gate h1{font-size:56px;color:var(--hot-ink);margin-bottom:14px}
+.gate p{margin:0 0 18px}
+.gate button{min-width:240px}
+</style>
+<div class="gate" id="gate"><div><h1>Dev Quest</h1><p id="gmsg">Loading…</p><button class="go" id="gin" hidden>Sign in with Google</button></div></div>
+<div class="dlg" id="impdlg"><div><h3>Import progress</h3><p>In the Claude version of Dev Quest, press "Copy my progress", then paste the code here.</p><textarea id="impcode" style="width:100%;min-height:90px;font:14px monospace;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px"></textarea><p id="impmsg" class="meta"></p><div class="row"><button class="go" id="impgo">Import</button><button id="impno">Cancel</button></div></div></div>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Dev Quest</h1>
+   <p>Your team's road from zero to making your own 2D and 3D games. Pick your path, then work through each world in order. Tick a task when you've done it, beat the challenge, and level up.</p>
+   <p class="how">How it works: tasks give 10 XP, challenges 40 XP, and the boss at the end of each world gives 100 XP. Finishing a level unlocks the next one.</p>
+  </div>
+  <div class="card" aria-live="polite">
+   <div class="lvl">
+    <div class="badge"><div><small>LEVEL</small><b id="plv">1</b></div></div>
+    <div style="flex:1">
+     <div class="pathl"><span id="ppath"></span> <button id="chg" class="mini">Change path</button></div>
+     <div class="rank" id="prank">Rookie</div>
+     <div class="bar"><i id="pbar"></i></div>
+     <div class="meta" id="pmeta"></div>
+    </div>
+   </div>
+   <div class="next">
+    <div><small>NEXT UP</small><span id="nxt"></span></div>
+    <button class="go" id="nxtgo">Go</button>
+   </div>
+   <div class="meta" id="saved">Loading your progress…</div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button id="inst" style="display:none;flex:1">Install app</button><button id="imp" class="mini">Import progress</button><button id="out" class="mini">Sign out</button></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.team{padding:28px 0 0}
+.team .grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.mate{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
+.mate.me{border-color:var(--gold)}
+.mate .badge{width:60px;height:60px;border-radius:12px}.mate .badge b{font-size:28px}
+.mate h3{font-size:20px}.mate .meta{font-size:13px}
+.choose{padding:32px 0 0}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pick{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:3px solid var(--line);border-top:10px solid var(--c);border-radius:16px;padding:20px}
+.pick:hover,.pick:focus-visible{border-color:var(--ink);border-top-color:var(--c);outline:none}
+.pick h3{font-size:28px;margin-bottom:8px}.pick p{margin:0}
+.pick .meta{margin-top:10px}
+</style>
+<section class="choose wrap" id="choose" hidden>
+ <div class="sec"><h2>Pick your path</h2></div>
+ <p style="margin-top:-6px">Each person on the team picks one. You can change it later and your ticks are kept.</p>
+ <div class="paths">
+  <button class="pick" data-p="dev" style="--c:#2a9d8f"><h3>Game Developer</h3><p>Code, Unity, game design, rigging, animation, 3D, and shipping the game.</p><div class="meta">Best for whoever builds the game itself</div></button>
+  <button class="pick" data-p="art" style="--c:#ff6b4a"><h3>Artist and Composer</h3><p>Concept drawing, pixel art, 3D models and textures, game music and sound effects.</p><div class="meta">Best for whoever makes the art and sound</div></button>
+ </div>
+</section>
+
+<section class="team wrap" id="teamsec" hidden>
+ <div class="sec"><h2>Team</h2></div>
+ <div class="grid" id="team"></div>
+</section>
+
+<style>
+.map{padding:32px 0 8px}
+.sec{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec h2{font-size:clamp(28px,4vw,40px)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:14px 14px 12px;border-radius:14px;background:var(--panel);border:2px solid var(--line);border-top:8px solid var(--c);min-height:150px;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.tile.on{border-color:var(--ink);border-top-color:var(--c);box-shadow:0 6px 0 var(--ink)}
+.tile .n{font:700 14px "Pixelify Sans",sans-serif;color:var(--mute)}
+.tile h3{font-size:22px}
+.tile .st{margin-top:auto;font-size:13px;font-weight:800;display:flex;justify-content:space-between}
+.tile.lock{opacity:.6}.tile.clear .st b{color:var(--done)}
+.tile .bar{height:10px;margin-top:0}.tile .bar i{background:var(--c)}
+</style>
+<section class="map wrap" id="mapsec">
+ <div class="sec"><h2>World map</h2>
+  <div class="legend"><span style="--c:#2a9d8f">Code</span><span style="--c:#ff6b4a">Art</span><span style="--c:#e8b23a">Design</span><span style="--c:#8e6bd8">Sound</span><span style="--c:#3d7bd9">Ship</span></div>
+ </div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<style>
+.world{padding:28px 0 60px}
+.whead{background:var(--panel);border:2px solid var(--line);border-left:10px solid var(--c);border-radius:16px;padding:20px;margin-bottom:18px}
+.whead h2{font-size:clamp(30px,5vw,46px)}
+.whead p{margin:8px 0 0;max-width:70ch}
+.whead .bar i{background:var(--c)}
+.lv{background:var(--panel);border:2px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.lv>header{display:flex;gap:12px;align-items:center;padding:14px 16px;flex-wrap:wrap}
+.lv .num{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font:700 20px "Pixelify Sans",sans-serif;background:var(--c);color:#fff}
+.lv.done .num{background:var(--done)}
+.lv h3{font-size:22px;flex:1 1 200px}
+.tag{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--line)}
+.tag.boss{background:var(--hot);color:#fff}.tag.ok{background:var(--done);color:#fff}
+.lv .body{padding:0 16px 16px}
+.why{margin:0 0 10px;color:var(--mute)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:9px 4px;border-top:1px solid var(--line);cursor:pointer}
+.task input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--done);cursor:pointer}
+.task span{flex:1}.task em{font-style:normal;font-size:13px;font-weight:800;color:var(--mute);flex:none}
+.task.d span{text-decoration:line-through;color:var(--mute)}
+.chal{margin-top:10px;border:2px dashed var(--hot);border-radius:12px;padding:6px 10px;background:light-dark(#fff1ea,#1d3f3c)}
+.chal .task{border:0}
+.chal small{display:block;font-weight:800;color:var(--hot-ink);font-size:13px}
+.res{font-size:14px;margin:10px 0 0;color:var(--mute)}.res b{color:var(--ink)}
+.notes{margin-top:10px}
+.notes summary{cursor:pointer;font-weight:800;font-size:14px;min-height:32px}
+.notes textarea{width:100%;min-height:80px;font:16px/1.4 Nunito,sans-serif;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+.locked .body{display:none}
+.lockbox{padding:0 16px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--mute)}
+.lockbox button{font-size:14px;min-height:40px;padding:6px 12px}
+.worldlock{background:var(--panel);border:2px dashed var(--line);border-radius:16px;padding:18px;margin-bottom:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.worldlock div{flex:1 1 260px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:30px;padding-top:16px;border-top:2px solid var(--line);color:var(--mute);font-size:14px}
+.foot button{font-size:14px}
+</style>
+<section class="world wrap" id="world"></section>
+
+<style>
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 14px 12px 18px;border-radius:14px;display:flex;gap:14px;align-items:center;box-shadow:0 8px 0 var(--gold);transition:transform .3s;z-index:9;max-width:calc(100% - 24px)}
+.toast.show{transform:translate(-50%,0)}
+.toast b{font:700 20px "Pixelify Sans",sans-serif;color:var(--gold);display:block}
+.toast button{background:transparent;color:var(--bg);border-color:var(--bg);font-size:14px;min-height:40px}
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.5);display:none;place-items:center;z-index:10;padding:16px}
+.dlg.show{display:grid}
+.dlg>div{background:var(--panel);border-radius:16px;padding:22px;max-width:420px;border:3px solid var(--hot)}
+.dlg h3{font-size:24px;margin-bottom:8px}
+.dlg .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+</style>
+<div class="toast" id="toast" role="status"><div><b id="tt"></b><span id="ts"></span></div><button id="tundo">Undo</button></div>
+<div class="dlg" id="dlg"><div><h3>Start over?</h3><p>This clears every tick and note. You can't undo it.</p><div class="row"><button class="go" id="dyes">Yes, reset everything</button><button id="dno">Keep my progress</button></div></div></div>
+
+<script type="module">
+{
+const C={code:'#2a9d8f',art:'#ff6b4a',design:'#e8b23a',sound:'#8e6bd8',ship:'#3d7bd9'};
+// [key, name, track, about, required worlds, levels: [name, why, tasks, challenge, where to learn]]
+const RAW=[
+['setup','Base Camp','code','Get your tools installed and learn to save your work safely. Everything else builds on this.',[],[
+ ['Install your tools','You need these before you can make anything.',['Install Unity Hub','Install the newest Unity LTS version with Windows Build Support','Install Visual Studio Community with the "Game development with Unity" option ticked','In Unity, set Visual Studio as your script editor (Edit > Preferences > External Tools)'],'Make a new 2D project, press Play, and see no red errors','Unity Learn (learn.unity.com), "Unity Essentials" pathway'],
+ ['Learn the Unity editor','Knowing where everything is makes every later step faster.',['Find the Scene, Game, Hierarchy, Inspector, Project and Console windows','Move, rotate and scale a cube using the W, E and R keys','Save a scene, close it, and open it again','Change a value in the Inspector while playing, and notice it resets when you stop'],'Build a small room out of 10 or more shapes without following a video','Unity Learn, "Unity Essentials"'],
+ ['Save your work with Git','Git is a save system for your project. It lets you go back if you break something.',['Install GitHub Desktop and make a GitHub account','Make a private repository for a test project','Add the Unity .gitignore file so junk files are skipped','Commit, change something, then commit again','Look at an old commit and see what changed'],'Break your project on purpose, then get it back using Git','GitHub Desktop docs, "Getting started"']
+]],
+['csharp','C# Training Grounds','code','C# is the language Unity uses. Learn it in small pieces, inside Unity, one idea at a time.',['setup'],[
+ ['Variables and printing','Variables are boxes that hold numbers and words. Everything in a game is stored in them.',['Print "Hello" with Debug.Log inside Start()','Make an int, a float, a bool and a string variable','Make a public variable and change it in the Inspector','Do math with variables, like health minus damage'],'Write a script that prints the player\'s health after taking 3 hits','Microsoft Learn, "C# for beginners"; Brackeys C# videos on YouTube'],
+ ['Making decisions','"If" lets your game react: if health is zero, the player dies.',['Use if and else','Compare values with ==, >, < and combine them with && and ||','Use a switch statement','Use Input to check if a key is pressed'],'Weapon picker: press 1, 2 or 3 and print different damage for sword, bow and musket','Unity Learn, "Junior Programmer" pathway'],
+ ['Loops and lists','Loops repeat work for you. Lists hold many things, like an inventory.',['Use a for loop to count from 1 to 10','Make a List<string>, add items and remove one','Use foreach to go through a list','Learn the difference between an array and a list'],'Inventory: add 5 items, remove 1, then print everything left','Microsoft Learn, "Lists" and "Loops"'],
+ ['Methods','Methods are reusable actions, like TakeDamage or Jump.',['Write a method that takes a value (a parameter)','Write a method that gives a value back (return)','Learn when Awake, Start and Update run','Call one script\'s method from another script'],'Make TakeDamage(int) and Heal(int) that keep health between 0 and max','Unity Learn, "Junior Programmer"'],
+ ['Classes and objects','A class is a blueprint. Every enemy or weapon can be made from one.',['Make your own class with fields and a method','Create objects from it with new','Use private fields with [SerializeField] to show them in the Inspector','Make an enum, like WeaponType { Sword, Bow, Musket }'],'Make a Weapon class with name, damage and fire rate, then create 3 weapons','Microsoft Learn, "Classes and objects"'],
+ ['Fixing errors','Every developer breaks things all day. Fixing them fast is the real skill.',['Read a Console error and double-click it to jump to the line','Attach Visual Studio to Unity and stop the game with a breakpoint','Cause a NullReferenceException on purpose, then fix it','Search an error message online and find the answer'],'Tiny turn-based fight in the Console: you and a monster take turns attacking or healing until one dies','Unity docs, "Debugging C# code in Unity"']
+]],
+['unity','Unity Workshop','code','Now use C# to control real things in Unity: movement, physics, spawning, menus.',['csharp'],[
+ ['GameObjects and components','Everything in Unity is a GameObject with parts (components) added to it.',['Add and remove components on an object','Use GetComponent to grab another component in code','Move an object in Update using Time.deltaTime','Learn what a Transform is: position, rotation, scale'],'A square that moves with WASD at a speed you set in the Inspector','Unity Learn, "Junior Programmer"'],
+ ['Input and physics','Physics makes things fall, bump and bounce for you.',['Add a Rigidbody2D and a Collider2D','Install the Input System package and make a Move and Jump action','Use OnCollisionEnter2D and OnTriggerEnter2D','Use tags and layers to tell objects apart'],'A ball that jumps on Space, only when it\'s touching the ground','Unity docs, "Input System" quick start'],
+ ['Prefabs and spawning','Prefabs are saved objects you can copy into the game as many times as you want.',['Make a prefab from an object','Spawn it with Instantiate','Remove it with Destroy after a delay','Use a coroutine with WaitForSeconds'],'A spawner that drops a crate every 2 seconds at a random spot','Unity Learn, "Prefabs"'],
+ ['Scenes and menus','Games need menus, score text and more than one scene.',['Make a Canvas with a TextMeshPro text and a Button','Change text from a script, like a score','Load another scene with SceneManager','Add your scenes to Build Settings'],'A main menu with Play and Quit buttons that loads your game scene','Unity Learn, "UI" tutorials'],
+ ['Organizing your project','Clean projects are much easier to finish.',['Make a ScriptableObject that holds enemy stats','Set up folders: Scripts, Art, Prefabs, Scenes, Audio','Name things clearly and the same way every time','Split one big script into small scripts that each do one job'],'Dodge game: dodge falling objects, survive-time score, game over screen and restart button','Unity Learn, "ScriptableObjects"']
+]],
+['game2d','First 2D Game','code','Make a real little side scroller. This is your Mouse Musketeer starter game.',['unity'],[
+ ['The player','Good movement is the heart of a side scroller.',['Import a sprite with the right Pixels Per Unit and Point filter','Make side-to-side movement that speeds up and slows down','Add jumping with a little extra time after leaving a ledge (coyote time)','Remember a jump pressed just before landing (jump buffer)'],'Tweak your numbers until jumping feels fun, then ask someone to try it','Unity docs, "2D" section; search "coyote time Unity"'],
+ ['The world','Build levels quickly with tiles.',['Paint a level with a Tilemap and Tile Palette','Make a Rule Tile so edges place themselves','Add a Tilemap Collider with a Composite Collider','Make a Cinemachine camera follow the player and stay inside the level'],'Build one level about 3 screens long','Unity Learn, "2D Beginner" project'],
+ ['Combat','Give the player something to fight.',['Shoot a projectile from the musket','Make one Health script used by both the player and rats','Add knockback when something gets hit','Make a rat that walks back and forth and turns at edges'],'A rat that patrols, chases you when close, and dies after 3 shots','Search "2D enemy patrol Unity"'],
+ ['The game loop','Turn a test level into a game.',['Add pickups, like ammo or cheese','Add checkpoints and respawning','Show hearts and ammo on screen','Add a pause menu'],'Reach the flag at the end to get a victory screen','Unity Learn, "2D Beginner"'],
+ ['Build and share','A game isn\'t done until someone else plays it.',['Make a Windows build (.exe) from Build Settings','Set the window size and fullscreen option','Get 2 people to play it while you watch quietly','Write down every spot where they got stuck'],'A finished mini side scroller: 1 level, 1 enemy, start to win, built as a .exe','Unity docs, "Publishing builds"']
+]],
+['art2d','2D Art Studio','art','Learn to make your own sprites, tiles and animations.',['setup'],[
+ ['Drawing tools','Pick one pixel art program and learn the basics.',['Install a pixel art program: Aseprite (paid), LibreSprite or Krita (free)','Learn canvas size, layers, pencil, eraser and fill','Draw 16x16 icons: a sword, a potion and a heart','Zoom out to 100% to see if they still read clearly'],'Draw 5 item icons at 16x16 that a friend can name at a glance','Search "pixel art basics" on YouTube; Lospec tutorials'],
+ ['Shape and color','Good shapes and a small palette make art look clean.',['Pick an 8 to 16 color palette from Lospec','Check your art in black and white to test light and dark','Fill a sprite all black and check you can still tell what it is','Shade with a slightly different hue, not just darker'],'Recolor your 5 icons using one shared palette','Lospec palette list'],
+ ['Characters','Draw the characters that will live in your game.',['Pick one light direction and shade everything from it','Try outlines and no outlines, and choose one style','Draw a 32x32 character from the side','Draw an enemy that looks different from the player at a glance'],'The mouse musketeer as a 32x32 side view, plus one rat enemy','Search "pixel art character tutorial"'],
+ ['Pixel animation','Make your sprites move.',['Use frames and onion skin','Animate a 4 frame idle','Animate a 6 frame run cycle','Export a sprite sheet, slice it in Unity\'s Sprite Editor and make an animation'],'Idle, run and jump animations playing in the Unity game','Unity docs, "Sprite Editor" and "Animation"'],
+ ['Tiles and screens','Make the world and the menus look like one game.',['Draw a 16x16 ground tileset with edges and corners','Draw 2 or 3 background layers for parallax','Draw UI pieces: buttons, hearts, ammo','Make a title screen picture'],'Replace every placeholder in the 2D game with your own art','Search "pixel art tileset tutorial"']
+]],
+['design','Game Design Academy','design','Learn what makes a game fun, and how to plan a game you can actually finish.',['game2d'],[
+ ['The core loop','The core loop is what the player does over and over.',['Write your game\'s core loop in one sentence','List every action (verb) the player can do','Pick 2 games you love and write their core loop','Write what choices make those games interesting'],'Write a one-page pitch for a new game idea','Game Maker\'s Toolkit videos on YouTube'],
+ ['Game feel','Small numbers change how a game feels in your hands.',['Compare jumping in 2 games you like and write the differences','Expose speed and gravity in the Inspector and tune them while playing','Add a camera that looks ahead of the player','Add a tiny squash when landing'],'Make the same jump feel floaty, then heavy, by only changing numbers','Search "game feel" talks'],
+ ['Level design','Good levels teach without text.',['Sketch levels on paper before building','Teach a mechanic safely, test it, then twist it','Use light and shapes to lead the player\'s eye','Mix hard parts with rest spots'],'3 levels that teach one new mechanic with no tutorial text','Search "level design teaching mechanics"'],
+ ['Balance and playtesting','Other people find the problems you can\'t see.',['Put enemy health and damage in a spreadsheet','Watch people play without helping or talking','Plan how difficulty rises across the game','Keep a list of changes from each test'],'Run 3 playtests and change 3 things based on what you saw','Search "how to run a playtest"'],
+ ['Design document','A short plan keeps a small team on track.',['Write a short design doc: pitch, loop, controls, art style','Make a list of Must have, Nice to have and Never','Split the game into milestones','Guess how long each part takes, then double it'],'A 2 to 4 page design doc for your next game, with a cut list','Search "one page game design document"']
+]],
+['audio','Sound Booth','sound','Get sound into the game. The music itself can come from your teammate.',['game2d'],[
+ ['Sound effects','Make and edit sounds.',['Make jump, hit and pickup sounds in jsfxr (free, in a browser)','Record sounds with your phone and edit them in Audacity','Trim, normalize and fade a sound','Find free sounds on Freesound and check the license'],'Add 10 sound effects to the 2D game','Audacity manual; Freesound'],
+ ['Audio in Unity','Control volume and variety in the game.',['Play sounds with AudioSource and AudioClip','Make an AudioMixer with Music and SFX groups','Make volume sliders and save them with PlayerPrefs','Change pitch a little each time so sounds don\'t get boring'],'A settings menu with music and sound sliders that are remembered','Unity docs, "Audio Mixer"'],
+ ['Music in the game','Play the right song at the right time.',['Play a music track that loops','Fade between two tracks','Switch to combat music when enemies are near','Play short stingers for winning or dying'],'Menu music, level music and combat music all switching smoothly','Unity docs, "AudioSource"']
+]],
+['blender','Blender Forge','art','3D modeling in Blender.',['art2d'],[
+ ['Getting around','Learn to move around Blender without getting lost.',['Install Blender','Orbit, pan and zoom the view','Move, rotate and scale with G, R and S, locked to X, Y or Z','Switch between Object mode and Edit mode, and pick vertices, edges and faces'],'Follow the first parts of Blender Guru\'s donut tutorial','Blender Guru donut series on YouTube'],
+ ['Modeling tools','A few tools make almost every model.',['Use extrude, inset, loop cut and bevel','Use the Mirror, Subdivision, Solidify and Array modifiers','Keep faces as 4 sided (quads) where you can','Use reference pictures'],'Make a low poly barrel, crate and lantern','Search "Blender low poly props"'],
+ ['Game props','Game models need to be light and the right size.',['Check the triangle count with Statistics','Use real size: 1 unit is 1 meter','Apply scale and rotation before export','Put the origin where the object should pivot'],'A low poly musket or gun under 1,500 triangles','Blender manual, "Modeling"'],
+ ['UV unwrapping','UVs tell the computer how to wrap a picture around your model.',['Mark seams and unwrap','Pack the UV islands neatly','Test with a checker texture','Keep the texture detail even across the model'],'Unwrap your weapon with no stretched checkers','Blender manual, "UV Unwrapping"'],
+ ['Into Unity','Get models into the game the right way.',['Export as FBX with the right settings','Import into Unity and fix scale and rotation','Make URP materials','Make a prefab from the model'],'A pack of 5 props, modeled, unwrapped and textured, placed in a Unity scene','Unity docs, "Importing models"']
+]],
+['texture','Texture Lab','art','Make 3D models look real: wood, metal, dirt and scratches.',['blender'],[
+ ['Material basics','Every real-looking surface is made of a few maps.',['Learn what color (albedo), normal, roughness, metallic and AO maps do','Download free textures from ambientCG or Poly Haven','Plug them into a URP Lit material','Compare shiny and rough versions of the same object'],'Make wood, metal and stone materials','Unity docs, "URP Lit shader"'],
+ ['Texture painting','Paint wear and dirt where it would really be.',['Paint on a model in Blender (free) or Substance 3D Painter (paid)','Use layers and masks','Add wear on edges and dirt in corners','Export the texture maps'],'Texture your barrel with dirt and scratches','Search "Blender texture painting"'],
+ ['Baking','Baking moves detail from a heavy model onto a light one.',['Make a high detail and a low detail version of a model','Bake a normal map','Bake an ambient occlusion map','Fix baking errors with a cage or extrusion'],'One hero prop with baked normals that looks great in Unity','Search "Blender bake normal map"']
+]],
+['rig','Rigging Room','art','Rigging gives a model bones so it can move. Your teammate builds the models rig-ready; you add the bones.',['texture'],[
+ ['A character to rig','Rigs only work well on models built for bending.',['Model a simple low poly character, or take one from your teammate','Check for extra edge loops at elbows, knees and shoulders','Make sure it\'s in a T-pose or A-pose','Keep it under 5,000 triangles'],'A clean low poly character ready for bones','Search "low poly character Blender"'],
+ ['Bones','Bones are the skeleton inside the model.',['Add an Armature and place bones','Name bones with .L and .R so you can mirror them','Parent the mesh with automatic weights','Fix bad spots with weight painting'],'Bend the arms and legs with no ugly stretching','Blender manual, "Armatures"'],
+ ['Controls','Controls make posing fast and easy.',['Add IK (inverse kinematics) to the legs','Add pole targets so knees point the right way','Try a Rigify human rig','Add custom shapes for control bones'],'Rig a character with IK legs you can pose easily','Blender manual, "Rigify"'],
+ ['Game-ready rig','Make the rig work inside Unity.',['Set the model up as a Humanoid avatar in Unity','Try Mixamo\'s auto rig and compare it to yours','Put a Mixamo animation on your own rig','Fix any bones that twist'],'A character rigged by you, playing a walk animation in Unity','Mixamo; Unity docs, "Humanoid avatars"']
+]],
+['anim','Animation Stage','art','Bring characters to life. Learn the rules animators use, then use them in the game.',['rig'],[
+ ['The 12 principles','A few simple rules make movement feel real.',['Learn the 12 principles of animation','Animate a bouncing ball in Blender','Use the Graph Editor to smooth movement','Add squash and stretch'],'A bouncing ball with squash and stretch that feels heavy','Search "12 principles of animation"'],
+ ['Walking and running','The most used animations in any game.',['Animate a walk cycle','Animate a run cycle','Animate an idle with breathing','Make each one loop with no jump at the end'],'A walk cycle that loops perfectly','Search "walk cycle Blender"'],
+ ['Action','Combat animations need power and timing.',['Animate an attack with wind-up and follow-through','Animate a hit reaction','Animate a death','Hold key poses a little longer for impact'],'A musket fire and reload animation','Search "game attack animation"'],
+ ['Animation in Unity','Connect animations to your code.',['Make an Animator Controller with states and transitions','Drive it with parameters from code','Make a Blend Tree for walk to run','Use Animation Events for footsteps and damage'],'A character with idle, walk, run and attack, all controlled by code','Unity docs, "Animator Controller"']
+]],
+['unity3d','3D World','code','Take everything into 3D: movement, AI, lighting and effects.',['game2d','blender'],[
+ ['3D movement','Moving and aiming in 3D.',['Move with a CharacterController or Rigidbody','Set up a top-down or third-person Cinemachine camera','Aim at the mouse with a raycast','Add sprint and crouch'],'A top-down soldier who moves and aims at the mouse','Unity Learn, "Creative Core"'],
+ ['Enemy AI','Make enemies that find their way to you.',['Bake a NavMesh','Make a NavMeshAgent chase the player','Write a simple state machine: patrol, chase, attack','Give enemies a field of view so they must see you'],'A zombie that patrols, spots you, chases and attacks','Unity docs, "AI Navigation"'],
+ ['Lighting and looks','Lighting is the biggest part of good graphics.',['Set up a URP project','Use a directional light and shadows','Learn baked vs realtime lighting','Add post processing: bloom, color grading, vignette'],'The same scene with a day mood and a night mood','Unity docs, "URP lighting"'],
+ ['Building worlds','Make bigger spaces that still run fast.',['Use Terrain tools or ProBuilder','Place props and trees','Add LOD Groups so far things use less detail','Check performance with the Stats window'],'A small playable area you can walk around','Unity docs, "Terrain"'],
+ ['Shaders and effects','The effects that make a game pop.',['Make a dissolve shader in Shader Graph','Make a muzzle flash and dust with particles','Add decals like bullet holes','Add a hit effect when enemies get shot'],'A 3D arena: player, one enemy type, waves, effects and lighting','Unity docs, "Shader Graph"']
+]],
+['code2','Advanced Code Vault','code','Code that stays clean as the game gets big.',['game2d'],[
+ ['Code structure','Ways to organize code so it doesn\'t turn into spaghetti.',['Use a state machine for the player','Use C# events (Action) so scripts don\'t need to know each other','Learn singletons and when not to use them','Use interfaces, like IDamageable'],'Rebuild your player controller as a state machine','Search "Unity state machine pattern"'],
+ ['Game systems','Systems almost every game needs.',['Save and load with JSON to Application.persistentDataPath','Build an inventory with ScriptableObjects','Make a simple dialogue or message system','Make a spawn wave system'],'Save and load the player\'s inventory and position','Unity docs, "JsonUtility"'],
+ ['Performance','Keep the game running smooth.',['Use the Profiler to find slow parts','Use object pooling for bullets and effects','Stop calling GetComponent and Find inside Update','Reduce garbage so the game doesn\'t stutter'],'500 bullets on screen at steady FPS using pooling','Unity docs, "Profiler"'],
+ ['Tools and platforms','Make your own tools and run on more devices.',['Make a custom Inspector or editor button','Support a gamepad with the Input System','Add key rebinding','Make an Android build and test it on a phone'],'The game plays on keyboard, gamepad and phone','Unity docs, "Input System rebinding"']
+]],
+['polish','Juice Factory','design','Polish is what makes a game feel professional.',['design'],[
+ ['Game juice','Tiny effects that make every hit feel great.',['Add screen shake','Add hit stop (freeze a few frames on a hit)','Flash enemies white when hit','Add particles when jumping and landing'],'Make shooting a rat feel amazing','Search "juice it or lose it" talk'],
+ ['UI polish','Menus that feel smooth.',['Animate UI with tweens (DOTween is free)','Fade between scenes','Show damage numbers','Pick fonts that are easy to read'],'A main menu that animates in','DOTween docs'],
+ ['Settings and access','Let more people play the game comfortably.',['Let players change keys','Add resolution and fullscreen options','Check colors for color blind players','Add subtitles or text for important sounds'],'A full settings menu: controls, video, audio','Search "game accessibility guidelines"']
+]],
+['ship','Launch Pad','ship','Finish and release games. Finishing is a skill you need to practice.',['polish'],[
+ ['Get it ready','Clean up before anyone downloads it.',['Keep a bug list on Trello or GitHub Issues','Give each build a version number','Test on another computer','Fix every crash bug'],'A build with zero known crash bugs','GitHub Issues docs'],
+ ['Release on itch.io','The easiest place to put your first game out.',['Make an itch.io account','Make a page with screenshots and GIFs','Write a short, clear description','Upload your build'],'Publish the 2D game on itch.io','itch.io creator docs'],
+ ['Show it off','People need to see the game to play it.',['Record gameplay with OBS','Cut a 30 second trailer','Post a devlog about what you made','Share clips in game dev communities'],'One trailer and 3 devlog posts','OBS docs'],
+ ['Next steps','Bigger releases and faster practice.',['Read how Steam pages and wishlists work','Plan a release date with a buffer','Join a game jam on itch.io','Finish your jam game before the deadline'],'Complete a 48 to 72 hour game jam from start to submit','itch.io jams page']
+]],
+['summit','Solo Dev Summit','ship','The final bosses: your own games, finished.',['ship','anim','unity3d'],[
+ ['Your 2D game','Finish Mouse Musketeer for real.',['3 or more levels','All your team\'s own art and sound','Menus, settings and saving','Playtested by 5 or more people'],'Release the full 2D game on itch.io','Everything you learned so far'],
+ ['Your 3D game','A polished slice of your bigger 3D game.',['One zone, fully playable','Your own rigged and animated character','Enemy AI, effects and lighting','Runs smoothly on your PC'],'A 10 minute polished 3D vertical slice you can show people','Everything you learned so far']
+]],
+// ---- Artist and Composer worlds ----
+['abase','Artist Base Camp','art','Set up your tools and learn how to hand your work over so it drops straight into the game.',[],[
+ ['Install your tools','Get everything ready on your PC.',['Install Blender','Install Aseprite (or LibreSprite) and Krita','Set up your music program and test recording and exporting a song','Make one main folder for the game\'s art and sound'],'Export one sprite, one 3D model and one sound, each in the right format (PNG, FBX, WAV)','Each program\'s own getting started page'],
+ ['File formats and naming','Game engines are picky. The right format saves hours.',['Learn which formats Unity wants: PNG for 2D, FBX for 3D, WAV or OGG for sound','Name files clearly, like rat_run_01.png, with no spaces','Keep source files (.aseprite, .blend, music projects) apart from exported files','Keep sprite sizes the same across the game, like 32x32 characters'],'Set up the art and sound folders with 3 correctly named test files','Unity docs, "Importing assets"'],
+ ['Sharing with your teammate','A simple way to pass work back and forth.',['Install GitHub Desktop, or agree on a shared folder (Google Drive or OneDrive)','Learn to get the latest version and send yours','Keep a simple list of what you\'re working on','Agree on how you\'ll give each other feedback'],'Send a sprite over and see it working in the Unity game','GitHub Desktop docs']
+]],
+['concept','Pencil to Concept','art','Turn pencil drawing skills into character and world designs the team can build from.',['abase'],[
+ ['Drawings into the computer','Get pencil work ready to use.',['Scan or photograph drawings flat, in good light','Clean them up in Krita (levels, erase smudges)','Ink over a sketch digitally on a new layer','Organize drawings into folders by character or place'],'Get 5 pencil drawings cleaned up in Krita','Krita manual'],
+ ['Shape and silhouette','Game characters must read at a glance, even tiny.',['Draw 10 quick black silhouettes for one character','Pick the clearest one','Use big, medium and small shapes','Make heroes and enemies use different shapes'],'Design the mouse musketeer and a rat enemy from silhouettes','Search "character silhouette design"'],
+ ['Character sheets','A sheet lets anyone build the character the same way.',['Draw a turnaround: front, side and back','Mark sizes compared to the other characters','Add color callouts for each part','Draw 3 to 5 expressions or poses'],'A full character sheet someone could model from','Search "character turnaround sheet"'],
+ ['Places and props','Design the world the characters live in.',['Draw thumbnails (tiny, fast sketches) of a level','Draw a prop sheet: weapons, crates, pickups','Do quick value studies (just light and dark)','Do one colored environment painting'],'Concept art for one full level and its props','Search "environment concept art for beginners"']
+]],
+['music','Game Music','sound','Use piano and music skills to score the game. Game music works a little differently from songs.',['abase'],[
+ ['Game music basics','Game music loops and changes with what the player does.',['Listen to the music of 3 games you like and write what each track is for','Learn the types: title, level, combat, victory, game over','Learn why game songs loop instead of ending','Hook up a MIDI keyboard to your music program, if you have one'],'Write a list of every track Mouse Musketeer needs','Search "how video game music works"'],
+ ['Loops that don\'t get old','Players hear the same loop many times.',['Make a loop that starts and ends smoothly with no click or gap','Keep loops 1 to 3 minutes so they don\'t repeat too fast','Give the loop an A part and a B part','Test by letting it loop for 10 minutes'],'A level loop you can listen to for 10 minutes without it bugging you','Search "seamless loop music production"'],
+ ['Music that reacts','Music that changes with the action makes games feel alive.',['Make stems: drums, bass and melody as separate files','Make a calm version and an action version of the same song','Make short stingers: level win, item get, death','Learn how tracks get faded in Unity'],'One song with calm and combat versions that line up','Search "adaptive game music stems"'],
+ ['Mixing and export','A clean mix sounds good on cheap speakers too.',['Balance volume so the melody is clear','Check on headphones, laptop speakers and a phone','Export as WAV, plus OGG for the game','Keep all tracks at a similar loudness'],'A finished soundtrack: title, level, boss, win and game over','Search "mixing for beginners"']
+]],
+['sfx','Sound Design','sound','Every jump, shot and squeak needs a sound. Make them yourself.',['music'],[
+ ['Recording sounds','The world around you is full of sound effects.',['Record sounds with a phone or mic: claps, taps, cloth, paper','Edit them in Audacity: trim, normalize, fade','Learn what makes a sound feel big or small','Make a library folder sorted by type'],'Record and clean 15 sounds for your library','Audacity manual'],
+ ['Layering','Great sounds are often 2 to 4 sounds stacked together.',['Layer a punch, a crack and a tail to make a gunshot','Make a squeaky rat voice by pitching your own voice','Make footsteps for 3 different floors','Use free sounds from Freesound and check the license'],'A musket shot and a rat squeak that sound great','Search "sound design layering"'],
+ ['Game-ready sounds','Sounds must fit together and not get tiring.',['Make 3 to 5 versions of sounds that repeat, like footsteps','Keep sounds short, with no silence at the start','Match loudness across all sounds','Export as WAV with clear names'],'A full sound pack for Mouse Musketeer: player, rats, guns, menus, pickups','Search "game audio basics"']
+]],
+['style','Art Direction','design','Make sure everything in the game looks like it belongs together.',['concept','art2d'],[
+ ['Style guide','A short guide keeps the art consistent.',['Pick the game\'s main palette','Write rules: outline or not, light direction, pixel size','Collect reference images into one board','Show good and bad examples'],'A one-page style guide for Mouse Musketeer','Search "game art style guide"'],
+ ['Menus and HUD','Menus and the on-screen display are art too.',['Design the title screen','Draw buttons with normal, hover and pressed looks','Design health, ammo and score icons','Pick a readable game font'],'A full set of menu and HUD art','Search "game UI design basics"'],
+ ['Polish pass','Small fixes make the whole game look finished.',['Play the game and list anything that looks off','Make sure sprite sizes and pixel scales match','Add little extras: dust, sparks, blood','Check every screen in the game'],'A polish list done together, with every item fixed','Your own playtests']
+]],
+['rigready','Rig-Ready Characters','art','Build 3D characters that are easy to rig and animate. Your teammate adds the bones.',['texture'],[
+ ['Models that bend','How you model joints decides how well they bend.',['Add extra edge loops at elbows, knees and shoulders','Keep the mesh clean, mostly 4-sided faces','Model in a T-pose or A-pose','Keep characters under about 5,000 triangles'],'A low poly character that can be rigged with no fixes needed','Search "topology for animation"'],
+ ['Handing off','Make rigging easy for your teammate.',['Apply scale and rotation before export','Put the character standing at the center, facing forward','Export as FBX with the right settings','Include the texture files with it'],'Hand off a character that gets rigged and moving in Unity','Blender manual, "FBX export"']
+]],
+['asummit','Artist Summit','ship','The final bosses: all the art and sound for your games.',['style','rigready','sfx'],[
+ ['Mouse Musketeer art and sound','Everything the 2D game needs.',['All characters and enemies, animated','All tilesets, backgrounds and props','All menus and HUD','Full soundtrack and sound pack'],'Mouse Musketeer released with 100% your team\'s art and sound','Everything you learned so far'],
+ ['3D game pack','Assets for the bigger 3D game.',['Concept sheets for the main characters','Main character modeled, textured and rig-ready','A pack of 10 or more props','Music for one zone'],'A 3D asset pack running in the 3D game','Everything you learned so far']
+]]
+];
+const PATHS={
+ dev:{name:'Game Developer',worlds:['setup','csharp','unity','game2d','art2d','design','audio','blender','texture','rig','anim','unity3d','code2','polish','ship','summit']},
+ art:{name:'Artist and Composer',worlds:['abase','concept','art2d','music','sfx','style','blender','texture','rigready','asummit'],req:{art2d:['abase'],blender:['art2d'],texture:['blender']}}
+};
+
+const ALLW=RAW.map(([k,name,track,about,req,L])=>{const w={k,name,track,about,req,c:C[track]};w.levels=L.map(([n,why,ts,ch,res],li)=>{const boss=li===L.length-1;return{w,li,name:n,why,res,boss,tasks:ts.map((t,ti)=>({id:k+'.'+li+'.'+ti,t,xp:10})),ch:{id:k+'.'+li+'.c',t:ch,xp:boss?100:40,ch:1}}});return w});
+const BY=Object.fromEntries(ALLW.map(w=>[w.k,w]));
+const all=l=>[...l.tasks,l.ch];
+const RANKS=[[0,'Rookie'],[.04,'Apprentice'],[.12,'Tinkerer'],[.25,'Builder'],[.42,'Craftsman'],[.6,'Indie dev'],[.8,'Pro'],[1,'Legend']];
+const PER=200;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let S={done:{},notes:{},open:{},path:null};
+const norm=d=>({done:{...(d&&d.done||{})},notes:{...(d&&d.notes||{})},open:{...(d&&d.open||{})},path:(d&&PATHS[d.path])?d.path:null});
+try{const s=JSON.parse(localStorage.getItem('devquest')||'null');if(s&&s.done)S=norm(s)}catch(e){}
+
+// the active path: picked, or Game Developer for anyone with progress from before paths existed
+let pendingPick=false;
+const pathKey=()=>pendingPick?null:S.path||(Object.keys(S.done).some(k=>BY[k.split('.')[0]]&&PATHS.dev.worlds.includes(k.split('.')[0]))?'dev':null);
+let P=null,PW=[],ITEMS=[],TOTAL=1;
+function setPath(){const k=pathKey();P=k?PATHS[k]:null;PW=P?P.worlds.map(x=>BY[x]):[];ITEMS=PW.flatMap(w=>w.levels.flatMap(all));TOTAL=ITEMS.reduce((a,b)=>a+b.xp,0)||1}
+const reqOf=w=>((P&&P.req&&P.req[w.k])||w.req).filter(k=>P.worlds.includes(k));
+const num=w=>PW.indexOf(w)+1;
+
+const isD=id=>!!S.done[id];
+const lvDone=l=>all(l).every(x=>isD(x.id));
+const wDone=w=>w.levels.every(lvDone);
+const wCount=w=>{const it=w.levels.flatMap(all);return[it.filter(x=>isD(x.id)).length,it.length]};
+const wOpen=w=>reqOf(w).every(k=>wDone(BY[k]))||!!S.open[w.k];
+const lvOpen=l=>wOpen(l.w)&&(l.li===0||lvDone(l.w.levels[l.li-1])||!!S.open[l.w.k+'.'+l.li]);
+const xp=()=>ITEMS.reduce((a,x)=>a+(isD(x.id)?x.xp:0),0);
+const rank=x=>{let r=RANKS[0][1];for(const[f,n]of RANKS)if(x>=f*TOTAL)r=n;return r};
+function nextUp(){for(const w of PW){if(!wOpen(w))continue;for(const l of w.levels){if(!lvOpen(l))break;for(const it of all(l))if(!isD(it.id))return{w,l,it}}}for(const w of PW)for(const l of w.levels)for(const it of all(l))if(!isD(it.id))return{w,l,it};return null}
+
+const $=id=>document.getElementById(id);
+let cur=null;
+
+function renderPlayer(){
+ if(!P){$('plv').textContent='1';$('prank').textContent='Pick your path';$('ppath').textContent='';$('chg').style.display='none';$('pbar').style.width='0';$('pmeta').textContent='Choose a path below to start.';$('nxt').textContent='Pick your path';$('nxtgo').style.display='none';return}
+ const x=xp(),lv=1+Math.floor(x/PER),into=x%PER;
+ $('plv').textContent=lv;$('prank').textContent=rank(x);$('ppath').textContent=P.name+' path';$('chg').style.display='';
+ $('pbar').style.width=(into/PER*100)+'%';
+ $('pmeta').textContent=`${x.toLocaleString()} XP · ${PER-into} XP to level ${lv+1} · ${Math.round(x/TOTAL*100)}% of your path`;
+ const n=nextUp();
+ $('nxt').textContent=n?`${n.w.name}, level ${n.l.li+1}: ${n.it.t}`:'You finished your whole path. Legend.';
+ $('nxtgo').style.display=n?'':'none';
+}
+function renderMap(){
+ $('choose').hidden=!!P;$('mapsec').hidden=!P;
+ if(!P){$('grid').innerHTML='';return}
+ $('grid').innerHTML=PW.map(w=>{const[d,t]=wCount(w),op=wOpen(w),cl=d===t;
+  const st=cl?'<b>Cleared</b>':op?(d?'In progress':'Open'):'Locked';
+  return`<button class="tile ${op?'':'lock'} ${cl?'clear':''} ${cur===w?'on':''}" style="--c:${w.c}" data-w="${w.k}" aria-label="${w.name}, ${cl?'cleared':op?'open':'locked'}"><span class="n">World ${num(w)}</span><h3>${w.name}</h3><div class="bar"><i style="width:${d/t*100}%"></i></div><span class="st"><span>${st}</span><span>${d}/${t}</span></span></button>`}).join('');
+}
+function itemRow(it){return`<label class="task ${isD(it.id)?'d':''}"><input type="checkbox" data-id="${it.id}" ${isD(it.id)?'checked':''}><span>${esc(it.t)}</span><em>+${it.xp}</em></label>`}
+function renderWorld(){
+ const w=cur;if(!w||!P){$('world').innerHTML='';return}
+ const[d,t]=wCount(w),op=wOpen(w);
+ const need=reqOf(w).filter(k=>!wDone(BY[k])).map(k=>BY[k].name);
+ const tr={code:'Code',art:'Art',design:'Design',sound:'Sound',ship:'Ship'}[w.track];
+ let h=`<div class="whead" style="--c:${w.c}"><span class="tag" style="background:${w.c};color:#fff">World ${num(w)} · ${tr}</span><h2 style="margin-top:10px">${w.name}</h2><p>${esc(w.about)}</p><div class="bar"><i style="width:${d/t*100}%"></i></div><div class="meta">${d} of ${t} done</div></div>`;
+ if(!op)h+=`<div class="worldlock"><div><b>This world is locked.</b> Finish ${need.join(' and ')} first. If you already know this stuff, you can open it now.</div><button data-ow="${w.k}">Open it anyway</button></div>`;
+ h+=w.levels.map(l=>{const o=lvOpen(l),dn=lvDone(l),c=all(l).filter(x=>isD(x.id)).length;
+  return`<article class="lv ${dn?'done':''} ${o?'':'locked'}" style="--c:${w.c}" id="lv-${w.k}-${l.li}"><header><span class="num">${l.li+1}</span><h3>${esc(l.name)}</h3>${l.boss?'<span class="tag boss">Boss level</span>':''}${dn?'<span class="tag ok">Complete</span>':`<span class="tag">${c}/${all(l).length}</span>`}</header>`+
+  (o?`<div class="body"><p class="why">${esc(l.why)}</p>${l.tasks.map(itemRow).join('')}<div class="chal"><small>${l.boss?'BOSS CHALLENGE':'CHALLENGE'}</small>${itemRow(l.ch)}</div><p class="res"><b>Where to learn:</b> ${esc(l.res)}</p><details class="notes"><summary>My notes</summary><textarea data-n="${l.w.k}.${l.li}" placeholder="Links, what you learned, what was hard…"></textarea></details></div>`
+   :`<div class="lockbox"><span>${op?`Finish level ${l.li} first.`:'Locked with this world.'}</span>${op?`<button data-ol="${w.k}.${l.li}">I already know this, unlock it</button>`:''}</div>`)+`</article>`}).join('');
+ const nx=PW[PW.indexOf(w)+1];
+ h+=`<div class="foot"><span>${nx?`Next world: ${nx.name}`:'Last world on your path'}</span><span style="display:flex;gap:10px;flex-wrap:wrap">${nx?`<button data-w="${nx.k}">Go to ${nx.name}</button>`:''}<button id="reset">Reset all progress</button></span></div>`;
+ $('world').innerHTML=h;
+ for(const ta of $('world').querySelectorAll('textarea'))ta.value=S.notes[ta.dataset.n]||'';
+}
+function render(){setPath();if(cur&&!PW.includes(cur))cur=null;if(!cur&&P){const n=nextUp();cur=n?n.w:PW[0]}renderPlayer();renderMap();renderWorld();renderTeam()}
+function openWorld(k,scroll){setPath();cur=PW.includes(BY[k])?BY[k]:PW[0]||null;render();if(cur&&location.hash!=='#world-'+cur.k)history.replaceState(null,'','#world-'+cur.k);if(scroll&&cur)$('world').scrollIntoView({behavior:'smooth'})}
+const keepY=f=>{const y=scrollY;f();scrollTo(0,y)};
+
+let undo=null,tt;
+function toast(a,b,canUndo){$('tt').textContent=a;$('ts').textContent=b;$('tundo').style.display=canUndo?'':'none';$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),4200)}
+
+function toggle(id,on){
+ const it=ITEMS.find(i=>i.id===id);if(!it)return;
+ const w=BY[id.split('.')[0]],l=w.levels[+id.split('.')[1]];
+ const lv0=1+Math.floor(xp()/PER),wasL=lvDone(l),wasW=wDone(w);
+ undo=JSON.stringify(S);
+ if(on)S.done[id]=1;else delete S.done[id];
+ if(!S.path)S.path=pathKey();
+ save();
+ const lv=1+Math.floor(xp()/PER);
+ if(on){
+  if(lv>lv0)toast(`Level up! You're level ${lv}`,`Rank: ${rank(xp())}`,true);
+  else if(!wasW&&wDone(w))toast(`World cleared: ${w.name}`,`+${it.xp} XP. New worlds may be open now.`,true);
+  else if(!wasL&&lvDone(l))toast('Level complete',`${l.name} done. Next level unlocked.`,true);
+  else if(it.ch)toast(l.boss?'Boss beaten!':'Challenge complete',`+${it.xp} XP`,true);
+  else toast(`+${it.xp} XP`,it.t,true);
+ }
+ keepY(render);
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-w],[data-ow],[data-ol],[data-p],#reset,#nxtgo,#tundo,#dyes,#dno,#chg');if(!t)return;
+ if(t.dataset.w)openWorld(t.dataset.w,true);
+ else if(t.dataset.p){pendingPick=false;S.path=t.dataset.p;cur=null;save();render();const n=nextUp();if(n)openWorld(n.w.k,false);$('mapsec').scrollIntoView({behavior:'smooth'})}
+ else if(t.dataset.ow){S.open[t.dataset.ow]=1;save();keepY(render)}
+ else if(t.dataset.ol){S.open[t.dataset.ol]=1;save();keepY(render)}
+ else if(t.id==='chg'){pendingPick=true;cur=null;render();$('choose').scrollIntoView({behavior:'smooth'})}
+ else if(t.id==='reset')$('dlg').classList.add('show');
+ else if(t.id==='dno')$('dlg').classList.remove('show');
+ else if(t.id==='dyes'){const p=S.path||pathKey();S={done:{},notes:{},open:{},path:p};save();$('dlg').classList.remove('show');cur=null;render();toast('Fresh start','All progress cleared.',false)}
+ else if(t.id==='tundo'&&undo){S=norm(JSON.parse(undo));undo=null;save();keepY(render);$('toast').classList.remove('show')}
+ else if(t.id==='nxtgo'){const n=nextUp();if(!n)return;openWorld(n.w.k,false);requestAnimationFrame(()=>{const el=$(`lv-${n.w.k}-${n.l.li}`);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})})}
+});
+document.addEventListener('change',e=>{const c=e.target;if(c.matches('input[data-id]'))toggle(c.dataset.id,c.checked)});
+document.addEventListener('input',e=>{const a=e.target;if(a.matches('textarea[data-n]')){if(a.value)S.notes[a.dataset.n]=a.value;else delete S.notes[a.dataset.n];save(1200)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').classList.remove('show')});
+addEventListener('hashchange',()=>{const k=location.hash.replace('#world-','');if(BY[k]&&cur!==BY[k])openWorld(k,true)});
+
+// ---------- online saving (Firebase) ----------
+let TEAM={},ME=null,MYNAME='',teamRef=null,ref=null,ready=false,dirty=false,busy=false,st,FB=null;
+const status=s=>$('saved').textContent=s;
+const gate=(msg,btn)=>{$('gate').hidden=false;$('gmsg').textContent=msg;$('gin').hidden=!btn};
+
+function renderTeam(){
+ const ids=Object.keys(TEAM);
+ $('teamsec').hidden=!ids.length;if(!ids.length)return;
+ ids.sort((a,b)=>(Number(TEAM[b].xp)||0)-(Number(TEAM[a].xp)||0));
+ $('team').innerHTML=ids.map(id=>{const m=TEAM[id]||{},me=id===ME;
+  const nm=m.name||'Teammate';
+  const pn=PATHS[m.path]?PATHS[m.path].name:'No path yet';
+  const pct=Math.max(0,Math.min(100,Number(m.pct)||0));
+  return`<div class="mate ${me?'me':''}"><div class="badge"><div><small>LV</small><b>${Number(m.lv)||1}</b></div></div><div style="flex:1"><h3>${esc(nm)}${me?' (you)':''}</h3><div class="meta">${esc(pn)} · ${esc(m.rank||'Rookie')} · ${Number(m.xp)||0} XP</div><div class="bar"><i style="width:${pct}%"></i></div><div class="meta">${m.next?'Working on: '+esc(m.next):'All done'}</div></div></div>`}).join('');
+}
+function summary(){setPath();if(!P)return null;const x=xp(),n=nextUp();return{name:MYNAME,path:pathKey(),xp:x,lv:1+Math.floor(x/PER),rank:rank(x),pct:Math.round(x/TOTAL*100),next:n?`${n.w.name}: ${n.l.name}`:'',at:Date.now()}}
+function pushTeam(){const s=summary();if(!teamRef||!s)return;const o=TEAM[ME]||{};if(o.xp===s.xp&&o.path===s.path&&o.next===s.next&&o.name===s.name)return;FB.setDoc(teamRef,s).catch(()=>{})}
+function save(wait){try{localStorage.setItem('devquest',JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(st);st=setTimeout(push,wait||700)}
+function push(){if(!ready||!ref||!dirty)return;if(busy){st=setTimeout(push,500);return}busy=true;dirty=false;status('Saving…');
+ FB.setDoc(ref,JSON.parse(JSON.stringify(S))).then(()=>{status('Progress saved online');pushTeam()}).catch(()=>{dirty=true;status('Saved on this device for now. It will sync when you are back online.');setTimeout(push,15000)}).finally(()=>{busy=false})}
+
+(async()=>{
+ let cfg=null;
+ try{const t=await (await fetch('firebase-config.js',{cache:'no-store'})).text();const o={};for(const m of t.matchAll(/(apiKey|authDomain|projectId|storageBucket|messagingSenderId|appId)\s*:\s*["']([^"']+)["']/g))o[m[1]]=m[2];if(o.apiKey)cfg=o}catch(e){}
+ if(!cfg||!cfg.apiKey||String(cfg.apiKey).includes('PASTE')){gate('Setup isn\'t finished yet. Paste your Firebase settings into firebase-config.js (see SETUP.txt).',false);return}
+ const V='10.12.2',G=`https://www.gstatic.com/firebasejs/${V}/`;
+ let A,AU,FS;
+ try{[A,AU,FS]=await Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')])}
+ catch(e){gate('Could not load. Check your internet connection and refresh.',false);return}
+ const app=A.initializeApp(cfg),auth=AU.getAuth(app),db=FS.getFirestore(app);
+ FB={setDoc:FS.setDoc};
+ $('gin').onclick=async()=>{const pr=new AU.GoogleAuthProvider();try{await AU.signInWithPopup(auth,pr)}catch(e){if(e.code==='auth/popup-blocked')AU.signInWithRedirect(auth,pr);else gate('Sign-in didn\'t work: '+(e.code||e.message),true)}};
+ $('out').onclick=()=>AU.signOut(auth).then(()=>location.reload());
+ let unsub=[];
+ AU.onAuthStateChanged(auth,user=>{
+  unsub.forEach(f=>f());unsub=[];ready=false;
+  if(!user){gate('Sign in to see your quest and your team.',true);return}
+  $('gate').hidden=true;
+  ME=user.uid;MYNAME=user.displayName||(user.email||'').split('@')[0]||'Teammate';
+  ref=FS.doc(db,'users',ME);teamRef=FS.doc(db,'team',ME);
+  const denied=e=>{if(e&&e.code==='permission-denied')gate(`${user.email} isn't on the team list. Ask the owner to add it in the Firebase rules.`,false);else status('Saved on this device for now')};
+  unsub.push(FS.onSnapshot(FS.collection(db,'team'),q=>{const t={};q.forEach(d=>{t[d.id]=d.data()});TEAM=t;renderTeam()},denied));
+  unsub.push(FS.onSnapshot(ref,s=>{
+   if(!ready){ready=true;
+    if(s.exists()){const loc=S;S=norm(s.data());if(dirty){Object.assign(S.done,loc.done);if(loc.path)S.path=loc.path;push()}else pushTeam()}
+    else if(Object.keys(S.done).length||S.path){dirty=true;push()}
+    try{localStorage.setItem('devquest',JSON.stringify(S))}catch(e){}
+    status('Progress saved online');keepY(render);return}
+   if(!s.metadata.hasPendingWrites&&!dirty&&!busy&&s.exists()&&!document.activeElement.matches('textarea')){S=norm(s.data());keepY(render)}
+  },denied));
+ });
+})();
+
+// ---------- import from the Claude version ----------
+$('imp').onclick=()=>{$('impmsg').textContent='';$('impcode').value='';$('impdlg').classList.add('show')};
+$('impno').onclick=()=>$('impdlg').classList.remove('show');
+$('impgo').onclick=()=>{
+ try{const d=JSON.parse(decodeURIComponent(escape(atob($('impcode').value.trim()))));if(!d||!d.done)throw 0;
+  undo=JSON.stringify(S);const n=norm(d);
+  Object.assign(S.done,n.done);Object.assign(S.open,n.open);for(const k in n.notes)if(!S.notes[k])S.notes[k]=n.notes[k];if(n.path)S.path=n.path;
+  save();$('impdlg').classList.remove('show');keepY(render);toast('Progress imported',`${Object.keys(n.done).length} ticks moved over.`,true)}
+ catch(e){$('impmsg').textContent='That code didn\'t work. Copy it again and paste the whole thing.'}
+};
+
+// ---------- install as an app ----------
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!matchMedia('(display-mode: standalone)').matches)$('inst').style.display=''});
+$('inst').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('inst').style.display='none'};
+addEventListener('appinstalled',()=>{$('inst').style.display='none'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+const hk=location.hash.replace('#world-','');
+setPath();
+if(BY[hk]&&PW.includes(BY[hk]))cur=BY[hk];
+render();
+}
+</script>
+</body>
+</html>

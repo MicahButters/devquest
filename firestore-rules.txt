@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Only these Google accounts can use Dev Quest. Put both of your Gmail addresses here.
+    function onTeam() {
+      return request.auth != null
+        && request.auth.token.email in ['YOUR_EMAIL@gmail.com', 'BROTHER_EMAIL@gmail.com'];
+    }
+
+    // Each person's own progress: only they can read or change it.
+    match /users/{uid} {
+      allow read, write: if onTeam() && request.auth.uid == uid;
+    }
+
+    // The team board: everyone on the team can see it, each person only changes their own card.
+    match /team/{uid} {
+      allow read: if onTeam();
+      allow write: if onTeam() && request.auth.uid == uid;
+    }
+  }
+}

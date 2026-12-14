@@ -1,0 +1,69 @@
+DEV QUEST - SETUP (one time, about 20 minutes)
+================================================
+
+PART 1 - UNZIP
+  1. Right-click the zip file > Extract All. You get a folder called "devquest".
+
+
+PART 2 - FIREBASE (this saves your progress online)
+  A. Go to console.firebase.google.com and sign in with your Google account.
+  B. Click "Create a project" (or "Add project"). Name it devquest.
+     You can turn off Google Analytics. Click Create, wait, then Continue.
+
+  C. Turn on Google sign-in:
+     - In the left menu: Build > Authentication > Get started.
+     - Click "Google", switch it to Enabled, pick your email as the support email, click Save.
+
+  D. Make the database:
+     - In the left menu: Build > Firestore Database > Create database.
+     - Pick a location close to you (any "us-" one is fine). Choose "production mode". Click Create.
+     - Click the "Rules" tab at the top.
+     - Open firestore-rules.txt from the folder in Notepad.
+     - Change YOUR_EMAIL@gmail.com and BROTHER_EMAIL@gmail.com to your real Gmail addresses.
+     - Copy ALL of it, replace everything in the Rules box with it, and click Publish.
+
+  E. Get your app settings:
+     - Click the gear icon (top left) > Project settings.
+     - Scroll down to "Your apps" and click the </> (web) icon.
+     - Nickname: devquest. Leave "Firebase Hosting" unticked. Click Register app.
+     - It shows a box of code. Press the copy button in the corner of that box.
+     - Open firebase-config.js from the folder in Notepad.
+     - Press Ctrl+A, then Ctrl+V to paste over everything. Save the file.
+
+
+PART 3 - GITHUB (this puts the app online)
+  A. Go to github.com and sign in (or make a free account).
+  B. Click the + at the top right > New repository.
+     Name: devquest. Choose Public. Click Create repository.
+  C. Click "uploading an existing file".
+     Drag in EVERY file from the devquest folder (not the folder itself, the files inside it).
+     Click "Commit changes".
+  D. Click Settings (top of the repo) > Pages (left menu).
+     Under "Branch", pick "main" and "/ (root)", click Save.
+  E. Wait 1 or 2 minutes, then refresh. It shows your link, like:
+     https://YOURNAME.github.io/devquest/
+
+
+PART 4 - LET THE LINK SIGN IN
+  1. Back in Firebase: Build > Authentication > Settings tab > Authorized domains.
+  2. Click "Add domain" and type YOURNAME.github.io (just that part, no https, no /devquest).
+
+
+PART 5 - USE IT
+  1. Open your link in Chrome or Edge and click "Sign in with Google".
+  2. To install it as an app: press the "Install app" button on your player card,
+     or the install icon at the right end of the address bar.
+  3. Move your old progress: in the Claude version of Dev Quest press "Copy my progress",
+     then in the new app press "Import progress" and paste it.
+  4. Send the link to your brother. He signs in with the Gmail you put in the rules,
+     picks "Artist and Composer", and installs it the same way.
+
+
+IF SOMETHING GOES WRONG
+  - "Setup isn't finished yet": firebase-config.js still has PASTE_HERE in it.
+    Fix it, then upload it to GitHub again (Add file > Upload files).
+  - "isn't on the team list": that email is spelled differently in the Firebase rules.
+  - Sign-in popup closes with an error: the github.io address isn't in Authorized domains (Part 4).
+  - Changes not showing: wait 2 minutes after uploading, then refresh twice.
+
+Note: it's normal that the Firebase settings are public. Your data is protected by the rules in step 2D.
