@@ -255,6 +255,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 .task.d span{text-decoration:line-through;color:var(--mute)}
 .wrow{align-items:center;cursor:default}.wrow .tl{display:flex;gap:12px;flex:1;cursor:pointer;align-items:flex-start}.wrow .vplay{min-height:38px;padding:4px 14px}.wrow small{color:var(--mute);font-weight:600}
 .brow span{font-weight:700}
+.prac{margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#2a9d8f 14%,var(--panel));display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.prac .pgrp{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
 .chal{margin-top:10px;border:2px dashed var(--hot);border-radius:12px;padding:6px 10px;background:color-mix(in srgb,var(--hot) 12%,var(--panel))}
 .chal .task{border:0}
 .chal small{display:block;font-weight:800;color:var(--hot-ink);font-size:13px}
@@ -399,7 +400,7 @@ const RAW=[
 ['rig','Rigging Room','art','Rigging gives a model bones so it can move. Your teammate builds the models rig-ready; you add the bones.',['texture'],[
  ['A character to rig','Rigs only work well on models built for bending.',['Model a simple low poly character, or take one from your teammate','Check for extra edge loops at elbows, knees and shoulders','Make sure it\'s in a T-pose or A-pose','Keep it under 5,000 triangles'],'A clean low poly character ready for bones','Search "low poly character Blender"'],
  ['Bones','Bones are the skeleton inside the model.',['Add an Armature and place bones','Name bones with .L and .R so you can mirror them','Parent the mesh with automatic weights','Fix bad spots with weight painting'],'Bend the arms and legs with no ugly stretching','Blender manual, "Armatures"'],
- ['Controls','Controls make posing fast and easy.',['Add IK (inverse kinematics) to the legs','Add pole targets so knees point the right way','Try a Rigify human rig','Add custom shapes for control bones'],'Rig a character with IK legs you can pose easily','Blender manual, "Rigify"'],
+ ['Controls','Controls make posing fast and easy. Keep the rig simple: Rigify is great for animating inside Blender, but its rigs need extra steps to work in Unity, so learn the simple way first.',['Add IK (inverse kinematics) to the legs','Add pole targets so knees point the right way','Keep only simple bones that bend the mesh, no add-ons (this works best in Unity)','Add custom shapes for control bones'],'Rig a character with IK legs you can pose easily','Blender manual, "Armatures"; try Rigify later as an extra'],
  ['Game-ready rig','Make the rig work inside Unity.',['Set the model up as a Humanoid avatar in Unity','Try Mixamo\'s auto rig and compare it to yours','Put a Mixamo animation on your own rig','Fix any bones that twist'],'A character rigged by you, playing a walk animation in Unity','Mixamo; Unity docs, "Humanoid avatars"']
 ]],
 ['anim','Animation Stage','art','Bring characters to life. Learn the rules animators use, then use them in the game.',['rig'],[
@@ -435,6 +436,18 @@ const RAW=[
 ['summit','Solo Dev Summit','ship','The final bosses: your own games, finished.',['ship','anim','unity3d'],[
  ['Your 2D game','Finish Mouse Musketeer for real.',['3 or more levels','All your team\'s own art and sound','Menus, settings and saving','Playtested by 5 or more people'],'Release the full 2D game on itch.io','Everything you learned so far'],
  ['Your 3D game','A polished slice of your bigger 3D game.',['One zone, fully playable','Your own rigged and animated character','Enemy AI, effects and lighting','Runs smoothly on your PC'],'A 10 minute polished 3D vertical slice you can show people','Everything you learned so far']
+]],
+['plan1','Plan Your First Game','design','Small games get finished. Plan a tiny game before you build it, so you know exactly what to make.',['unity'],[
+ ['Pick a small idea','Small games get finished. Big ideas can wait until you have shipped one.',['Write 3 tiny game ideas you could finish in about 2 weeks','Pick one and write its core loop in one sentence: what the player does over and over','List the only 3 features it must have','List 3 features you will NOT add yet'],'A one-paragraph plan for your first 2D game (Mouse Musketeer works great)','Game Maker\'s Toolkit videos on YouTube'],
+ ['Sketch it on paper','A paper plan saves hours of guessing in Unity.',['Draw the first level on paper','Draw the player, one enemy and one pickup as simple shapes','Decide the controls: which keys do what','Turn your plan into a checklist of things to build'],'A paper plan and checklist you will follow while building your first 2D game','Search "one page game design document"']
+]],
+['release1','First Release','ship','Finishing and sharing is the most important habit a solo dev can build. Ship your first game early.',['game2d'],[
+ ['Ship it on itch.io','A game is not done until other people can play it.',['Make an itch.io account','Make a Windows build of your 2D game','Make a game page with 3 screenshots and a short description','Upload it (it can be free, and private at first)'],'Your first game is online with a link you can share','itch.io creator docs'],
+ ['Get real feedback','Players show you problems you cannot see yourself.',['Send the link to 3 people','Watch at least one person play without helping them','Write down the top 3 problems they had','Fix one problem and upload version 1.1'],'Release version 1.1 with a fix that came from player feedback','Your own players']
+]],
+['artdesign','Game Design for Artists','design','Great game art is not just pretty. It helps the player understand the game.',['abase'],[
+ ['How games feel','Game feel is the mix of motion, sound and art that makes actions satisfying.',['Watch the two videos and write 5 tricks they use','Play a game you love and list what makes hits feel strong','Notice how art and sound work together on a hit','Write what feeling Mouse Musketeer should have'],'A one-page "feel" guide for Mouse Musketeer: what hits, jumps and pickups should look and sound like','Game Maker\'s Toolkit on YouTube'],
+ ['Art that helps gameplay','Players read the screen in a split second. Your art decides what they understand.',['Make sure the player stands out from the background','Make dangerous things look dangerous (sharp, red, spiky)','Make pickups look good to grab','Check your art at real game size, not zoomed in'],'Redesign one level\'s art so a new player knows what to do without any text','Search "visual language in game art"']
 ]],
 // ---- Artist and Composer worlds ----
 ['abase','Artist Base Camp','art','Set up your tools and learn how to hand your work over so it drops straight into the game.',[],[
@@ -544,14 +557,19 @@ const BUILD={
  sfx_1:["Layer 3 recorded sounds into one musket shot"]
 };
 
+const EXTRA={
+ setup_0:["In Unity 6: Edit > Project Settings > Player > Active Input Handling, choose Both (so older tutorial code like Input.GetKey works)"]
+};
+const WATCH2={artdesign_0:[["Jan Willem Nijman: The art of screenshake",'AJdEqssNZ-U',0],["Game feel: why your death animation sucks",'pmSAG51BybY',0]]};
+Object.assign(WATCH,WATCH2);
 const PATHS={
- dev:{name:'Game Developer',worlds:['setup','csharp','unity','game2d','art2d','design','audio','blender','texture','rig','anim','unity3d','code2','polish','ship','summit']},
- art:{name:'Artist and Composer',worlds:['abase','concept','art2d','music','sfx','style','blender','texture','rigready','asummit'],req:{art2d:['abase'],blender:['art2d'],texture:['blender']}}
+ dev:{name:'Game Developer',worlds:['setup','csharp','unity','plan1','game2d','release1','art2d','audio','design','blender','texture','rig','anim','code2','unity3d','polish','ship','summit'],req:{game2d:['plan1'],unity3d:['code2','blender']}},
+ art:{name:'Artist and Composer',worlds:['abase','concept','artdesign','art2d','music','sfx','style','blender','texture','rigready','asummit'],req:{art2d:['abase'],blender:['art2d'],texture:['blender'],sfx:['abase']}}
 };
 
-const ALLW=RAW.map(([k,name,track,about,req,L])=>{const w={k,name,track,about,req,c:C[track]};w.levels=L.map(([n,why,ts,ch,res],li)=>{const boss=li===L.length-1;return{w,li,name:n,why,res,boss,tasks:ts.map((t,ti)=>({id:k+'.'+li+'.'+ti,t,xp:10})),ch:{id:k+'.'+li+'.c',t:ch,xp:boss?100:40,ch:1},watch:(WATCH[k+'_'+li]||[]).map(([t,v,st],i)=>({id:k+'.'+li+'.w'+i,t:'Watch: '+t,xp:10,v,st:st||0})),build:(BUILD[k+'_'+li]||[]).map((t,i)=>({id:k+'.'+li+'.b'+i,t:'Build: '+t,xp:15}))}});return w});
+const ALLW=RAW.map(([k,name,track,about,req,L])=>{const w={k,name,track,about,req,c:C[track]};w.levels=L.map(([n,why,ts,ch,res],li)=>{const boss=li===L.length-1;return{w,li,name:n,why,res,boss,tasks:ts.map((t,ti)=>({id:k+'.'+li+'.'+ti,t,xp:10})),ch:{id:k+'.'+li+'.c',t:ch,xp:boss?100:40,ch:1},watch:(WATCH[k+'_'+li]||[]).map(([t,v,st],i)=>({id:k+'.'+li+'.w'+i,t:'Watch: '+t,xp:10,v,st:st||0})),build:(BUILD[k+'_'+li]||[]).map((t,i)=>({id:k+'.'+li+'.b'+i,t:'Build: '+t,xp:15})),extra:(EXTRA[k+'_'+li]||[]).map((t,i)=>({id:k+'.'+li+'.x'+i,t,xp:10}))}});return w});
 const BY=Object.fromEntries(ALLW.map(w=>[w.k,w]));
-const all=l=>[...l.watch,...l.tasks,...l.build,l.ch];
+const all=l=>[...l.watch,...l.tasks,...l.extra,...l.build,l.ch];
 const RANKS=[[0,'Rookie'],[.04,'Apprentice'],[.12,'Tinkerer'],[.25,'Builder'],[.42,'Craftsman'],[.6,'Indie dev'],[.8,'Pro'],[1,'Legend']];
 const PER=200;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -598,6 +616,9 @@ function renderMap(){
   const st=cl?'<b>Cleared</b>':op?(d?'In progress':'Open'):'Locked';
   return`<button class="tile ${op?'':'lock'} ${cl?'clear':''} ${cur===w?'on':''}" style="--c:${w.c}" data-w="${w.k}" aria-label="${w.name}, ${cl?'cleared':op?'open':'locked'}"><span class="n">World ${num(w)}</span><h3>${w.name}</h3><div class="bar"><i style="width:${d/t*100}%"></i></div><span class="st"><span>${st}</span><span>${d}/${t}</span></span></button>`}).join('');
 }
+const PRACTICE={csharp_0:['vars','math'],csharp_1:['if'],csharp_2:['loops','lists'],csharp_3:['methods'],csharp_4:['classes'],csharp_5:['debug'],unity_0:['mono','move'],unity_1:['phys'],unity_2:['corou'],game2d_2:['inherit'],code2_0:['enums','events']};
+function practiceRow(l){const tp=PRACTICE[l.w.k+'_'+l.li];if(!tp)return'';return`<div class="prac"><b>Practise this in C# for Gaming:</b>${tp.map(t=>{const T=CS.find(x=>x.id===t);return T?`<span class="pgrp">${esc(T.name)}: <button class="mini" data-csgo="quiz|${t}">Quiz</button><button class="mini" data-csgo="cards|${t}">Flashcards</button><button class="mini" data-csgo="challenges|${t}">Challenge</button></span>`:''}).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-csgo]');if(!b)return;const[tab,tp]=b.dataset.csgo.split('|');AC.topic=tp;AC.card.deck=[];if(tab==='quiz'){location.hash='#cs-quiz';setTimeout(()=>startQuiz(tp),0)}else{location.hash='#cs-'+tab;if(tab==='challenges')setTimeout(()=>{const el=document.getElementById('ch-'+tp);el&&el.scrollIntoView({behavior:'smooth'})},80)}});
 const fmtT=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
 function itemRow(it){
  if(it.v)return`<div class="task wrow ${isD(it.id)?'d':''}"><label class="tl"><input type="checkbox" data-id="${it.id}" ${isD(it.id)?'checked':''}><span>${esc(it.t)}${resumeAt(it.v,it.st)?` <small>(you stopped at ${fmtT(resumeAt(it.v,it.st))})</small>`:it.st?` <small>(starts at ${fmtT(it.st)})</small>`:''}</span></label><button class="vplay" data-play="${it.v}" data-s="${it.st}" data-task="${it.id}" data-t="${esc(it.t.replace(/^Watch: /,''))}">${resumeAt(it.v,it.st)?'Resume':'Play'}</button><em>+${it.xp}</em></div>`;
@@ -611,7 +632,7 @@ function renderWorld(){
  if(!op)h+=`<div class="worldlock"><div><b>This world is locked.</b> Finish ${need.join(' and ')} first. If you already know this stuff, you can open it now.</div><button data-ow="${w.k}">Open it anyway</button></div>`;
  h+=w.levels.map(l=>{const o=lvOpen(l),dn=lvDone(l),c=all(l).filter(x=>isD(x.id)).length;
   return`<article class="lv ${dn?'done':''} ${o?'':'locked'}" style="--c:${w.c}" id="lv-${w.k}-${l.li}"><header><span class="num">${l.li+1}</span><h3>${esc(l.name)}</h3>${l.boss?'<span class="tag boss">Boss level</span>':''}${dn?'<span class="tag ok">Complete</span>':`<span class="tag">${c}/${all(l).length}</span>`}</header>`+
-  (o?`<div class="body"><p class="why">${esc(l.why)}</p>${l.watch.map(itemRow).join('')}${l.tasks.map(itemRow).join('')}${l.build.map(itemRow).join('')}<div class="chal"><small>${l.boss?'BOSS CHALLENGE':'CHALLENGE'}</small>${itemRow(l.ch)}</div><p class="res"><b>Where to learn:</b> ${esc(l.res)}</p>${vidsBlock(l)}<details class="notes"><summary>My notes</summary><textarea data-n="${l.w.k}.${l.li}" placeholder="Links, what you learned, what was hard…"></textarea></details></div>`
+  (o?`<div class="body"><p class="why">${esc(l.why)}</p>${l.watch.map(itemRow).join('')}${l.tasks.map(itemRow).join('')}${l.extra.map(itemRow).join('')}${l.build.map(itemRow).join('')}${practiceRow(l)}<div class="chal"><small>${l.boss?'BOSS CHALLENGE':'CHALLENGE'}</small>${itemRow(l.ch)}</div><p class="res"><b>Where to learn:</b> ${esc(l.res)}</p>${vidsBlock(l)}<details class="notes"><summary>My notes</summary><textarea data-n="${l.w.k}.${l.li}" placeholder="Links, what you learned, what was hard…"></textarea></details></div>`
    :`<div class="lockbox"><span>${op?`Finish level ${l.li} first.`:'Locked with this world.'}</span>${op?`<button data-ol="${w.k}.${l.li}">I already know this, unlock it</button>`:''}</div>`)+`</article>`}).join('');
  const nx=PW[PW.indexOf(w)+1];
  h+=`<div class="foot"><span>${nx?`Next world: ${nx.name}`:'Last world on your path'}</span><span style="display:flex;gap:10px;flex-wrap:wrap">${nx?`<button data-w="${nx.k}">Go to ${nx.name}</button>`:''}<button id="reset">Reset all progress</button></span></div>`;
