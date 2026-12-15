@@ -145,6 +145,8 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
   <button class="mt" style="--c:#e8b23a" data-go="#ac-pixel-lessons"><h2>Pixel Art Academy</h2><p>Aseprite, sprites, animation, tiles and crisp pixels in Unity.</p><span class="meta" id="mx-pixel"></span></button>
   <button class="mt" style="--c:#8e6bd8" data-go="#ac-music-lessons"><h2>Game Music Academy</h2><p>Theory, chords, melodies, themes, loops and sound effects.</p><span class="meta" id="mx-music"></span></button>
   <button class="mt" style="--c:#3d7bd9" data-go="#ac-design-lessons"><h2>Game Design Academy</h2><p>Core loops, game feel, level design, scope and tuning.</p><span class="meta" id="mx-design"></span></button>
+  <button class="mt" style="--c:#ff6b4a" data-go="#studio-game"><h2>Game Studio</h2><p>Build your real game step by step, and trade jobs with your teammate.</p><span class="meta" id="mgame"></span></button>
+  <button class="mt" style="--c:#2ec4b6" data-go="#review"><h2>Weekly Review</h2><p>10 mixed questions so you never forget what you learned.</p><span class="meta" id="mrev"></span></button>
   <button class="mt" style="--c:#5fd49a" data-go="#stats"><h2>My Stats</h2><p>Badges, streaks, your XP chart and world progress.</p><span class="meta" id="mst"></span></button>
   <button class="mt" style="--c:#3d7bd9" id="mopt"><h2>Options</h2><p>Color themes, sound and video settings.</p></button>
  </div>
@@ -156,6 +158,14 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
   <nav class="actabs" id="actabs"></nav>
  </div></div>
  <div class="wrap acbody" id="acbody"></div>
+</section>
+<section id="studio" hidden>
+ <div class="achead"><div class="wrap"><h1>Game Studio</h1><p>Build your real game step by step, and trade jobs with your teammate.</p><div class="stats" id="gstats"></div><nav class="actabs" id="gtabs"></nav></div></div>
+ <div class="wrap acbody" id="gbody"></div>
+</section>
+<section id="review" hidden>
+ <div class="achead"><div class="wrap"><h1>Weekly Review</h1><p>Mixed questions from everything you've learned, so it sticks.</p></div></div>
+ <div class="wrap acbody" id="rbody"></div>
 </section>
 <section id="xacad" hidden>
  <div class="achead"><div class="wrap"><h1 id="xtitle"></h1><p id="xintro"></p><div class="stats" id="xstats"></div><nav class="actabs" id="xtabs"></nav></div></div>
@@ -430,6 +440,16 @@ kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-ra
 .srsbox{display:inline-block;margin-left:6px}
 </style>
 
+<style>
+.tyrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tyrow .fld{flex:1 1 260px;margin:0}
+.tyin{font:15px ui-monospace,Consolas,monospace}.tyin.ok{border-color:var(--done)}.tyin.bad{border-color:var(--hot)}
+.xdel{all:unset;cursor:pointer;padding:0 8px;font-size:22px;line-height:1;color:var(--mute)}.xdel:hover,.xdel:focus-visible{color:var(--hot)}
+.mini2{font-size:13px;margin-left:6px;font-weight:700;white-space:nowrap}
+.job{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.job.st-open{border-color:var(--gold)}.job.st-done{border-color:var(--done)}
+.fl{display:block;font-weight:700;margin:8px 0 12px}
+.nudge{margin:6px 0 0;font-weight:800;color:var(--hot-ink)}
+</style>
 <script type="module">
 {
 const C={code:'#2a9d8f',art:'#ff6b4a',design:'#e8b23a',sound:'#8e6bd8',ship:'#3d7bd9'};
@@ -678,7 +698,7 @@ try{const s=JSON.parse(localStorage.getItem('devquest')||'null');if(s&&s.done)S=
 let pendingPick=false;
 const pathKey=()=>pendingPick?null:S.path||(Object.keys(S.done).some(k=>BY[k.split('.')[0]]&&PATHS.dev.worlds.includes(k.split('.')[0]))?'dev':null);
 let P=null,PW=[],ITEMS=[],TOTAL=1;
-function setPath(){const k=pathKey();P=k?PATHS[k]:null;PW=P?P.worlds.map(x=>BY[x]):[];ITEMS=PW.flatMap(w=>w.levels.flatMap(all));TOTAL=ITEMS.reduce((a,b)=>a+b.xp,0)+ACAD_MAX||1}
+function setPath(){const k=pathKey();P=k?PATHS[k]:null;PW=P?P.worlds.map(x=>BY[x]):[];ITEMS=PW.flatMap(w=>w.levels.flatMap(all));let gm=0;try{gm=gameMax()}catch(e){}TOTAL=ITEMS.reduce((a,b)=>a+b.xp,0)+ACAD_MAX+gm||1}
 const reqOf=w=>((P&&P.req&&P.req[w.k])||w.req).filter(k=>P.worlds.includes(k));
 const num=w=>PW.indexOf(w)+1;
 
@@ -735,7 +755,7 @@ function renderWorld(){
  $('world').innerHTML=h;
  for(const ta of $('world').querySelectorAll('textarea'))ta.value=S.notes[ta.dataset.n]||'';
 }
-function render(){syncOpts();setPath();if(cur&&!PW.includes(cur))cur=null;if(!cur&&P){const n=nextUp();cur=n?n.w:PW[0]}renderPlayer();renderMap();renderWorld();renderTeam();renderMenu();renderAcad();renderStats();renderX()}
+function render(){syncOpts();setPath();if(cur&&!PW.includes(cur))cur=null;if(!cur&&P){const n=nextUp();cur=n?n.w:PW[0]}renderPlayer();renderMap();renderWorld();renderTeam();renderMenu();renderAcad();renderStats();renderX();renderStudio();renderReview()}
 function openWorld(k,scroll){setPath();cur=PW.includes(BY[k])?BY[k]:PW[0]||null;render();if(cur&&location.hash!=='#world-'+cur.k)history.replaceState(null,'','#world-'+cur.k);if(scroll&&cur)$('world').scrollIntoView({behavior:'smooth'})}
 const keepY=f=>{const y=scrollY;f();scrollTo(0,y)};
 
@@ -797,6 +817,7 @@ function renderTeam(){
   return`<div class="mate ${me?'me':''}"><div class="badge"><div><small>LV</small><b>${Number(m.lv)||1}</b></div></div><div style="flex:1"><h3>${esc(nm)}${me?' (you)':''}</h3><div class="meta">${esc(pn)} · ${esc(m.rank||'Rookie')} · ${Number(m.xp)||0} XP</div><div class="bar"><i style="width:${pct}%"></i></div><div class="meta">${m.next?'Working on: '+esc(m.next):'All done'}</div><div class="meta">🔥 ${Number(m.streak)||0} day streak · This week: ${m.wkid===weekId()?Number(m.wk)||0:0} XP</div></div></div>`}).join('');
  const wk=ids.map(id=>({n:(TEAM[id]||{}).name||'Teammate',v:TEAM[id]&&TEAM[id].wkid===weekId()?Number(TEAM[id].wk)||0:0})).sort((a,b)=>b.v-a.v);
  $('wkbar').innerHTML=wk[0]&&wk[0].v?`🏆 Weekly challenge: most XP this week wins. Leading: <b>${esc(wk[0].n)}</b> with ${wk[0].v} XP${wk[1]?` · ${esc(wk[1].n)}: ${wk[1].v} XP`:''}. Resets every Monday.`:'🏆 Weekly challenge: most XP this week wins. Nobody has scored yet this week. Resets every Monday.';
+ if(!(document.activeElement&&document.activeElement.matches('#gbody input,#gbody textarea')))try{renderStudio()}catch(e){}
 }
 function summary(){setPath();if(!P)return null;const x=xp(),n=nextUp();return{name:MYNAME,path:pathKey(),xp:x,lv:1+Math.floor(x/PER),rank:rank(x),pct:Math.round(x/TOTAL*100),next:n?`${n.w.name}: ${n.l.name}`:'',wk:weekXP(),wkid:weekId(),today:todayXP(),streak:streak(),at:Date.now()}}
 function pushTeam(){const s=summary();if(!teamRef||!s)return;const o=TEAM[ME]||{};if(o.xp===s.xp&&o.path===s.path&&o.next===s.next&&o.name===s.name&&o.wk===s.wk&&o.wkid===s.wkid&&o.streak===s.streak&&o.today===s.today)return;FB.setDoc(teamRef,s,{merge:true}).catch(()=>{})}
@@ -895,7 +916,7 @@ const SFX={
  world:()=>{[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.09,.25,'square',.08));[784,988,1175,1568].forEach(f=>tone(f,.6,1,'triangle',.08))}
 };
 function play(n){if(!SND.on)return;const f=typeof SFILES!=='undefined'&&SFILES[n];if(f){try{const c=f.cloneNode();c.volume=Math.min(1,SND.vol);c.play().catch(()=>{})}catch(e){}return}if(SFX[n])try{SFX[n]()}catch(e){}}
-document.addEventListener('click',e=>{if(e.target.closest('button,.tile,a.vbtn,.actabs a')&&!e.target.closest('#otest,[data-ans],[data-tile],[data-flip],[data-mc],[data-pl],[data-ochk],[data-xans],[data-xtile],[data-xflip]'))play('tap')},true);
+document.addEventListener('click',e=>{if(e.target.closest('button,.tile,a.vbtn,.actabs a')&&!e.target.closest('#otest,[data-ans],[data-tile],[data-flip],[data-mc],[data-pl],[data-ochk],[data-xans],[data-xtile],[data-xflip],[data-tychk],[data-rans]'))play('tap')},true);
 applyOpts();
 
 // ---------- videos ----------
@@ -1673,7 +1694,7 @@ blender:{name:'Blender Academy',c:'#ff6b4a',intro:'Make your own 3D models, text
   quiz:[['Which key inserts a keyframe?',['K','I','F','A'],1,'I inserts a keyframe.'],['Where do you change how smooth the motion between keyframes is?',['Graph Editor','UV Editor','Outliner','Shader Editor'],0,'The Graph Editor shows and edits the motion curves.'],['A ball that squashes when it hits the ground is using:',['Squash and stretch','Seams','Roughness','Collections'],0,'It is one of the 12 principles of animation.']],
   chal:{t:'Coin spin',task:'Animate a coin that spins and bobs up and down, and loops forever with no jump.',hint:'Make the last keyframe match the first, and set the curve to Linear for the spin.'}},
  {id:'export',name:'Get models into Unity',learn:'Export your models so they show up the right size and the right way round in Unity.',
-  videos:[],
+  videos:[['PitiIT: Blender to Unity export, fix axis, scale and textures','oBhCxC1hUg4',0]],
   steps:['Apply all transforms (Ctrl+A > All Transforms)','Export with File > Export > FBX and tick Selected Objects','Drag the FBX into Unity and check the size against a 1 m cube','Put the textures in Unity and make a material for them'],
   cards:[['FBX','The most common file type for moving models into Unity.'],['Apply All Transforms','Resets rotation and scale to clean values before export.'],['Selected Objects','An export option so only what you selected goes into the file.'],['1 Blender unit','1 meter. Unity also uses 1 unit as 1 meter.'],['Origin','The object\'s pivot point. Unity rotates and places it around this point.']],
   quiz:[['Which file type is most used to move models into Unity?',['.blend1','.fbx','.png','.wav'],1,'FBX is the common choice.'],['Your model is rotated wrong in Unity. A good first fix:',['Apply transforms in Blender before export','Repaint the texture','Add more faces','Change the frame rate'],0,'Apply transforms first, then export again.'],['The pivot point Unity spins your model around is the:',['Seam','Origin','Material','Keyframe'],1,'Set the origin where you want the pivot, like at the bottom of a character\'s feet.']],
@@ -1705,7 +1726,7 @@ pixel:{name:'Pixel Art Academy',c:'#e8b23a',intro:'Sprites, tiles and animation 
   quiz:[['A seamless tile:',['Has no visible lines when repeated','Has a border','Is always 64 x 64','Is animated'],0,'Seamless tiles repeat cleanly.'],['Where do you pick tiles to paint in Unity?',['Tile Palette','Inspector','Console','Animator'],0,'Window > 2D > Tile Palette.'],['A Rule Tile is useful because:',['It picks edges and corners for you','It plays sound','It makes tiles bigger','It is required'],0,'It saves you placing every edge by hand.']],
   chal:{t:'Mini level',task:'Make a tileset (ground, edges, corners, a platform and a decoration) and paint a small level in Unity.',hint:'Test seams by repeating your tile 3 x 3 in Aseprite with View > Tiled Mode.'}},
  {id:'unity',name:'Pixel art in Unity',learn:'Import settings so your pixels stay sharp and the right size.',
-  videos:[],
+  videos:[['tekkmood: Fix blurry pixel art and wrong colors in Unity 6','5ivZksOX45g',0]],
   steps:['Set Filter Mode to Point (no filter) on your sprites','Set Compression to None','Set Pixels Per Unit to your tile size (like 16)','Slice a sprite sheet in the Sprite Editor'],
   cards:[['Filter Mode: Point','Stops Unity from blurring pixel art.'],['Compression: None','Stops colors from getting muddy.'],['Pixels Per Unit','How many pixels make 1 Unity unit. Match your tile size.'],['Sprite Editor > Slice','Cuts a sprite sheet into separate sprites.'],['Pixel Perfect Camera','A camera component that keeps pixels crisp and even.']],
   quiz:[['Your pixel art looks blurry in Unity. Change:',['Filter Mode to Point (no filter)','The audio','Pixels Per Unit to 1000','Nothing'],0,'Bilinear filtering blurs. Point keeps it sharp.'],['Tiles are 16 x 16. Pixels Per Unit should be:',['1','16','100','256'],1,'Then one tile is exactly one Unity unit.'],['To cut a sprite sheet into sprites, use:',['Sprite Editor > Slice','Ctrl+X','The Console','The Animator'],0,'Set Sprite Mode to Multiple first.']],
@@ -1737,7 +1758,7 @@ music:{name:'Game Music Academy',c:'#8e6bd8',intro:'Music theory, melodies, them
   quiz:[['A leitmotif is:',['A theme tied to a character or place','A drum fill','A sound effect','A volume setting'],0,'It keeps coming back in different forms.'],['To make a hero theme feel sad, try:',['A minor key and a slower tempo','More drums','Louder volume','Speeding it up'],0,'Minor and slow usually reads as sad.'],['Why reuse a theme in different moods?',['It ties the game together and the player feels the connection','It saves file space only','It is required','No reason'],0,'Players recognise it and it means more each time.']],
   chal:{t:'Three moods',task:'Make 3 versions of one theme: calm village, tense dungeon, epic boss.',hint:'Change one thing at a time first: key, then tempo, then instruments.'}},
  {id:'loops',name:'Loops for games',learn:'Music that loops forever without a bump, and layers that change with the action.',
-  videos:[],
+  videos:[['Nich Mebane: Creating a seamless loop in Reaper','EJFbBq-9AuM',0]],
   steps:['Make a loop where the end leads smoothly into the start','Export an intro part and a loop part','Add a second layer (drums) that can fade in for action','In Unity, tick Loop on an Audio Source and test it'],
   cards:[['Seamless loop','Music that repeats with no gap or bump at the loop point.'],['Loop point','Where the music jumps back to.'],['Intro + loop','A short start that plays once, then a part that repeats forever.'],['Layers (stems)','Separate parts (drums, bass, melody) that the game can fade in and out.'],['Audio Source > Loop','The Unity checkbox that makes a clip repeat.']],
   quiz:[['A bump when music repeats means:',['The loop point is not clean','The volume is too low','The key is wrong','Nothing'],0,'Check that the end flows into the start, with no gap of silence.'],['Fading in a drum layer when enemies appear is called:',['Adaptive music (layers)','A cadence','A seam','Dithering'],0,'The game changes the music by turning layers up and down.'],['In Unity, to repeat a music clip:',['Tick Loop on the Audio Source','Use Ctrl+R','Add a Collider','Change the BPM'],0,'Loop is a checkbox on the Audio Source.']],
@@ -1751,7 +1772,7 @@ music:{name:'Game Music Academy',c:'#8e6bd8',intro:'Music theory, melodies, them
 ]},
 design:{name:'Game Design Academy',c:'#3d7bd9',intro:'What makes games fun, how they feel, and how to actually finish them.',topics:[
  {id:'loop',name:'Core loop and fun',learn:'The main thing the player does over and over, and why it is fun.',
-  videos:[],
+  videos:[['Tim Cain (co-creator of Fallout): Core game loops','aDE69s3pp7M',0]],
   steps:['Write your game\'s core loop in one sentence','List the 3 verbs the player does most (run, shoot, loot)','Play a game you love and write down its core loop','Cut one idea that does not help your core loop'],
   cards:[['Core loop','The main actions the player repeats, like explore, fight, loot, upgrade.'],['Mechanic','A rule or action in the game, like jumping or crafting.'],['Feedback','How the game shows the player what happened: sounds, flashes, numbers.'],['Goal','What the player is trying to do. Clear goals keep players playing.'],['Verb','A thing the player can do. Good games have a few great verbs.']],
   quiz:[['A core loop is:',['The main actions the player repeats','The menu music','The save system','The credits'],0,'Get this fun first, then build the rest.'],['Which is a mechanic?',['Double jump','The logo','The game\'s name','The box art'],0,'Mechanics are the rules and actions.'],['Why cut ideas that do not fit the core loop?',['They take time and distract from what makes it fun','They make the game too short','They are free','You never should'],0,'Less, but better.']],
@@ -1769,13 +1790,13 @@ design:{name:'Game Design Academy',c:'#3d7bd9',intro:'What makes games fun, how 
   quiz:[['An enemy glowing before it attacks is:',['Telegraphing','Hit pause','A seam','A loop'],0,'It gives the player a fair chance.'],['Your friend keeps dying without knowing why. Fix:',['Readability and feedback','The music key','The file size','The credits'],0,'They need to see and hear what is hurting them.'],['The best way to find confusing parts is to:',['Watch someone else play without helping','Play it yourself 100 times','Ask nobody','Add more enemies'],0,'You know too much about your own game.']],
   chal:{t:'Fair fights',task:'Give every enemy attack a clear warning (look and sound) and test it on someone.',hint:'Shape, color and sound together are best.'}},
  {id:'levels',name:'Level design basics',learn:'Teach, test and twist: levels that teach the player without words.',
-  videos:[],
+  videos:[["Game Maker's Toolkit: Super Mario 3D World's 4 step level design",'dBmIkEvEBtA',0]],
   steps:['Make a safe spot where the player can try a new move','Then a test of that move with a small risk','Then a twist that mixes it with something else','Use a landmark so the player knows where to go'],
   cards:[['Teach, test, twist','Show a mechanic safely, test it, then change it up.'],['Landmark','A big, easy to see thing that helps players find their way.'],['Pacing','Mixing hard parts and calm parts so players do not get tired.'],['Gating','Blocking an area until the player has a key or skill.'],['Breadcrumbs','Coins or lights that lead the player the right way.']],
   quiz:[['Teach, test, twist means:',['Show safely, test it, then change it up','Start with the hardest part','Write a tutorial page','Add more text'],0,'Players learn by doing.'],['Players keep getting lost. Add:',['Landmarks and breadcrumbs','More enemies','A harder boss','Darker lighting'],0,'Give their eyes something to follow.'],['Good pacing means:',['Mixing tense and calm parts','Always maximum action','No breaks at all','Only cutscenes'],0,'Rest makes the hard parts hit harder.']],
   chal:{t:'One mechanic level',task:'Build one short level that teaches, tests and twists a single mechanic with no text.',hint:'Pick one thing, like a moving platform, and show it 3 ways.'}},
  {id:'scope',name:'Scope and finishing',learn:'Plan games small enough to actually finish.',tip:'Finished and small beats huge and half done. Every finished game teaches you more than ten unfinished ones.',
-  videos:[],
+  videos:[['Tim Ruswick: Working on your first game? Cut it in half!','kEgjLUTEiMc',0],['Overload: Your first game is too big','yZZ_0h1J0Sc',0]],
   steps:['List every feature you want, then cut it in half','Pick the MVP: the smallest version that is still fun','Set a finish date and stick to it','Ship it to a friend or on itch.io'],
   cards:[['Scope','How big your project is. Beginners should go small.'],['MVP','Minimum viable product: the smallest version that is still fun.'],['Feature creep','Adding more and more ideas so the game never gets finished.'],['Vertical slice','One small part of the game made to final quality.'],['Polish','Final details and juice once everything works.']],
   quiz:[['Feature creep is:',['Adding more and more ideas so you never finish','A kind of enemy','A Unity tool','Polish'],0,'It is the number one reason games never ship.'],['An MVP is:',['The smallest version that is still fun','The most valuable player','The final release','A marketing plan'],0,'Build that first.'],['A vertical slice is:',['One small part made to final quality','The whole game in grey boxes','A pixel art style','A sound effect'],0,'It shows what the full game will look like.']],
@@ -1870,14 +1891,165 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='xgq'){XA.gq=e.target.value;$('xglist').innerHTML=xGlossList()}});
 function xSeenFromVideo(task){const[,k,id]=task.split(':');if(!ACADS[k])return;const o=XS(k);if(!o.seen[id]){o.seen[id]=1;acadChange('Lesson video finished!','+10 XP');renderX()}}
 
+// ================= TYPE THE CODE (C#) =================
+// [what to type, accepted answers (spaces don't matter), hint]
+const CS_TYPE={
+vars:[['Make an int called lives set to 3',['int lives = 3;'],'type name = value;'],['Make a float called speed set to 5.5',['float speed = 5.5f;'],'Floats need an f on the end.']],
+math:[['Add 10 to score the short way',['score += 10;'],'Use +='],['Take 1 away from lives',['lives--;','lives -= 1;','lives = lives - 1;','--lives;'],'The shortest way is two minus signs.']],
+if:[['If health is 0 or less, call Die()',['if (health <= 0) Die();','if (health <= 0) { Die(); }'],'if (check) Thing();'],['If ammo equals 0, call Reload()',['if (ammo == 0) Reload();','if (ammo == 0) { Reload(); }'],'Equals in a check is two = signs.']],
+loops:[['The first line of a for loop: i from 0 up to (not including) 10',['for (int i = 0; i < 10; i++)'],'for (start; check; step)'],['The first line of a foreach going through every Enemy e in enemies',['foreach (Enemy e in enemies)','foreach (var e in enemies)'],'foreach (Type name in list)']],
+lists:[['Make an empty List of ints called scores',['List<int> scores = new List<int>();','List<int> scores = new();','var scores = new List<int>();'],'List<int> name = new List<int>();'],['Add "Sword" to a list called items',['items.Add("Sword");'],'list.Add(thing);']],
+methods:[['The first line of a method Jump that gives nothing back and takes nothing',['void Jump()','public void Jump()','private void Jump()'],'void Name()'],['Call TakeDamage with 5',['TakeDamage(5);'],'Name(value);']],
+classes:[['Make a new Rat and store it in r',['Rat r = new Rat();','var r = new Rat();','Rat r = new();'],'Type name = new Type();'],['The first line of a public class called Weapon',['public class Weapon'],'public class Name']],
+mono:[['Get the Rigidbody2D and store it in rb',['rb = GetComponent<Rigidbody2D>();'],'GetComponent<Type>()'],['The first line of Unity\'s Update method',['void Update()','private void Update()'],'Same as Start, but Update.']],
+move:[['Read the raw Horizontal axis into a float x',['float x = Input.GetAxisRaw("Horizontal");'],'Input.GetAxisRaw("Horizontal")'],['Move up by speed times Time.deltaTime using Translate',['transform.Translate(Vector3.up * speed * Time.deltaTime);','transform.Translate(Vector2.up * speed * Time.deltaTime);'],'transform.Translate(direction * speed * Time.deltaTime);']],
+phys:[['The first line of the 2D trigger enter method',['void OnTriggerEnter2D(Collider2D other)','private void OnTriggerEnter2D(Collider2D other)','void OnTriggerEnter2D(Collider2D collision)','void OnTriggerEnter2D(Collider2D col)'],'void OnTriggerEnter2D(Collider2D other)'],['Destroy this GameObject',['Destroy(gameObject);'],'Destroy(gameObject);  small g']],
+corou:[['Wait 2 seconds inside a coroutine',['yield return new WaitForSeconds(2f);','yield return new WaitForSeconds(2);'],'yield return new WaitForSeconds(...);'],['Start a coroutine called Fade',['StartCoroutine(Fade());'],'StartCoroutine(Name());']],
+inherit:[['The first line of a public class Rat that is an Enemy',['public class Rat : Enemy','class Rat : Enemy'],'Use a colon.'],['The first line of a public override of a void method Attack',['public override void Attack()','protected override void Attack()'],'public override void Name()']],
+enums:[['Make an enum State with Idle, Walk, Run',['enum State { Idle, Walk, Run }','public enum State { Idle, Walk, Run }'],'enum Name { A, B, C }'],['Set state to Run',['state = State.Run;'],'state = State.Something;']],
+events:[['Subscribe ShowGameOver to Player.OnDied',['Player.OnDied += ShowGameOver;'],'+= to subscribe'],['Fire the OnDied event safely',['OnDied?.Invoke();'],'?.Invoke()']],
+debug:[['Print Hello to the Console',['Debug.Log("Hello");'],'Debug.Log("...");'],['Print a red error that says Missing rb',['Debug.LogError("Missing rb");'],'LogError is red.']]
+};
+const TYPED=CS.flatMap(t=>(CS_TYPE[t.id]||[]).map((q,i)=>({id:t.id+'.t'+i,topic:t.id,ask:q[0],ans:q[1],hint:q[2]})));
+const codeNorm=s=>String(s).trim().replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').replace(/\s*([=+\-*/<>!&|;,(){}\[\].:?])\s*/g,'$1');
+const TYX={val:{},res:{},tries:{}};
+function typeTab(){const a=A(),L=TYPED.filter(inTopic);
+ return `<p class="lead">Type the code yourself. Spaces don't matter, but spelling, capital letters and the ; do. Each one right gives 10 XP.</p><div class="bar2">${topicSelAll('ttopic')}<span class="meta">${L.filter(x=>a.typed[x.id]).length} of ${L.length} solved</span></div>`+L.map(x=>{const done=!!a.typed[x.id],r=TYX.res[x.id],tr=TYX.tries[x.id]||0;
+  return `<article class="lesson ${done?'done':''}"><header><div><h3>${esc(x.ask)}</h3><p class="meta" style="margin:2px 0 0">${esc(CS.find(t=>t.id===x.topic).name)}${done?' · solved':''}</p></div></header>
+  <div class="tyrow"><input class="fld tyin ${r===true?'ok':r===false?'bad':''}" data-ty="${x.id}" value="${esc(TYX.val[x.id]??(done?x.ans[0]:''))}" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type the code here"><button class="go" data-tychk="${x.id}">Check</button></div>
+  ${r===true?'<p class="explain"><b>Correct!</b></p>':r===false?`<p class="explain"><b>Not quite.</b> Hint: <code>${esc(x.hint)}</code>${tr>=2?`<br>Answer: <code>${esc(x.ans[0])}</code>`:''}</p>`:''}</article>`}).join('')}
+function tyCheck(id){const x=TYPED.find(q=>q.id===id),inp=document.querySelector(`[data-ty="${id}"]`);if(!x||!inp)return;const v=inp.value;TYX.val[id]=v;
+ const ok=x.ans.some(a=>codeNorm(a)===codeNorm(v));TYX.res[id]=ok;if(!ok)TYX.tries[id]=(TYX.tries[id]||0)+1;
+ if(ok){const a=A();if(!a.typed[id]){a.typed[id]=1;keepY(()=>acadChange('+10 XP','You typed it right!','right'))}else{play('right');keepY(renderAcad)}}else{play('wrong');keepY(renderAcad)}}
+document.addEventListener('click',e=>{if($('acad').hidden)return;const t=e.target.closest('[data-tychk]');if(t)tyCheck(t.dataset.tychk)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-ty]')){e.preventDefault();tyCheck(e.target.dataset.ty)}});
+document.addEventListener('input',e=>{if(e.target.matches('[data-ty]'))TYX.val[e.target.dataset.ty]=e.target.value});
+document.addEventListener('change',e=>{if(e.target.id==='ttopic'){AC.topic=e.target.value;renderAcad()}});
+
+// ================= GAME STUDIO: MY GAME + JOB BOARD =================
+const GPH=[['plan','Plan'],['core','Core gameplay'],['content','Content'],['polish','Polish'],['ship','Ship it']];
+const GAME_TPL=[
+ ['plan','Write a one page design: core loop, 3 verbs and the goal','#ac-design-lessons','Design: core loop'],
+ ['plan','List every sprite, sound and level you need (keep it small!)','#ac-design-lessons','Design: scope'],
+ ['plan','Post art and music jobs for your teammate on the Job Board','#studio-jobs','Job Board'],
+ ['core','New Unity 2D project with the player sprite on screen','#world-unity','Unity world'],
+ ['core','Player runs left and right','#cs-lessons','C# lessons'],
+ ['core','Player jumps, but only when touching the ground','#cs-lessons','C# lessons'],
+ ['core','Camera follows the player','',''],
+ ['core','Player can shoot: the bullet flies and hits things','',''],
+ ['core','First enemy walks back and forth and hurts the player','',''],
+ ['core','Player health, death and restart','',''],
+ ['content','Tileset made and the first level painted','#ac-pixel-lessons','Pixel Art: tiles'],
+ ['content','Player animations: idle, run, jump and shoot','#ac-pixel-lessons','Pixel Art: animation'],
+ ['content','3 enemy types made with ScriptableObjects','#ac-design-lessons','Design: tuning'],
+ ['content','Pickups: health and ammo','',''],
+ ['content','Levels 2 and 3','#ac-design-lessons','Design: levels'],
+ ['content','A boss fight with a clear warning before each attack','#ac-design-lessons','Design: feedback'],
+ ['polish','Main menu, pause menu and game over screen','',''],
+ ['polish','Music and sound effects in the game','#ac-music-lessons','Music: sound effects'],
+ ['polish','Juice: screenshake, hit flash and particles','#ac-design-lessons','Design: game feel'],
+ ['polish','Someone else plays it, then fix the top 5 problems','',''],
+ ['ship','Make a Windows build that runs on another PC','',''],
+ ['ship','Put it on itch.io with screenshots','',''],
+ ['ship','Share it with friends and family','','']];
+function G(){const a=A();if(!a.game||!Array.isArray(a.game.ms))a.game={name:'',ms:GAME_TPL.map((m,i)=>({id:'g'+i,ph:m[0],t:m[1],l:m[2],lt:m[3]}))};return a.game}
+const gameDone=()=>G().ms.filter(m=>m.d).length;
+const gameMax=()=>G().ms.length*20;
+let GTAB='game';
+function renderStudio(){
+ if($('studio').hidden)return;const g=G(),d=gameDone(),J=allJobs();
+ $('gstats').innerHTML=[[d,g.ms.length,'milestones done'],[GPH.filter(([p])=>{const L=g.ms.filter(m=>m.ph===p);return L.length&&L.every(m=>m.d)}).length,GPH.length,'phases finished'],[J.filter(j=>j.st==='open').length,'','open jobs'],[J.filter(j=>j.st==='taken').length,'','jobs in progress']].map(([a,b,l])=>`<div class="stat"><b>${a}${b!==''?`<small>/${b}</small>`:''}</b><span>${l}</span></div>`).join('');
+ $('gtabs').innerHTML=[['game','My Game'],['jobs','Job Board']].map(([t,n])=>`<a href="#studio-${t}" class="${GTAB===t?'on':''}">${n}</a>`).join('');
+ $('gbody').innerHTML=GTAB==='jobs'?jobsTab():gameTab();
+}
+function gameTab(){const g=G();
+ return `<p class="lead">Your real game, one milestone at a time. Each milestone done gives 20 XP. Change it however you like: rename, add or delete milestones.</p>
+ <label class="fl">Game name<input class="fld" id="gname" value="${esc(g.name)}" placeholder="Name your game, like Mouse Musketeer" style="max-width:420px"></label>
+ ${GPH.map(([p,pn])=>{const L=g.ms.filter(m=>m.ph===p),dn=L.filter(m=>m.d).length;return `<article class="lesson ${L.length&&dn===L.length?'done':''}"><header><div><h3>${pn}</h3><p class="meta" style="margin:2px 0 0">${dn} of ${L.length} done</p></div></header><div class="bar"><i style="width:${L.length?dn/L.length*100:0}%"></i></div>
+  ${L.map(m=>`<div class="task gms ${m.d?'d':''}"><input type="checkbox" data-gms="${m.id}" ${m.d?'checked':''} aria-label="${esc(m.t)}"><span>${esc(m.t)}${m.l?` <a class="mini2" href="${esc(m.l)}">Learn: ${esc(m.lt)}</a>`:''}</span><em>+20</em><button class="xdel" data-gdel="${m.id}" title="Delete this milestone" aria-label="Delete">×</button></div>`).join('')||'<p class="meta">Nothing here yet.</p>'}</article>`}).join('')}
+ <article class="lesson"><h3>Add a milestone</h3><div class="tyrow"><input class="fld" id="gnew" placeholder="Like: Rats can climb walls"><select class="fld" id="gph" style="width:auto">${GPH.map(([p,pn])=>`<option value="${p}">${pn}</option>`).join('')}</select><button class="go" id="gadd">Add</button></div></article>
+ <p><button class="mini" id="greset">Start over with the starter plan</button></p>`}
+// ---- jobs live on each person's own team card, so nobody needs new Firebase rules ----
+const JKINDS={art:'Art / sprite',anim:'Animation',music:'Music',sfx:'Sound effect',code:'Code',other:'Other'};
+const mateName=id=>id===ME?'You':((TEAM[id]||{}).name||'Teammate');
+function allJobs(){const out=[],claims=[];
+ for(const uid of Object.keys(TEAM))for(const c of (TEAM[uid].claims||[]))claims.push({...c,who:uid});
+ for(const uid of Object.keys(TEAM))for(const j of (TEAM[uid].jobs||[])){
+  const k=uid+':'+j.id,c=claims.filter(c=>c.k===k).sort((a,b)=>b.at-a.at)[0];
+  let st='open';if(j.closed)st='closed';else if(c&&c.st==='done'&&c.at>(j.redo||0))st='done';else if(c)st='taken';
+  out.push({...j,by:uid,k,c,st})}
+ return out.sort((a,b)=>b.at-a.at)}
+function writeMine(field,arr){if(!teamRef){toast('Sign in first','The job board needs you to be signed in.',false);return}TEAM[ME]={...(TEAM[ME]||{}),[field]:arr};FB.setDoc(teamRef,{[field]:arr},{merge:true}).catch(()=>toast('Could not save','Check your internet and try again.',false));renderStudio()}
+const myJobs=()=>[...((TEAM[ME]||{}).jobs||[])],myClaims=()=>[...((TEAM[ME]||{}).claims||[])];
+const safeLink=u=>/^https?:\/\//i.test(u||'')?u:'';
+function jobsTab(){
+ if(!ME)return '<p class="lead">Sign in to use the Job Board.</p>';
+ const J=allJobs(),sec=(t,L,open)=>`<h3 class="h3">${t} (${L.length})</h3>${L.length?L.map(jobCard).join(''):'<p class="meta">None.</p>'}`;
+ return `<p class="lead">Ask your teammate for something you need, like a sprite, a song or a sound. They pick it up, make it, and mark it done. You check it and accept it.</p>
+ <article class="lesson"><h3>Post a new job</h3><div class="tyrow"><input class="fld" id="jt" placeholder="What do you need? Like: rat enemy walk animation, 32 x 32" maxlength="120"><select class="fld" id="jk" style="width:auto">${Object.entries(JKINDS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></div>
+ <textarea class="fld" id="jd" placeholder="Details (optional): size, colors, mood, length, anything that helps" maxlength="600" style="margin-top:8px"></textarea><div class="row2"><button class="go" id="jpost">Post job</button></div></article>
+ ${sec('Open jobs',J.filter(j=>j.st==='open'))}${sec('In progress',J.filter(j=>j.st==='taken'))}${sec('Done, waiting to be checked',J.filter(j=>j.st==='done'))}
+ <details><summary>Finished jobs (${J.filter(j=>j.st==='closed').length})</summary>${J.filter(j=>j.st==='closed').map(jobCard).join('')||'<p class="meta">None yet.</p>'}</details>`}
+function jobCard(j){const mine=j.by===ME,iDo=j.c&&j.c.who===ME,lk=j.c&&safeLink(j.c.link);let btn='',line='';
+ if(j.st==='open')btn=mine?`<button class="mini" data-jdel="${j.id}">Delete</button>`:`<button class="go" data-jtake="${j.k}">I'll do it</button>`;
+ else if(j.st==='taken'){line=`${iDo?'You are':esc(mateName(j.c.who))+' is'} working on it${j.redo&&j.c.at<j.redo?' · changes were asked for':''}.`;if(iDo)btn=`<button class="go" data-jdone="${j.k}">Mark done</button><button class="mini" data-jdrop="${j.k}">Give it back</button>`}
+ else if(j.st==='done'){line=`${iDo?'You':esc(mateName(j.c.who))} finished it${lk?` · <a href="${esc(lk)}" target="_blank" rel="noopener">Open the file</a>`:''}${j.c.note?` · "${esc(j.c.note)}"`:''}`;if(mine)btn=`<button class="go" data-jok="${j.id}">Accept</button><button class="mini" data-jredo="${j.id}">Needs changes</button>`}
+ else line=`Finished by ${esc(mateName(j.c?j.c.who:''))}${lk?` · <a href="${esc(lk)}" target="_blank" rel="noopener">Open the file</a>`:''}`;
+ return `<div class="job st-${j.st}"><div style="flex:1 1 260px"><span class="tag">${esc(JKINDS[j.kind]||'Other')}</span> <b>${esc(j.t)}</b><div class="meta">Asked by ${esc(mateName(j.by))}${j.d?` · ${esc(j.d)}`:''}</div>${line?`<div class="meta">${line}</div>`:''}</div><div class="row2" style="margin:0">${btn}</div></div>`}
+document.addEventListener('click',e=>{
+ if($('studio').hidden)return;let t;
+ if(e.target.id==='gadd'){const v=$('gnew').value.trim();if(!v)return;G().ms.push({id:'c'+Date.now(),ph:$('gph').value,t:v.slice(0,140),l:'',lt:''});save();keepY(renderStudio);play('tick')}
+ else if(t=e.target.closest('[data-gdel]')){const m=G().ms.find(x=>x.id===t.dataset.gdel);if(m&&confirm(`Delete "${m.t}"?`)){G().ms=G().ms.filter(x=>x!==m);save();keepY(renderStudio)}}
+ else if(e.target.id==='greset'){if(confirm('Start over with the starter plan? Your game name stays, but your milestones and ticks are replaced.')){const n=G().name;A().game=null;G().name=n;save();keepY(renderStudio)}}
+ else if(e.target.id==='jpost'){const v=$('jt').value.trim();if(!v){$('jt').focus();return}const J=myJobs();J.push({id:'j'+Date.now(),t:v.slice(0,120),kind:$('jk').value,d:$('jd').value.trim().slice(0,600),at:Date.now()});writeMine('jobs',J);play('tick');toast('Job posted','Your teammate will see it on their Job Board.',false)}
+ else if(t=e.target.closest('[data-jdel]')){if(confirm('Delete this job?'))writeMine('jobs',myJobs().filter(j=>j.id!==t.dataset.jdel))}
+ else if(t=e.target.closest('[data-jtake]')){const C=myClaims().filter(c=>c.k!==t.dataset.jtake);C.push({k:t.dataset.jtake,st:'taken',at:Date.now()});writeMine('claims',C);play('tick')}
+ else if(t=e.target.closest('[data-jdrop]')){writeMine('claims',myClaims().filter(c=>c.k!==t.dataset.jdrop))}
+ else if(t=e.target.closest('[data-jdone]')){const link=(prompt('Paste a link to the file (Google Drive, Discord and so on). You can leave it empty.','')||'').trim(),note=(prompt('Any note for your teammate? You can leave it empty.','')||'').trim();
+  const C=myClaims().filter(c=>c.k!==t.dataset.jdone);C.push({k:t.dataset.jdone,st:'done',link:safeLink(link),note:note.slice(0,200),at:Date.now()});writeMine('claims',C);acadChange('Job done!','Nice teamwork','chal')}
+ else if(t=e.target.closest('[data-jok]')){writeMine('jobs',myJobs().map(j=>j.id===t.dataset.jok?{...j,closed:Date.now()}:j));play('match')}
+ else if(t=e.target.closest('[data-jredo]')){writeMine('jobs',myJobs().map(j=>j.id===t.dataset.jredo?{...j,redo:Date.now()}:j))}
+});
+document.addEventListener('change',e=>{if($('studio').hidden)return;const c=e.target;
+ if(c.dataset.gms){const m=G().ms.find(x=>x.id===c.dataset.gms);if(!m)return;m.d=c.checked?1:0;if(c.checked){floatXP(20);const L=G().ms.filter(x=>x.ph===m.ph);keepY(()=>acadChange('Milestone done! +20 XP',m.t,L.every(x=>x.d)?'world':'chal'));if(L.every(x=>x.d))celebrate('PHASE DONE!',GPH.find(p=>p[0]===m.ph)[1])}else{save();keepY(renderStudio)}}
+ else if(c.id==='gname'){G().name=c.value.trim().slice(0,60);save();renderMenu()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gnew'){e.preventDefault();$('gadd').click()}});
+
+// ================= WEEKLY REVIEW =================
+let RV=null;
+function reviewPool(){const a=A(),pool=[],mk=(q,o,c,e,from,code)=>({q,o,c,e,from,code});
+ for(const t of CS)if(a.seen[t.id]||a.quiz[t.id])for(const q of t.quiz)pool.push(mk(q[0],q[1],q[2],q[3],'C#: '+t.name,q[4]));
+ for(const k of XA_IDS){const o=XS(k);for(const t of ACADS[k].topics)if(o.seen[t.id]||o.quiz[t.id])for(const q of t.quiz)pool.push(mk(q[0],q[1],q[2],q[3],ACADS[k].name+': '+t.name))}
+ const deck=(cards,known,from)=>{for(const c of cards)if(known[c.id]){const others=shuffle(cards.filter(x=>x.id!==c.id)).slice(0,3).map(x=>x.b);const o=shuffle([c.b,...others]);pool.push(mk(`What does "${c.f}" mean?`,o,o.indexOf(c.b),c.b,from))}};
+ deck(CARDS,a.known,'C# flashcards');for(const k of XA_IDS)deck(XCARDS[k],XS(k).known,ACADS[k].name+' flashcards');
+ return pool}
+const reviewWeeks=()=>Object.values(A().review||{}).filter(v=>v>=70).length;
+function renderReview(){
+ if($('review').hidden)return;const best=A().review[weekId()]||0,pool=reviewPool();
+ if(!RV){$('rbody').innerHTML=`<p class="lead">10 mixed questions from everything you have already learned, so you don't forget it. Score 70% or more to earn 30 XP (once a week).</p>
+  <p><b>This week:</b> ${best?`best ${best}%${best>=70?' · passed!':''}`:'not taken yet'} · <b>Weeks passed:</b> ${reviewWeeks()}</p>
+  ${pool.length>=5?`<button class="go" id="rstart">Start this week's review</button>`:'<p class="meta">Finish a few lessons or learn some flashcards first. The review only asks about things you have already studied.</p>'}`;return}
+ if(RV.i>=RV.qs.length){const pct=Math.round(RV.score/RV.qs.length*100);$('rbody').innerHTML=`<div class="qres"><h3 class="h3">${pct>=70?'Review passed!':'Keep going'}</h3><p class="bigscore">${RV.score} / ${RV.qs.length} · ${pct}%</p><p>${pct>=70?'Your memory is in good shape.':'Look back at the topics you missed, then try again.'}</p>${RV.miss.length?`<p class="meta">Look at again: ${[...new Set(RV.miss)].map(esc).join(', ')}</p>`:''}<div class="row2"><button class="go" id="rstart">Try again</button><button id="rback">Done</button></div></div>`;return}
+ const q=RV.qs[RV.i];
+ $('rbody').innerHTML=`<div class="bar2"><b>Weekly review</b><span class="meta">Question ${RV.i+1} of ${RV.qs.length} · Score ${RV.score}</span></div><div class="qcard"><p class="meta" style="margin:0 0 4px">${esc(q.from)}</p><p class="qq">${esc(q.q)}</p>${q.code?`<pre class="code"><code>${esc(q.code)}</code></pre>`:''}
+ <div class="opts">${q.order.map(oi=>{let cls='';if(RV.ans!=null){if(oi===q.c)cls='right';else if(oi===RV.ans)cls='wrong'}return`<button class="opt ${cls}" data-rans="${oi}" ${RV.ans!=null?'disabled':''}>${esc(q.o[oi])}</button>`}).join('')}</div>
+ ${RV.ans!=null?`<p class="explain"><b>${RV.ans===q.c?'Correct!':'Not quite.'}</b> ${esc(q.e)}</p><button class="go" id="rnext">${RV.i+1<RV.qs.length?'Next question':'See my score'}</button>`:''}</div>`}
+document.addEventListener('click',e=>{if($('review').hidden)return;const id=e.target.id;let t;
+ if(id==='rstart'){RV={qs:shuffle(reviewPool()).slice(0,10).map(q=>({...q,order:shuffle(q.o.map((_,i)=>i))})),i:0,score:0,ans:null,miss:[]};renderReview()}
+ else if(id==='rback'){RV=null;renderReview()}
+ else if(t=e.target.closest('[data-rans]')){if(RV.ans!=null)return;RV.ans=Number(t.dataset.rans);const q=RV.qs[RV.i],ok=RV.ans===q.c;if(ok)RV.score++;else RV.miss.push(q.from);play(ok?'right':'wrong');renderReview()}
+ else if(id==='rnext'){RV.i++;RV.ans=null;if(RV.i>=RV.qs.length){const pct=Math.round(RV.score/RV.qs.length*100),r=A().review,w=weekId(),was=r[w]||0;r[w]=Math.max(was,pct);if(pct>=70&&was<70){acadChange('Weekly review passed! +30 XP',`${pct}%`,'world')}else save()}renderReview()}});
+
 // ================= MENU + VIEWS =================
-const VIEWS=['menu','questv','acad','statsv','xacad'];let VCUR=null;
-function showView(v){if(VCUR&&VCUR!==v)play('whoosh');VCUR=v;for(const id of VIEWS){const el=$(id);if(el)el.hidden=id!==v}$('topnav').hidden=v==='menu';$('navtitle').textContent={acad:'C# for Gaming',questv:'Learner Space',statsv:'My Stats'}[v]||'';music(v==='menu'?'menu':'study');scrollTo(0,0)}
+const VIEWS=['menu','questv','acad','statsv','xacad','studio','review'];let VCUR=null;
+function showView(v){if(VCUR&&VCUR!==v)play('whoosh');VCUR=v;for(const id of VIEWS){const el=$(id);if(el)el.hidden=id!==v}$('topnav').hidden=v==='menu';$('navtitle').textContent={acad:'C# for Gaming',questv:'Learner Space',statsv:'My Stats',studio:'Game Studio',review:'Weekly Review'}[v]||'';music(v==='menu'?'menu':'study');scrollTo(0,0)}
 function route(){
  const h=location.hash||'#menu';
  if(h.startsWith('#world-')||h==='#quest'){showView('questv');const k=h.replace('#world-','');if(BY[k]&&cur!==BY[k])openWorld(k,false);else render()}
  else if(h.startsWith('#cs')){showView('acad');AC.tab=h.slice(4)||'lessons';if(!ACTABS.some(t=>t[0]===AC.tab))AC.tab='lessons';renderAcad()}
  else if(h==='#stats'){showView('statsv');renderStats()}
+ else if(h.startsWith('#studio')){GTAB=h==='#studio-jobs'?'jobs':'game';showView('studio');renderStudio()}
+ else if(h==='#review'){showView('review');renderReview()}
  else if(h.startsWith('#ac-')){const m=h.match(/^#ac-([a-z]+)-?([a-z]*)/)||[],k=m[1],tab=m[2];if(!ACADS[k]){go('#menu');return}if(XA.aid!==k){XA.aid=k;XA.topic='all';XA.card.deck=[];XA.quiz=null;XA.mem=null;XA.gq=''}XA.tab=XTABS.some(t=>t[0]===tab)?tab:'lessons';showView('xacad');$('navtitle').textContent=ACADS[k].name;renderX()}
  else{showView('menu');renderMenu()}
 }
@@ -1888,21 +2060,22 @@ function renderMenu(){
  $('mquest').textContent=P?(n?`Next up: ${n.w.name}, ${n.it.t}`:'Your path is complete!'):'Pick your path to start';
  const s=acadStats();$('mcs').textContent=`${s.seen}/${CS.length} lessons · ${s.passed}/${CS.length} quizzes passed · ${s.known} cards known · ${dueCount()} cards due today`;
  renderHome();
+ try{const g=G(),J=allJobs(),forMe=J.filter(j=>j.st==='open'&&j.by!==ME).length,check=J.filter(j=>j.st==='done'&&j.by===ME).length;$('mgame').textContent=`${g.name||'My Game'}: ${gameDone()}/${g.ms.length} milestones`+(forMe?` · ${forMe} job${forMe>1?'s':''} for you`:'')+(check?` · ${check} to check`:'');const b=A().review[weekId()]||0;$('mrev').textContent=b>=70?`Passed this week (${b}%)`:b?`Best this week: ${b}% (need 70%)`:'Not done this week yet'}catch(e){}
  for(const k of XA_IDS){const x=xStats(k),n=ACADS[k].topics.length;$('mx-'+k).textContent=`${x.seen}/${n} lessons · ${x.passed}/${n} quizzes passed · ${xDue(k).length} cards due`}
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.dataset.go)}});
 addEventListener('hashchange',route);
 
 // ================= ACADEMY STATE =================
-const ACTABS=[['lessons','Lessons'],['examples','Examples'],['cards','Flashcards'],['quiz','Quizzes'],['predict','Predict output'],['blanks','Fill the blank'],['order','Order the code'],['memory','Memory game'],['challenges','Challenges'],['projects','Projects'],['glossary','Glossary'],['cheat','Cheat sheet']];
+const ACTABS=[['lessons','Lessons'],['examples','Examples'],['cards','Flashcards'],['quiz','Quizzes'],['predict','Predict output'],['blanks','Fill the blank'],['order','Order the code'],['type','Type the code'],['memory','Memory game'],['challenges','Challenges'],['projects','Projects'],['glossary','Glossary'],['cheat','Cheat sheet']];
 const AC={tab:'lessons',topic:'vars',card:{deck:[],i:0,flip:false},quiz:null,mem:null};
-const A=()=>{S.acad=S.acad||{};for(const k of ['seen','quiz','known','chal','proj','pred','blank','ord'])S.acad[k]=S.acad[k]||{};S.acad.mem=S.acad.mem||{wins:0,best:{}};return S.acad};
+const A=()=>{S.acad=S.acad||{};for(const k of ['seen','quiz','known','chal','proj','pred','blank','ord','typed','review'])S.acad[k]=S.acad[k]||{};S.acad.mem=S.acad.mem||{wins:0,best:{}};return S.acad};
 const CARDS=CS.flatMap(t=>t.cards.map((c,i)=>({id:t.id+'.'+i,topic:t.id,f:c[0],b:c[1]})));
 const PSTEPS=CS_PROJECTS.reduce((a,p)=>a+p.steps.length,0);
-const ACAD_MAX=CS.length*10+CS.length*30+50+CS.length*25+PSTEPS*15+CARDS.length*2+10*20+PRED.length*5+BLNK.length*5+ORDS.length*10+X_MAX;
+const ACAD_MAX=CS.length*10+CS.length*30+50+CS.length*25+PSTEPS*15+CARDS.length*2+10*20+PRED.length*5+BLNK.length*5+ORDS.length*10+X_MAX+TYPED.length*10;
 function acadStats(){const a=A();return{seen:Object.keys(a.seen).length,passed:CS.filter(t=>(a.quiz[t.id]||0)>=80).length,known:Object.keys(a.known).length,chal:Object.keys(a.chal).length,proj:Object.keys(a.proj).length,final:(a.quiz.final||0)>=80,wins:Math.min(10,a.mem.wins||0),pred:Object.keys(a.pred).length,blank:Object.keys(a.blank).length,ord:Object.keys(a.ord).length}}
-function acadXP(){const s=acadStats();return s.seen*10+s.passed*30+(s.final?50:0)+s.chal*25+s.proj*15+s.known*2+s.wins*20+s.pred*5+s.blank*5+s.ord*10+xacadXP()}
-function acadChange(msg,sub,snd){const lv0=1+Math.floor(xp()/PER);save();const lv=1+Math.floor(xp()/PER);if(lv>lv0){play('level');toast(`Level up! You're level ${lv}`,`Rank: ${rank(xp())}`,false);celebrate('LEVEL UP!',`You're level ${lv} · ${rank(xp())}`)}else if(msg){play(snd||'tick');toast(msg,sub||'',false)}renderPlayer();renderAcad()}
+function acadXP(){const s=acadStats();return s.seen*10+s.passed*30+(s.final?50:0)+s.chal*25+s.proj*15+s.known*2+s.wins*20+s.pred*5+s.blank*5+s.ord*10+xacadXP()+Object.keys(A().typed).length*10+gameDone()*20+reviewWeeks()*30}
+function acadChange(msg,sub,snd){const lv0=1+Math.floor(xp()/PER);save();const lv=1+Math.floor(xp()/PER);if(lv>lv0){play('level');toast(`Level up! You're level ${lv}`,`Rank: ${rank(xp())}`,false);celebrate('LEVEL UP!',`You're level ${lv} · ${rank(xp())}`)}else if(msg){play(snd||'tick');toast(msg,sub||'',false)}renderPlayer();renderAcad();renderStudio();renderReview()}
 const topicSel=(id)=>`<select class="fld tsel" id="${id}">${CS.map(t=>`<option value="${t.id}" ${AC.topic===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`;
 const codeBlock=c=>`<div class="codewrap"><button class="mini copy" data-copy>Copy</button><pre class="code"><code>${esc(c)}</code></pre></div>`;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1913,7 +2086,7 @@ function renderAcad(){
  const s=acadStats();
  $('acstats').innerHTML=[[s.seen,CS.length,'lessons watched'],[s.passed,CS.length,'quizzes passed'],[s.known,CARDS.length,'cards known'],[s.chal,CS.length,'challenges done'],[s.proj,PSTEPS,'project steps'],[s.pred+s.blank+s.ord,PRED.length+BLNK.length+ORDS.length,'practice solved'],[dueCount(),CARDS.length,'cards due']].map(([a,b,l])=>`<div class="stat"><b>${a}<small>/${b}</small></b><span>${l}</span></div>`).join('');
  $('actabs').innerHTML=ACTABS.map(([k,n])=>`<a href="#cs-${k}" class="${AC.tab===k?'on':''}">${n}</a>`).join('');
- const f={lessons,examples,cards:cardsTab,quiz:quizTab,memory:memTab,challenges:chalTab,projects:projTab,cheat:cheatTab,predict:predictTab,blanks:blanksTab,order:orderTab,glossary:glossTab}[AC.tab];
+ const f={lessons,examples,cards:cardsTab,quiz:quizTab,memory:memTab,challenges:chalTab,projects:projTab,cheat:cheatTab,predict:predictTab,blanks:blanksTab,order:orderTab,glossary:glossTab,type:typeTab}[AC.tab];
  $('acbody').innerHTML=f();
  const ts=$('acbody').querySelector('.tsel');if(ts)ts.onchange=()=>{AC.topic=ts.value;if(AC.tab==='cards')AC.card.deck=[];renderAcad()};
 }
@@ -2098,6 +2271,11 @@ const BADGES=[
  ['pred10','Mind reader','Solve 10 predict-the-output questions','🔮',()=>acadStats().pred>=10],
  ['xq3','All-rounder','Pass quizzes in 3 different academies','🎨',()=>[acadStats().passed>0,...XA_IDS.map(k=>xStats(k).passed>0)].filter(Boolean).length>=3],
  ['xl10','Bookworm','Finish 10 lessons in the Blender, Pixel Art, Music or Design academies','📚',()=>XA_IDS.reduce((a,k)=>a+xStats(k).seen,0)>=10],
+ ['game1','Game maker','Finish a milestone in your own game','🕹️',()=>gameDone()>=1],
+ ['ship','Shipped!','Finish every Ship it milestone in your game','🚀',()=>{const L=G().ms.filter(m=>m.ph==='ship');return L.length>0&&L.every(m=>m.d)}],
+ ['job1','Team player','Finish a job for your teammate','🤝',()=>myClaims().some(c=>c.st==='done')],
+ ['review1','Sharp mind','Pass a weekly review','🔁',()=>reviewWeeks()>=1],
+ ['type10','Typist','Type 10 lines of C# correctly','⌨️',()=>Object.keys(A().typed).length>=10],
  ['notes','Note taker','Write notes on a level','📝',()=>Object.keys(S.notes||{}).length>=1],
  ['legend','Legend','Finish your whole path','💎',()=>!!P&&!nextUp()]
 ];
@@ -2133,7 +2311,7 @@ function floatXP(n){if(!FPT||!n)return;const d=document.createElement('div');d.c
 function renderHome(){
  if(!S.badges&&P)try{checkBadges()}catch(e){}
  const st=streak(),td=todayXP(),g=goal(),n=P?nextUp():null;
- $('mcont').innerHTML=`<div class="streak ${st?'':'cold'}"><span class="flame" aria-hidden="true">🔥</span><div style="flex:1 1 160px"><b class="big2">${st}</b> <span>day streak${st?'':' (do one task to start it)'}</span><div class="bar"><i style="width:${Math.min(100,td/g*100)}%"></i></div><div class="meta">Today: ${td} / ${g} XP${td>=g?' · Goal hit!':''}</div></div></div>
+ $('mcont').innerHTML=`<div class="streak ${st?'':'cold'}"><span class="flame" aria-hidden="true">🔥</span><div style="flex:1 1 160px"><b class="big2">${st}</b> <span>day streak${st?'':' (do one task to start it)'}</span><div class="bar"><i style="width:${Math.min(100,td/g*100)}%"></i></div><div class="meta">Today: ${td} / ${g} XP${td>=g?' · Goal hit!':''}</div>${st&&!td?`<p class="nudge">Do one task today to keep your ${st} day streak!</p>`:''}</div></div>
  <div class="cont"><div style="flex:1 1 240px"><small>CONTINUE WHERE YOU LEFT OFF</small><h3>${n?esc(n.w.name)+', level '+(n.l.li+1):P?'Your path is complete!':'Pick your path to start'}</h3><p class="meta" style="margin:4px 0 0">${n?esc(n.it.t):''}</p></div><button class="go" data-cont>${n?'Continue':'Open Learner Space'}</button></div>`;
  const b=S.badges||{};$('mst').textContent=`${BADGES.filter(B=>b[B[0]]).length}/${BADGES.length} badges · best streak ${bestStreak()} days`;
 }
