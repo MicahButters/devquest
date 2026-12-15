@@ -141,9 +141,10 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
  <div class="wrap mtiles">
   <button class="mt big" style="--c:var(--gold)" data-go="#quest"><h2>Enter Learner Space</h2><p>Your quest: worlds, levels, videos, team board.</p><span class="meta" id="mquest"></span></button>
   <button class="mt" style="--c:#2a9d8f" data-go="#cs-lessons"><h2>C# for Gaming</h2><p>Lessons, examples, flashcards, quizzes, memory game, challenges and projects.</p><span class="meta" id="mcs"></span></button>
-  <div class="mt soon" style="--c:#ff6b4a"><h2>Blender Academy</h2><p>3D modeling, UVs and texturing.</p><span class="meta">Coming soon</span></div>
-  <div class="mt soon" style="--c:#e8b23a"><h2>Pixel Art Academy</h2><p>Sprites, tiles and animation.</p><span class="meta">Coming soon</span></div>
-  <div class="mt soon" style="--c:#8e6bd8"><h2>Game Music Academy</h2><p>Loops, themes and sound effects.</p><span class="meta">Coming soon</span></div>
+  <button class="mt" style="--c:#ff6b4a" data-go="#ac-blender-lessons"><h2>Blender Academy</h2><p>3D modeling, UVs, texturing, animation and getting models into Unity.</p><span class="meta" id="mx-blender"></span></button>
+  <button class="mt" style="--c:#e8b23a" data-go="#ac-pixel-lessons"><h2>Pixel Art Academy</h2><p>Aseprite, sprites, animation, tiles and crisp pixels in Unity.</p><span class="meta" id="mx-pixel"></span></button>
+  <button class="mt" style="--c:#8e6bd8" data-go="#ac-music-lessons"><h2>Game Music Academy</h2><p>Theory, chords, melodies, themes, loops and sound effects.</p><span class="meta" id="mx-music"></span></button>
+  <button class="mt" style="--c:#3d7bd9" data-go="#ac-design-lessons"><h2>Game Design Academy</h2><p>Core loops, game feel, level design, scope and tuning.</p><span class="meta" id="mx-design"></span></button>
   <button class="mt" style="--c:#5fd49a" data-go="#stats"><h2>My Stats</h2><p>Badges, streaks, your XP chart and world progress.</p><span class="meta" id="mst"></span></button>
   <button class="mt" style="--c:#3d7bd9" id="mopt"><h2>Options</h2><p>Color themes, sound and video settings.</p></button>
  </div>
@@ -156,6 +157,11 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
  </div></div>
  <div class="wrap acbody" id="acbody"></div>
 </section>
+<section id="xacad" hidden>
+ <div class="achead"><div class="wrap"><h1 id="xtitle"></h1><p id="xintro"></p><div class="stats" id="xstats"></div><nav class="actabs" id="xtabs"></nav></div></div>
+ <div class="wrap acbody" id="xbody"></div>
+</section>
+<style>#xacad .achead{border-top:10px solid var(--ac,var(--gold))}</style>
 <div id="questv">
 <header class="hero">
  <div class="wrap">
@@ -729,7 +735,7 @@ function renderWorld(){
  $('world').innerHTML=h;
  for(const ta of $('world').querySelectorAll('textarea'))ta.value=S.notes[ta.dataset.n]||'';
 }
-function render(){syncOpts();setPath();if(cur&&!PW.includes(cur))cur=null;if(!cur&&P){const n=nextUp();cur=n?n.w:PW[0]}renderPlayer();renderMap();renderWorld();renderTeam();renderMenu();renderAcad();renderStats()}
+function render(){syncOpts();setPath();if(cur&&!PW.includes(cur))cur=null;if(!cur&&P){const n=nextUp();cur=n?n.w:PW[0]}renderPlayer();renderMap();renderWorld();renderTeam();renderMenu();renderAcad();renderStats();renderX()}
 function openWorld(k,scroll){setPath();cur=PW.includes(BY[k])?BY[k]:PW[0]||null;render();if(cur&&location.hash!=='#world-'+cur.k)history.replaceState(null,'','#world-'+cur.k);if(scroll&&cur)$('world').scrollIntoView({behavior:'smooth'})}
 const keepY=f=>{const y=scrollY;f();scrollTo(0,y)};
 
@@ -889,7 +895,7 @@ const SFX={
  world:()=>{[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.09,.25,'square',.08));[784,988,1175,1568].forEach(f=>tone(f,.6,1,'triangle',.08))}
 };
 function play(n){if(!SND.on)return;const f=typeof SFILES!=='undefined'&&SFILES[n];if(f){try{const c=f.cloneNode();c.volume=Math.min(1,SND.vol);c.play().catch(()=>{})}catch(e){}return}if(SFX[n])try{SFX[n]()}catch(e){}}
-document.addEventListener('click',e=>{if(e.target.closest('button,.tile,a.vbtn,.actabs a')&&!e.target.closest('#otest,[data-ans],[data-tile],[data-flip]'))play('tap')},true);
+document.addEventListener('click',e=>{if(e.target.closest('button,.tile,a.vbtn,.actabs a')&&!e.target.closest('#otest,[data-ans],[data-tile],[data-flip],[data-mc],[data-pl],[data-ochk],[data-xans],[data-xtile],[data-xflip]'))play('tap')},true);
 applyOpts();
 
 // ---------- videos ----------
@@ -950,11 +956,11 @@ async function openVideo(id,st,title,task){
  YTP=new YT.Player('ytp',{videoId:id,host:'https://www.youtube-nocookie.com',playerVars:{autoplay:1,rel:0,start:from,playsinline:1},events:{
   onStateChange:e=>{
    if(e.data===YT.PlayerState.PAUSED)rememberSpot(false);
-   if(e.data===YT.PlayerState.ENDED){S.vpos&&delete S.vpos[vkey(id,st)];save(300);if(task&&task.startsWith('cs:')){const a=A();if(!a.seen[task.slice(3)]){a.seen[task.slice(3)]=1;acadChange('Lesson video finished!','+10 XP')}}else if(task&&!isD(task)){toggle(task,true);toast('Video finished','Ticked off for you. Now try the Build task!',true)}}
+   if(e.data===YT.PlayerState.ENDED){S.vpos&&delete S.vpos[vkey(id,st)];save(300);if(task&&task.startsWith('x:'))xSeenFromVideo(task);else if(task&&task.startsWith('cs:')){const a=A();if(!a.seen[task.slice(3)]){a.seen[task.slice(3)]=1;acadChange('Lesson video finished!','+10 XP')}}else if(task&&!isD(task)){toggle(task,true);toast('Video finished','Ticked off for you. Now try the Build task!',true)}}
   }}});
  clearInterval(vtimer);vtimer=setInterval(()=>rememberSpot(false),15000);
 }
-function closeVideo(){rememberSpot(true);clearInterval(vtimer);try{YTP&&YTP.destroy()}catch(e){}YTP=null;cur_v=null;$('pbox').innerHTML='';$('pdlg').classList.remove('show');keepY(()=>{renderWorld();renderAcad()})}
+function closeVideo(){rememberSpot(true);clearInterval(vtimer);try{YTP&&YTP.destroy()}catch(e){}YTP=null;cur_v=null;$('pbox').innerHTML='';$('pdlg').classList.remove('show');keepY(()=>{renderWorld();renderAcad();renderX()})}
 
 // ================= C# FOR GAMING: COURSE CONTENT =================
 // Topic: {id,name,learn,videos:[[title,id,start]],tip,cards:[[front,back]],quiz:[[q,[opts],correct,explain,code]],ex:{code,notes:[]},chal:{t,task,hint,sol}}
@@ -1626,14 +1632,253 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{if(['ptopic','btopic','otopic'].includes(e.target.id)){AC.topic=e.target.value;renderAcad()}});
 document.addEventListener('input',e=>{if(e.target.id==='gq'){AC.gq=e.target.value;$('glist').innerHTML=glossList()}});
 
+// ================= PHASE 4: MORE ACADEMIES =================
+// topic: id, name, learn, tip, videos [title, id, start], steps (do this), cards [front, back], quiz [q, options, right, why], chal {t, task, hint}
+const ACADS={
+blender:{name:'Blender Academy',c:'#ff6b4a',intro:'Make your own 3D models, textures and animations for your games, step by step.',topics:[
+ {id:'nav',name:'Find your way around',learn:'Move the camera, select things and use the main shortcut keys.',tip:'Use a mouse with a middle button. Blender is much harder with only a touchpad.',
+  videos:[['Blender Guru: Donut tutorial part 1 (Blender 5)','-tbSCMbJA6o',0],['Ryan King Art: Blender for complete beginners, part 1','sgMfEq3pDE0',0],['CrossMind Studio: Blender day 1, absolute basics','At9qW8ivJ4Q',0]],
+  steps:['Orbit, pan and zoom around the default cube','Move, rotate and scale the cube with G, R and S','Switch between Object Mode and Edit Mode with Tab','Save your file and open it again'],
+  cards:[['Middle mouse drag','Orbit (spin) the view around.'],['Shift + middle mouse','Pan (slide) the view.'],['Numpad . (period)','Zoom to whatever you have selected.'],['G, R, S','Grab (move), Rotate and Scale the selection.'],['Tab','Switch between Object Mode and Edit Mode.']],
+  quiz:[['Which key moves (grabs) an object?',['M','G','T','D'],1,'G is grab. Press X, Y or Z after it to lock to one axis.'],['How do you get into Edit Mode?',['Tab','Ctrl+E','E','Alt+M'],0,'Tab switches between Object Mode and Edit Mode.'],['You press R then Z then 90. What happens?',['It moves 90 up','It rotates 90 degrees around Z','It scales by 90','Nothing'],1,'R rotates, Z locks the axis, 90 is the angle.']],
+  chal:{t:'Snowman',task:'Make a snowman from three spheres, two eyes and a cone nose. Use only G, R and S to place everything.',hint:'Shift+A adds new shapes. Type numbers after S to scale exactly, like S 0.5.'}},
+ {id:'model',name:'Basic modelling',learn:'Shape a mesh with extrude, inset, loop cuts and bevels.',tip:'Keep your shapes simple at first. Low poly looks great in games and is easier to texture.',
+  videos:[['Blender Guru: Donut part 2, basic modelling','tBpnKTAc5Eo',0],['Blender beginner tutorial part 2','xr1lgLAragg',0]],
+  steps:['Model a simple crate with a bevel on the edges','Use loop cuts and extrude to make a table with 4 legs','Add a Subdivision Surface modifier to a cube and see what it does','Apply scale with Ctrl+A before you finish'],
+  cards:[['E','Extrude: pull out new faces or edges from what you selected.'],['I','Inset: make a smaller face inside a face.'],['Ctrl+R','Loop cut: add a ring of edges around a mesh.'],['Ctrl+B','Bevel: round off sharp edges.'],['Ctrl+A > Scale','Apply scale, so the object scale goes back to 1. Do this before exporting or using modifiers.']],
+  quiz:[['Which tool adds a ring of edges around a mesh?',['Extrude','Loop cut (Ctrl+R)','Knife','Merge'],1,'Ctrl+R adds a loop cut.'],['Why apply scale (Ctrl+A) before exporting?',['It makes the file smaller','So bevels, physics and the game engine see the real size','It adds colors','It is not needed'],1,'Unapplied scale makes bevels, modifiers and exports act strangely.'],['What does a Subdivision Surface modifier do?',['Deletes faces','Makes the mesh smoother by adding more faces','Adds a texture','Mirrors the mesh'],1,'It smooths by splitting each face into more faces.']],
+  chal:{t:'Game prop',task:'Model a barrel, a crate and a sign post that could sit in your game. Keep each one under 500 faces.',hint:'Turn on Statistics in the Viewport Overlays menu to see the face count.'}},
+ {id:'scene',name:'Build a small scene',learn:'Put objects together, duplicate them and keep things tidy with collections.',
+  videos:[['2026 Blender 5.0 beginner tutorial: build a full scene','K7__BjW4UWE',0],['Blender beginner tutorial part 3','M3UKL-wLYgk',0]],
+  steps:['Follow the full scene video to the end','Use Shift+D to fill the scene with copies','Sort objects into collections (props, ground, lights)','Render one picture with F12'],
+  cards:[['Shift+A','Add a new object, light or camera.'],['Shift+D','Duplicate: make a separate copy.'],['Alt+D','Linked duplicate: copies share the same mesh, so editing one edits all.'],['H / Alt+H','Hide what you selected / show everything again.'],['M','Move the selection into a collection.']],
+  quiz:[['You want 20 trees that all change when you edit one. Use:',['Shift+D','Alt+D','Ctrl+C','E'],1,'Alt+D makes linked copies that share one mesh.'],['How do you render a picture?',['F12','Ctrl+R','P','Space'],0,'F12 renders the image from the active camera.'],['What are collections for?',['Sound','Grouping objects to keep the scene tidy','Animation','UVs'],1,'Collections are like folders for objects.']],
+  chal:{t:'Diorama',task:'Build a small game scene on a square base: ground, 3 props, a light and a camera. Render it.',hint:'Press Numpad 0 to look through the camera, then Ctrl+Alt+Numpad 0 to snap the camera to your view.'}},
+ {id:'uv',name:'UV unwrapping',learn:'Unfold a 3D model flat so a 2D texture can wrap around it.',tip:'Think of it like cutting a cardboard box open so it lies flat. Seams are where you cut.',
+  videos:[['Blender Guru: Donut part 5, UV unwrapping','fsLO1F5x7yM',1023],['26 essential tips for UV unwrapping','8qv6DbWr6zw',0],['CrossMind Studio: Blender day 4, shading, texturing and UVs','qsXlL1WXEQA',0]],
+  steps:['Mark seams on a cube and unwrap it','Check it with a checker texture (no stretched squares)','Unwrap the crate you made','Pack the islands so they use the space well'],
+  cards:[['Seam','A line where Blender cuts the mesh to unfold it.'],['U','The Unwrap menu in Edit Mode.'],['UV island','One flat piece of the unwrapped mesh.'],['Checker texture','A test pattern. Stretched or squashed squares mean a bad unwrap.'],['Texel density','How many texture pixels cover each part of the model. Keep it even.']],
+  quiz:[['What is a seam?',['A color','Where the mesh gets cut to lay flat','A kind of light','A modifier'],1,'Seams tell Blender where to cut.'],['Your checker squares look stretched on one side. This means:',['The UVs on that part are stretched','The light is wrong','The model is too big','Nothing'],0,'Fix the UVs there so the squares look square.'],['Which key opens the Unwrap menu in Edit Mode?',['U','W','N','Q'],0,'U is the UV menu.']],
+  chal:{t:'Clean unwrap',task:'Unwrap your barrel with as few seams as possible and no stretching on a checker texture.',hint:'Hide seams where the player will not look, like the bottom or the back.'}},
+ {id:'tex',name:'Materials and texture painting',learn:'Give models color, roughness and painted details.',
+  videos:[['Blender Guru: Donut part 5, shading','fsLO1F5x7yM',0],['Blender Guru: Donut part 5, texture painting','fsLO1F5x7yM',896],['How to texture in Blender, full course','uHCJoNEWjXo',0],['MortMort: Pixel-perfect textures and easy unwrapping','RQVAUaSUP-k',0]],
+  steps:['Give an object a material and change its Base Color and Roughness','Add an Image Texture and paint on it in Texture Paint mode','Save the painted image (it is not saved with the .blend by itself)','Try a pixel-art texture on a low poly model'],
+  cards:[['Principled BSDF','The main all-in-one material node.'],['Base Color','The main color of the surface.'],['Roughness','0 is shiny like a mirror, 1 is dull like chalk.'],['Image Texture node','Puts a picture on the material using the UVs.'],['Save the image','Painted textures must be saved with Image > Save, or the paint is lost.']],
+  quiz:[['Roughness 0 looks:',['Shiny','Dull','Invisible','Red'],0,'Low roughness gives sharp, shiny reflections.'],['You painted a texture and closed Blender. The paint is gone. Why?',['Wrong brush','The image was never saved','Roughness was 1','The UVs were bad'],1,'Use Image > Save after painting.'],['What does an Image Texture need to sit right on a model?',['Good UVs','A camera','A light','Keyframes'],0,'The texture follows the UV layout.']],
+  chal:{t:'Textured prop',task:'Texture your crate and barrel with painted wood and metal. Show them in a render.',hint:'Paint flat colors first, then darker edges and a few scratches.'}},
+ {id:'anim',name:'Keyframes and animation',learn:'Bring objects to life with keyframes, timing and smooth curves.',
+  videos:[['Animation for beginners in Blender: keyframes','CBJp82tlR3M',0],['Animation for beginners: the Graph Editor','CBJp82tlR3M',1179],['Alan Becker: The 12 principles of animation','uDqjIdI4bF4',0]],
+  steps:['Make a ball bounce with keyframes','Fix the timing in the Graph Editor so it speeds up as it falls','Add squash and stretch','Make a 2 second loop of something in your game (a spinning coin)'],
+  cards:[['I','Insert a keyframe on what you hover over or have selected.'],['Dope Sheet','Shows all keyframes over time so you can move them around.'],['Graph Editor','Shows the curves between keyframes, so you can change speed and easing.'],['Ease in / ease out','Starting or stopping slowly instead of at full speed.'],['Frame rate','How many frames per second. 24 or 30 is normal.']],
+  quiz:[['Which key inserts a keyframe?',['K','I','F','A'],1,'I inserts a keyframe.'],['Where do you change how smooth the motion between keyframes is?',['Graph Editor','UV Editor','Outliner','Shader Editor'],0,'The Graph Editor shows and edits the motion curves.'],['A ball that squashes when it hits the ground is using:',['Squash and stretch','Seams','Roughness','Collections'],0,'It is one of the 12 principles of animation.']],
+  chal:{t:'Coin spin',task:'Animate a coin that spins and bobs up and down, and loops forever with no jump.',hint:'Make the last keyframe match the first, and set the curve to Linear for the spin.'}},
+ {id:'export',name:'Get models into Unity',learn:'Export your models so they show up the right size and the right way round in Unity.',
+  videos:[],
+  steps:['Apply all transforms (Ctrl+A > All Transforms)','Export with File > Export > FBX and tick Selected Objects','Drag the FBX into Unity and check the size against a 1 m cube','Put the textures in Unity and make a material for them'],
+  cards:[['FBX','The most common file type for moving models into Unity.'],['Apply All Transforms','Resets rotation and scale to clean values before export.'],['Selected Objects','An export option so only what you selected goes into the file.'],['1 Blender unit','1 meter. Unity also uses 1 unit as 1 meter.'],['Origin','The object\'s pivot point. Unity rotates and places it around this point.']],
+  quiz:[['Which file type is most used to move models into Unity?',['.blend1','.fbx','.png','.wav'],1,'FBX is the common choice.'],['Your model is rotated wrong in Unity. A good first fix:',['Apply transforms in Blender before export','Repaint the texture','Add more faces','Change the frame rate'],0,'Apply transforms first, then export again.'],['The pivot point Unity spins your model around is the:',['Seam','Origin','Material','Keyframe'],1,'Set the origin where you want the pivot, like at the bottom of a character\'s feet.']],
+  chal:{t:'In the game',task:'Get your textured crate into Unity at the right size, with its material, and push it around with a Rigidbody.',hint:'If it is huge or tiny, check the scale in Blender was applied and the unit scale is 1.'}}
+]},
+pixel:{name:'Pixel Art Academy',c:'#e8b23a',intro:'Sprites, tiles and animation in Aseprite, then into Unity looking crisp.',topics:[
+ {id:'ase',name:'Aseprite basics',learn:'Set up a canvas, use the main tools and work with layers.',
+  videos:[['AdamCYounis: An Aseprite crash course in 30 minutes','59Y6OTzNrhk',0]],
+  steps:['Make a 32 x 32 canvas','Draw with the pencil, erase and fill','Use two layers: one for the outline, one for color','Export a PNG'],
+  cards:[['B','Pencil tool.'],['E','Eraser.'],['G','Paint bucket (fill).'],['Layers','Stack parts of your drawing so you can edit one part without wrecking the rest.'],['Canvas size','Small is better at first: 16 x 16 or 32 x 32 pixels.']],
+  quiz:[['A good first sprite size is:',['1024 x 1024','32 x 32','500 x 300','4000 x 4000'],1,'Small canvases are faster to learn on and look like real pixel art.'],['Why use layers?',['To make the file bigger','To edit parts on their own','To add sound','They are not useful'],1,'Layers keep outline, color and shading separate.'],['Which key is the pencil in Aseprite?',['P','B','D','L'],1,'B is the pencil (brush).']],
+  chal:{t:'Item icons',task:'Draw 5 item icons at 16 x 16: a potion, a sword, a key, a coin and a heart.',hint:'Start with the silhouette in one dark color, then fill in.'}},
+ {id:'sprite',name:'Making a good sprite',learn:'Silhouettes, outlines, limited palettes and clean shading.',tip:'If you can tell what it is when it is filled in solid black, the silhouette is good.',
+  videos:[['Pixel Art 101: How to improve a sprite','7caBf4iwNSQ',0]],
+  steps:['Pick a palette of 8 to 16 colors and stick to it','Draw a character silhouette first','Add a 1 pixel outline','Shade with a light source from one side'],
+  cards:[['Silhouette','The solid shape of your sprite. It should be readable on its own.'],['Palette','The small set of colors you allow yourself to use.'],['Hue shifting','Make shadows a bit cooler (bluer) and highlights a bit warmer, not just darker or lighter.'],['Jaggies','Ugly uneven steps in a line. Keep line steps even.'],['Dithering','A checker pattern of two colors to fake a third color or a gradient.']],
+  quiz:[['Your sprite is hard to read in the game. Check its:',['Silhouette','File name','Frame rate','Layer names'],0,'A clear silhouette reads at a glance.'],['Hue shifting means:',['Only making shadows darker','Shifting the color a bit (cooler shadows, warmer highlights)','Rotating the sprite','Using more layers'],1,'It makes colors feel richer.'],['Why limit your palette?',['It looks more consistent and is faster to work with','It is required by Unity','It makes the file bigger','No reason'],0,'Fewer colors keeps everything matching.']],
+  chal:{t:'Hero sprite',task:'Draw your game\'s main character at 32 x 32 with a limited palette, an outline and shading.',hint:'Pick one light direction, like top left, and shade everything from it.'}},
+ {id:'anim',name:'Animating sprites',learn:'Frames, onion skin and the principles that make motion feel good.',
+  videos:[['Alan Becker: The 12 principles of animation','uDqjIdI4bF4',0],['Alan Becker: Anticipation','uDqjIdI4bF4',127]],
+  steps:['Make a 4 frame idle animation (breathing)','Make a 6 frame walk cycle using onion skin','Add anticipation to an attack','Use tags in Aseprite to name each animation'],
+  cards:[['Frame','One picture in an animation.'],['Onion skin','Shows the frames before and after, faded, so you can line things up.'],['Tag','A named group of frames in Aseprite, like Idle or Walk. Unity tools can read them.'],['Anticipation','A small move the other way before the big move, like crouching before a jump.'],['Frame duration','How long each frame shows. Hold key frames longer for more punch.']],
+  quiz:[['Onion skin helps you:',['See nearby frames faded so you can line things up','Export faster','Pick colors','Add sound'],0,'It shows ghosts of the frames around the current one.'],['Crouching before a jump is:',['Squash','Anticipation','Follow through','Timing'],1,'Anticipation sets up the big move.'],['An idle animation usually has:',['A few frames of small movement','100 frames','No frames','Only one color'],0,'2 to 6 frames of breathing or bobbing is plenty.']],
+  chal:{t:'Moveset',task:'Animate your hero: idle, walk and attack. Tag each one.',hint:'Do the walk with 4 key poses first, then add in-betweens.'}},
+ {id:'tiles',name:'Tiles and tilemaps',learn:'Make tiles that fit together and paint levels with them in Unity.',
+  videos:[['Dani Krossing: Making sprite sheets for tiles','1E0w-YKQnd8',49],['Dani Krossing: Tilemaps and tile palettes','1E0w-YKQnd8',351]],
+  steps:['Make a 16 x 16 grass tile that repeats with no seams','Make the edges and corners for it','Put them on one sprite sheet','Slice it in Unity and paint a level with a Tile Palette'],
+  cards:[['Tile size','All tiles in a set are the same size, like 16 x 16.'],['Seamless','A tile that repeats with no visible lines between copies.'],['Sprite sheet','One image holding many sprites or tiles.'],['Tile Palette','The Unity window where you pick tiles to paint onto a Tilemap.'],['Rule Tile','A smart tile that picks the right edge or corner by itself.']],
+  quiz:[['A seamless tile:',['Has no visible lines when repeated','Has a border','Is always 64 x 64','Is animated'],0,'Seamless tiles repeat cleanly.'],['Where do you pick tiles to paint in Unity?',['Tile Palette','Inspector','Console','Animator'],0,'Window > 2D > Tile Palette.'],['A Rule Tile is useful because:',['It picks edges and corners for you','It plays sound','It makes tiles bigger','It is required'],0,'It saves you placing every edge by hand.']],
+  chal:{t:'Mini level',task:'Make a tileset (ground, edges, corners, a platform and a decoration) and paint a small level in Unity.',hint:'Test seams by repeating your tile 3 x 3 in Aseprite with View > Tiled Mode.'}},
+ {id:'unity',name:'Pixel art in Unity',learn:'Import settings so your pixels stay sharp and the right size.',
+  videos:[],
+  steps:['Set Filter Mode to Point (no filter) on your sprites','Set Compression to None','Set Pixels Per Unit to your tile size (like 16)','Slice a sprite sheet in the Sprite Editor'],
+  cards:[['Filter Mode: Point','Stops Unity from blurring pixel art.'],['Compression: None','Stops colors from getting muddy.'],['Pixels Per Unit','How many pixels make 1 Unity unit. Match your tile size.'],['Sprite Editor > Slice','Cuts a sprite sheet into separate sprites.'],['Pixel Perfect Camera','A camera component that keeps pixels crisp and even.']],
+  quiz:[['Your pixel art looks blurry in Unity. Change:',['Filter Mode to Point (no filter)','The audio','Pixels Per Unit to 1000','Nothing'],0,'Bilinear filtering blurs. Point keeps it sharp.'],['Tiles are 16 x 16. Pixels Per Unit should be:',['1','16','100','256'],1,'Then one tile is exactly one Unity unit.'],['To cut a sprite sheet into sprites, use:',['Sprite Editor > Slice','Ctrl+X','The Console','The Animator'],0,'Set Sprite Mode to Multiple first.']],
+  chal:{t:'Crisp and sized',task:'Import your hero and tileset so they are sharp, the right size, and the hero walks on the tiles.',hint:'Set the import settings once, then use the Preset button to copy them to other sprites.'}}
+]},
+music:{name:'Game Music Academy',c:'#8e6bd8',intro:'Music theory, melodies, themes, loops and sound effects for games.',topics:[
+ {id:'theory',name:'Music theory basics',learn:'Notes, scales, keys and chords: the building blocks.',
+  videos:[['Woochia: Music theory complete course','_VvKeiwddPI',0],['Woochia: Scales','_VvKeiwddPI',867],['Woochia: Chords','_VvKeiwddPI',1165]],
+  steps:['Play a C major scale','Play a A minor scale and hear how it feels sadder','Build a major and a minor chord (triad)','Write down the notes of 3 chords in one key'],
+  cards:[['Scale','A set of notes in order that sound good together.'],['Key','The scale a song mainly uses, like C major or A minor.'],['Major vs minor','Major usually sounds bright and happy. Minor usually sounds sad or tense.'],['Triad','A chord made of 3 notes: the root, the third and the fifth.'],['BPM','Beats per minute: how fast the music is.']],
+  quiz:[['A chord made of 3 notes is a:',['Scale','Triad','Key','Beat'],1,'Root, third and fifth.'],['Which usually sounds sadder?',['Major','Minor','Both the same','Neither'],1,'Minor keys tend to feel darker.'],['BPM tells you:',['How loud it is','How fast it is','What key it is in','How long the song is'],1,'Beats per minute.']],
+  chal:{t:'Mood test',task:'Write two 8-bar loops with the same rhythm: one in a major key, one in a minor key. Notice how the mood changes.',hint:'C major and A minor use the same notes, just a different home note.'}},
+ {id:'chords',name:'Chords and progressions',learn:'Chord progressions, cadences and the circle of fifths.',
+  videos:[['Woochia: Cadences','_VvKeiwddPI',1843],['Woochia: Circle of fifths','_VvKeiwddPI',2494]],
+  steps:['Play I, IV, V, I in C major (C, F, G, C)','Try I, V, vi, IV (C, G, Am, F)','End a phrase with a cadence','Find two keys next to each other on the circle of fifths'],
+  cards:[['Progression','A series of chords, like C, G, Am, F.'],['Roman numerals','Chord numbers in a key. I is the home chord, V is the fifth.'],['Cadence','The chords at the end of a phrase that make it feel finished (or not).'],['Circle of fifths','A circle of keys. Keys next to each other share most notes.'],['Relative minor','The minor key with the same notes as a major key. A minor for C major.']],
+  quiz:[['In C major, the I chord is:',['C','G','F','A minor'],0,'I is the home chord, built on the first note.'],['What does a cadence do?',['Ends a phrase','Starts the drums','Makes it louder','Changes the tempo'],0,'It is like punctuation at the end of a sentence.'],['The relative minor of C major is:',['C minor','A minor','E minor','G minor'],1,'A minor uses the same notes as C major.']],
+  chal:{t:'Four chord loop',task:'Make a 4 chord loop for a menu screen that repeats nicely, at 80 to 100 BPM.',hint:'Try I, V, vi, IV and end the loop so it leads back to the start.'}},
+ {id:'melody',name:'Writing a melody',learn:'Motifs, phrases and the sentence formula for melodies that stick.',
+  videos:[['Ryan Leach: Write a great melody with this formula','ucNWbawSiZM',0]],
+  steps:['Make a short motif (2 to 4 notes)','Repeat it, then change it a bit','Build an 8 bar sentence: idea, repeat, develop, cadence','Sing it back without looking'],
+  cards:[['Motif','A tiny musical idea, just a few notes, that you repeat and change.'],['Phrase','A musical sentence, often 4 bars long.'],['Sentence form','Basic idea, repeat it, then develop it toward a cadence.'],['Contour','The shape of the melody going up and down.'],['Call and response','One phrase asks, the next phrase answers.']],
+  quiz:[['A motif is:',['A long song','A short idea you repeat and change','A drum beat','A key'],1,'Short and memorable.'],['Sentence form goes:',['Idea, repeat, develop, cadence','Loud, quiet, loud','Intro, outro','Bass, drums, melody'],0,'That is the formula from the video.'],['Why repeat an idea in a melody?',['It helps people remember it','It is required','It makes it shorter','No reason'],0,'Repetition makes it catchy.']],
+  chal:{t:'Hero theme',task:'Write an 8 bar melody for your game\'s main character using sentence form.',hint:'Keep the motif to 3 or 4 notes and a clear rhythm.'}},
+ {id:'themes',name:'Themes that stick',learn:'Leitmotifs: reuse a theme in different moods across your game.',
+  videos:[['8-bit Music Theory: Leitmotif in Hollow Knight\'s soundtrack','5IZ6ObjdkPA',0],['How Toby Fox composed the music of Undertale','LPCBm59yFfI',0]],
+  steps:['Take your hero theme and play it slow and soft','Play it fast and loud for a boss','Play it in a minor key for a sad scene','Hide a few notes of it in a menu track'],
+  cards:[['Leitmotif','A theme tied to a character or place that comes back through the game.'],['Variation','The same theme changed: speed, key, instrument or rhythm.'],['Instrumentation','Which instruments play. A theme on a music box feels different from brass.'],['Tempo change','Playing a theme faster or slower to change the mood.']],
+  quiz:[['A leitmotif is:',['A theme tied to a character or place','A drum fill','A sound effect','A volume setting'],0,'It keeps coming back in different forms.'],['To make a hero theme feel sad, try:',['A minor key and a slower tempo','More drums','Louder volume','Speeding it up'],0,'Minor and slow usually reads as sad.'],['Why reuse a theme in different moods?',['It ties the game together and the player feels the connection','It saves file space only','It is required','No reason'],0,'Players recognise it and it means more each time.']],
+  chal:{t:'Three moods',task:'Make 3 versions of one theme: calm village, tense dungeon, epic boss.',hint:'Change one thing at a time first: key, then tempo, then instruments.'}},
+ {id:'loops',name:'Loops for games',learn:'Music that loops forever without a bump, and layers that change with the action.',
+  videos:[],
+  steps:['Make a loop where the end leads smoothly into the start','Export an intro part and a loop part','Add a second layer (drums) that can fade in for action','In Unity, tick Loop on an Audio Source and test it'],
+  cards:[['Seamless loop','Music that repeats with no gap or bump at the loop point.'],['Loop point','Where the music jumps back to.'],['Intro + loop','A short start that plays once, then a part that repeats forever.'],['Layers (stems)','Separate parts (drums, bass, melody) that the game can fade in and out.'],['Audio Source > Loop','The Unity checkbox that makes a clip repeat.']],
+  quiz:[['A bump when music repeats means:',['The loop point is not clean','The volume is too low','The key is wrong','Nothing'],0,'Check that the end flows into the start, with no gap of silence.'],['Fading in a drum layer when enemies appear is called:',['Adaptive music (layers)','A cadence','A seam','Dithering'],0,'The game changes the music by turning layers up and down.'],['In Unity, to repeat a music clip:',['Tick Loop on the Audio Source','Use Ctrl+R','Add a Collider','Change the BPM'],0,'Loop is a checkbox on the Audio Source.']],
+  chal:{t:'Combat layers',task:'Make a calm loop plus a drums layer, and switch the drums on in Unity when an enemy is near.',hint:'Two Audio Sources playing at the same time, and change the volume of the drums.'}},
+ {id:'sfx',name:'Sound effects',learn:'Build punchy sound effects by layering and shaping sounds.',
+  videos:[['Waveform: Making a powerful punch sound from scratch','vGM7dFFfmJ4',0],['Game feel: why your death animation sucks (sound section)','pmSAG51BybY',0]],
+  steps:['Record or find 3 sounds and layer them into one hit','Make the start (attack) sharp','Make 3 versions with slightly different pitch','Put them in Unity and pick a random one each hit'],
+  cards:[['Layering','Stacking a few sounds (thump, crack, whoosh) to make one bigger sound.'],['Attack','The very start of a sound. Sharp attack = punchy.'],['Pitch variation','Small random pitch changes so repeated sounds do not get annoying.'],['Foley','Recording everyday objects to make sounds, like celery snapping for bones.'],['Normalize','Making a sound as loud as it can be without clipping.']],
+  quiz:[['Why vary the pitch of a sound a little each time?',['So it does not sound robotic when repeated','To make it shorter','To change the key','No reason'],0,'Small changes keep it natural.'],['A punchy sound needs a:',['Sharp attack','Long fade in','Quiet start','Minor key'],0,'The start of the sound gives it punch.'],['Snapping celery to make a bone crunch is:',['Foley','Dithering','A cadence','A loop'],0,'Foley is recording real objects for sound.']],
+  chal:{t:'Sound pack',task:'Make a sound pack for your game: jump, hit, pick up, menu click and death.',hint:'Keep every sound short. Most game sounds are under one second.'}}
+]},
+design:{name:'Game Design Academy',c:'#3d7bd9',intro:'What makes games fun, how they feel, and how to actually finish them.',topics:[
+ {id:'loop',name:'Core loop and fun',learn:'The main thing the player does over and over, and why it is fun.',
+  videos:[],
+  steps:['Write your game\'s core loop in one sentence','List the 3 verbs the player does most (run, shoot, loot)','Play a game you love and write down its core loop','Cut one idea that does not help your core loop'],
+  cards:[['Core loop','The main actions the player repeats, like explore, fight, loot, upgrade.'],['Mechanic','A rule or action in the game, like jumping or crafting.'],['Feedback','How the game shows the player what happened: sounds, flashes, numbers.'],['Goal','What the player is trying to do. Clear goals keep players playing.'],['Verb','A thing the player can do. Good games have a few great verbs.']],
+  quiz:[['A core loop is:',['The main actions the player repeats','The menu music','The save system','The credits'],0,'Get this fun first, then build the rest.'],['Which is a mechanic?',['Double jump','The logo','The game\'s name','The box art'],0,'Mechanics are the rules and actions.'],['Why cut ideas that do not fit the core loop?',['They take time and distract from what makes it fun','They make the game too short','They are free','You never should'],0,'Less, but better.']],
+  chal:{t:'One page design',task:'Write a one page design for your next small game: core loop, 3 verbs, the goal, and what makes it different.',hint:'If it does not fit on one page, it is too big for now.'}},
+ {id:'feel',name:'Game feel and juice',learn:'Screenshake, hit pause, particles and sound make actions feel great.',
+  videos:[['Jan Willem Nijman: The art of screenshake','AJdEqssNZ-U',0],['Juice it or lose it (talk)','Fy0aCDmgnxg',0]],
+  steps:['Add a tiny camera shake when you shoot','Add a hit pause (freeze for a few frames) when you hit an enemy','Add particles and a sound on every hit','Turn it all off and on again and feel the difference'],
+  cards:[['Juice','Extra feedback (shake, flash, sound, particles) that makes actions feel good.'],['Screenshake','Shaking the camera a little on big moments.'],['Hit pause (hitstop)','Freezing the game for a split second when a hit lands.'],['Tweening','Smoothly animating a value from A to B, like a button popping in.'],['Knockback','Pushing things back when they get hit.']],
+  quiz:[['Freezing the game for a moment when a hit lands is:',['Hit pause','Knockback','Tweening','A cadence'],0,'It makes hits feel heavy.'],['Too much screenshake can:',['Make the game hard to read or make people feel sick','Make it look better every time','Fix bugs','Speed it up'],0,'Use it, but not on every tiny thing.'],['Juice means:',['Extra feedback that makes actions feel good','A power-up','Bigger levels','Better graphics cards'],0,'Shake, flash, sound and particles.']],
+  chal:{t:'Juice it up',task:'Take a plain shooting or hitting prototype and add 5 kinds of juice. Record a before and after clip.',hint:'Start with sound and hit flash. They give the most for the least work.'}},
+ {id:'feedback',name:'Readable feedback',learn:'Make sure the player always knows what just happened and what is about to happen.',
+  videos:[['Game feel: why your death animation sucks','pmSAG51BybY',0]],
+  steps:['Make enemies flash before they attack (telegraph)','Make getting hit obvious: flash, sound, health bar shake','Make the player\'s death feel like a big moment','Watch a friend play and see what they miss'],
+  cards:[['Telegraphing','Warning the player before an attack, like an enemy glowing red.'],['Readability','How quickly a player can understand what is on screen.'],['Impact','Making hits and deaths feel strong with sound, pause and effects.'],['Playtest','Watching someone else play without helping them.']],
+  quiz:[['An enemy glowing before it attacks is:',['Telegraphing','Hit pause','A seam','A loop'],0,'It gives the player a fair chance.'],['Your friend keeps dying without knowing why. Fix:',['Readability and feedback','The music key','The file size','The credits'],0,'They need to see and hear what is hurting them.'],['The best way to find confusing parts is to:',['Watch someone else play without helping','Play it yourself 100 times','Ask nobody','Add more enemies'],0,'You know too much about your own game.']],
+  chal:{t:'Fair fights',task:'Give every enemy attack a clear warning (look and sound) and test it on someone.',hint:'Shape, color and sound together are best.'}},
+ {id:'levels',name:'Level design basics',learn:'Teach, test and twist: levels that teach the player without words.',
+  videos:[],
+  steps:['Make a safe spot where the player can try a new move','Then a test of that move with a small risk','Then a twist that mixes it with something else','Use a landmark so the player knows where to go'],
+  cards:[['Teach, test, twist','Show a mechanic safely, test it, then change it up.'],['Landmark','A big, easy to see thing that helps players find their way.'],['Pacing','Mixing hard parts and calm parts so players do not get tired.'],['Gating','Blocking an area until the player has a key or skill.'],['Breadcrumbs','Coins or lights that lead the player the right way.']],
+  quiz:[['Teach, test, twist means:',['Show safely, test it, then change it up','Start with the hardest part','Write a tutorial page','Add more text'],0,'Players learn by doing.'],['Players keep getting lost. Add:',['Landmarks and breadcrumbs','More enemies','A harder boss','Darker lighting'],0,'Give their eyes something to follow.'],['Good pacing means:',['Mixing tense and calm parts','Always maximum action','No breaks at all','Only cutscenes'],0,'Rest makes the hard parts hit harder.']],
+  chal:{t:'One mechanic level',task:'Build one short level that teaches, tests and twists a single mechanic with no text.',hint:'Pick one thing, like a moving platform, and show it 3 ways.'}},
+ {id:'scope',name:'Scope and finishing',learn:'Plan games small enough to actually finish.',tip:'Finished and small beats huge and half done. Every finished game teaches you more than ten unfinished ones.',
+  videos:[],
+  steps:['List every feature you want, then cut it in half','Pick the MVP: the smallest version that is still fun','Set a finish date and stick to it','Ship it to a friend or on itch.io'],
+  cards:[['Scope','How big your project is. Beginners should go small.'],['MVP','Minimum viable product: the smallest version that is still fun.'],['Feature creep','Adding more and more ideas so the game never gets finished.'],['Vertical slice','One small part of the game made to final quality.'],['Polish','Final details and juice once everything works.']],
+  quiz:[['Feature creep is:',['Adding more and more ideas so you never finish','A kind of enemy','A Unity tool','Polish'],0,'It is the number one reason games never ship.'],['An MVP is:',['The smallest version that is still fun','The most valuable player','The final release','A marketing plan'],0,'Build that first.'],['A vertical slice is:',['One small part made to final quality','The whole game in grey boxes','A pixel art style','A sound effect'],0,'It shows what the full game will look like.']],
+  chal:{t:'Two week game',task:'Make and finish a tiny game in 2 weeks. Write down what you cut.',hint:'Pick one mechanic and one level. That is enough.'}},
+ {id:'data',name:'Tuning and data',learn:'Keep numbers like health and damage in data files so balancing is easy.',
+  videos:[['Brackeys: ScriptableObjects in Unity','aPXvoWVabPY',0]],
+  steps:['Make a ScriptableObject for an enemy type (health, speed, damage)','Make 3 enemy types from it without new code','Change numbers while the game is running and see the effect','Keep a list of what you changed and why'],
+  cards:[['ScriptableObject','A Unity data file. Great for enemy stats, items and weapons.'],['Tuning','Changing numbers (speed, damage, timing) until it feels right.'],['Balance','Making sure no choice is way too strong or way too weak.'],['Difficulty curve','How the challenge grows as the player gets better.']],
+  quiz:[['Why put enemy stats in a ScriptableObject?',['You can make new enemies and tweak numbers without new code','It makes them faster','It adds sound','Unity requires it'],0,'Designers can tune it in the Inspector.'],['Tuning means:',['Changing numbers until it feels right','Writing music','Unwrapping UVs','Exporting FBX'],0,'Feel comes from the numbers.'],['A good difficulty curve:',['Gets harder as the player gets better','Starts at the hardest','Never changes','Is random'],0,'Challenge should grow with skill.']],
+  chal:{t:'Data driven enemies',task:'Make 3 enemy types using one script and 3 ScriptableObjects, then balance them so each feels different.',hint:'Change one number at a time and play after each change.'}}
+]}
+};
+const XA_IDS=Object.keys(ACADS);
+const XCARDS={};for(const k of XA_IDS)XCARDS[k]=ACADS[k].topics.flatMap(t=>t.cards.map((c,i)=>({id:t.id+'.'+i,topic:t.id,f:c[0],b:c[1]})));
+const xMaxOf=k=>{const T=ACADS[k].topics;return T.length*10+T.reduce((a,t)=>a+t.steps.length*5,0)+T.length*30+T.length*25+XCARDS[k].length*2+5*20};
+const X_MAX=XA_IDS.reduce((a,k)=>a+xMaxOf(k),0);
+// ---------- shared academy engine (Blender, Pixel Art, Music, Design) ----------
+const XTABS=[['lessons','Lessons'],['cards','Flashcards'],['quiz','Quizzes'],['memory','Memory game'],['challenges','Challenges'],['glossary','Glossary']];
+const XA={aid:'blender',tab:'lessons',topic:'all',card:{deck:[],i:0,flip:false},quiz:null,mem:null,gq:''};
+function XS(k){const a=A();a.x=a.x||{};const o=a.x[k]=a.x[k]||{};for(const f of ['seen','steps','quiz','known','chal','srs'])o[f]=o[f]||{};o.mem=o.mem||{wins:0,best:{}};return o}
+function xStats(k){const o=XS(k),T=ACADS[k].topics;return{seen:T.filter(t=>o.seen[t.id]).length,steps:Object.keys(o.steps).length,passed:T.filter(t=>(o.quiz[t.id]||0)>=80).length,known:Object.keys(o.known).length,chal:T.filter(t=>o.chal[t.id]).length,wins:Math.min(5,o.mem.wins||0),nsteps:T.reduce((a,t)=>a+t.steps.length,0)}}
+function xXP1(k){const s=xStats(k);return s.seen*10+s.steps*5+s.passed*30+s.chal*25+s.known*2+s.wins*20}
+function xacadXP(){return XA_IDS.reduce((a,k)=>a+xXP1(k),0)}
+const xDue=k=>XCARDS[k].filter(c=>{const r=XS(k).srs[c.id];return !r||r.due<=dayKey()});
+function xChange(msg,sub,snd){acadChange(msg,sub,snd);renderX()}
+const xT=id=>ACADS[XA.aid].topics.find(t=>t.id===id);
+const xSel=(id,extra)=>`<select class="fld" id="${id}" style="width:auto;min-width:240px;margin:0">${extra||''}<option value="all" ${XA.topic==='all'?'selected':''}>All topics</option>${ACADS[XA.aid].topics.map(t=>`<option value="${t.id}" ${XA.topic===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`;
+function renderX(){
+ if($('xacad').hidden)return;const k=XA.aid,D=ACADS[k],s=xStats(k);
+ $('xacad').style.setProperty('--ac',D.c);$('xtitle').textContent=D.name;$('xintro').textContent=D.intro;
+ $('xstats').innerHTML=[[s.seen,D.topics.length,'lessons done'],[s.steps,s.nsteps,'practice steps'],[s.passed,D.topics.length,'quizzes passed'],[s.known,XCARDS[k].length,'cards known'],[s.chal,D.topics.length,'challenges done'],[xDue(k).length,XCARDS[k].length,'cards due']].map(([a,b,l])=>`<div class="stat"><b>${a}<small>/${b}</small></b><span>${l}</span></div>`).join('');
+ $('xtabs').innerHTML=XTABS.map(([t,n])=>`<a href="#ac-${k}-${t}" class="${XA.tab===t?'on':''}">${n}</a>`).join('');
+ $('xbody').innerHTML={lessons:xLessons,cards:xCards,quiz:xQuiz,memory:xMem,challenges:xChal,glossary:xGloss}[XA.tab]();
+}
+function xLessons(){const k=XA.aid,o=XS(k);
+ return `<p class="lead">Go in order. Watch, do the practice steps, then tick the lesson off.</p>`+ACADS[k].topics.map((t,i)=>{const q=o.quiz[t.id]||0,done=!!o.seen[t.id];
+  const vids=t.videos.length?t.videos.map(([tt,id,st])=>`<div class="vid"><button class="vplay" data-play="${id}" data-s="${st}" data-task="x:${k}:${t.id}" data-t="${esc(tt)}">${resumeAt(id,st)?'Resume':'Play'}</button><span>${esc(tt)}${st?` <small>(starts at ${fmtT(st)})</small>`:''}</span></div>`).join(''):'<p class="meta" style="margin:0">No video picked for this one yet. The steps below are enough to start, or use Find more on YouTube.</p>';
+  return `<article class="lesson ${done?'done':''}" id="xl-${t.id}"><header><span class="num">${i+1}</span><div><h3>${esc(t.name)}</h3><p class="meta" style="margin:2px 0 0">${esc(t.learn)}</p></div>${q?`<span class="tag ${q>=80?'ok':''}">Quiz best ${q}%</span>`:''}</header>
+  ${t.tip?`<p class="tipbox">${esc(t.tip)}</p>`:''}${vids}
+  <div style="margin-top:8px"><b>Practice steps</b> <span class="meta">(+5 XP each)</span>${t.steps.map((st,j)=>`<label class="task ${o.steps[t.id+'.'+j]?'d':''}"><input type="checkbox" data-xstep="${t.id}.${j}" ${o.steps[t.id+'.'+j]?'checked':''}><span>${esc(st)}</span><em>+5</em></label>`).join('')}</div>
+  <div class="vrow"><label class="trow"><input type="checkbox" data-xseen="${t.id}" ${done?'checked':''}> I watched and understood this (+10 XP)</label></div>
+  <div class="vrow"><a class="vbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(({blender:'Blender ',pixel:'Aseprite pixel art ',music:'game music ',design:'game design '})[k]+t.name+' tutorial')}" target="_blank" rel="noopener">Find more on YouTube</a>
+  <button class="mini" data-xjump="cards|${t.id}">Flashcards</button><button class="mini" data-xjump="quiz|${t.id}">Quiz</button><button class="mini" data-xjump="challenges|${t.id}">Challenge</button></div></article>`}).join('')}
+function xCards(){const k=XA.aid,o=XS(k),C=XA.card,all=XCARDS[k];
+ if(!C.deck.length){C.deck=XA.topic==='due'?shuffle(xDue(k)).slice(0,20):shuffle(XA.topic==='all'?all:all.filter(c=>c.topic===XA.topic));C.i=0;C.flip=false}
+ const sel=xSel('xctopic',`<option value="due" ${XA.topic==='due'?'selected':''}>Due for review (${xDue(k).length})</option>`);
+ if(!C.deck.length)return `<div class="bar2">${sel}</div><div class="qres"><h3 class="h3">All caught up!</h3><p>No cards are due today. Come back tomorrow, or pick a topic to practise.</p></div>`;
+ const c=C.deck[((C.i%C.deck.length)+C.deck.length)%C.deck.length],r=o.srs[c.id];
+ return `<div class="bar2">${sel}<span class="meta">${C.deck.filter(x=>o.known[x.id]).length} of ${C.deck.length} known · each new card you know +2 XP</span></div>
+ <button class="flash ${C.flip?'flip':''}" data-xflip><span class="side">${C.flip?'Answer':'Tap to flip'}</span><b>${esc(C.flip?c.b:c.f)}</b>${o.known[c.id]?'<span class="tag ok">Known</span>':''}<span class="meta">${r?`Memory box ${r.b} of 5`:'New card'}</span></button>
+ <div class="row2"><button data-xcard="again">Again</button><button class="go" data-xcard="got">Got it</button><button class="mini" data-xcard="shuffle">Shuffle</button></div>
+ <p class="meta">Got it moves a card up a box, so you see it less often (1, 2, 4, 8, then 16 days). Pick Due for review each day.</p>`}
+function xQuiz(){const k=XA.aid,o=XS(k),Q=XA.quiz;
+ if(!Q)return `<p class="lead">Pass a quiz with 80% or more to earn 30 XP.</p><div class="qgrid">`+ACADS[k].topics.map(t=>{const b=o.quiz[t.id]||0;return`<button class="qpick ${b>=80?'ok':''}" data-xq="${t.id}"><b>${esc(t.name)}</b><span>${b?`Best ${b}%`:'Not taken'}</span></button>`}).join('')+`</div>`;
+ if(Q.i>=Q.qs.length){const pct=Math.round(Q.score/Q.qs.length*100);return `<div class="qres"><h3 class="h3">${pct>=80?'Passed!':'Keep going'}</h3><p class="bigscore">${Q.score} / ${Q.qs.length} · ${pct}%</p><p>${pct>=80?'Nice work.':'Watch the lesson again, try the flashcards, then retake it. You need 80% to pass.'}</p><div class="row2"><button class="go" data-xq="${Q.topic}">Try again</button><button data-xq="">All quizzes</button></div></div>`}
+ const q=Q.qs[Q.i];
+ return `<div class="bar2"><b>${esc(xT(Q.topic).name)}</b><span class="meta">Question ${Q.i+1} of ${Q.qs.length} · Score ${Q.score}</span></div><div class="qcard"><p class="qq">${esc(q.q)}</p>
+ <div class="opts">${q.order.map(oi=>{let cls='';if(Q.ans!=null){if(oi===q.c)cls='right';else if(oi===Q.ans)cls='wrong'}return`<button class="opt ${cls}" data-xans="${oi}" ${Q.ans!=null?'disabled':''}>${esc(q.o[oi])}</button>`}).join('')}</div>
+ ${Q.ans!=null?`<p class="explain"><b>${Q.ans===q.c?'Correct!':'Not quite.'}</b> ${esc(q.e)}</p><button class="go" data-xqnext>${Q.i+1<Q.qs.length?'Next question':'See my score'}</button>`:''}</div>`}
+function xStartQuiz(id){XA.quiz={topic:id,qs:shuffle(xT(id).quiz.map(q=>({q:q[0],o:q[1],c:q[2],e:q[3]}))).map(q=>({...q,order:shuffle(q.o.map((_,i)=>i))})),i:0,score:0,ans:null};renderX()}
+function xMem(){const M=XA.mem,o=XS(XA.aid);
+ if(!M||M.done)return `${M&&M.done?`<div class="qres"><h3 class="h3">You matched them all!</h3><p class="bigscore">${M.moves} moves</p></div>`:''}<p class="lead">Flip two cards at a time. Match each word with what it means. Each win gives 20 XP (up to 5 wins).</p><div class="row2"><button class="go" data-xmem="6">Easy (6 pairs)</button><button data-xmem="10">Hard (10 pairs)</button></div><p class="meta">Wins: ${o.mem.wins||0}</p>`;
+ return `<div class="bar2"><b>Moves: ${M.moves}</b><span class="meta">Pairs found: ${M.found}/${M.n}</span><button class="mini" data-xmem="quit">Stop</button></div><div class="mgrid">${M.tiles.map((t,i)=>`<button class="mtile ${t.up||t.got?'up':''} ${t.got?'got':''}" data-xtile="${i}" ${t.got?'disabled':''}>${t.up||t.got?`<span class="${t.side}">${esc(t.text)}</span>`:'<span class="q">?</span>'}</button>`).join('')}</div>`}
+function xChal(){const k=XA.aid,o=XS(k);return `<p class="lead">Bigger tasks to try on your own. Each one done gives 25 XP.</p>`+ACADS[k].topics.map((t,i)=>`<article class="lesson ${o.chal[t.id]?'done':''}" id="xc-${t.id}"><header><span class="num">${i+1}</span><div><h3>${esc(t.chal.t)}</h3><p class="meta" style="margin:2px 0 0">${esc(t.name)}</p></div></header><p>${esc(t.chal.task)}</p><details><summary>Show a hint</summary><p>${esc(t.chal.hint)}</p></details><label class="trow"><input type="checkbox" data-xchal="${t.id}" ${o.chal[t.id]?'checked':''}> I did it</label></article>`).join('')}
+function xGloss(){return `<p class="lead">Every word from the flashcards, A to Z.</p><input class="fld" id="xgq" placeholder="Filter" style="max-width:420px" value="${esc(XA.gq)}"><div class="gloss" id="xglist">${xGlossList()}</div>`}
+function xGlossList(){const q=XA.gq.toLowerCase();return XCARDS[XA.aid].filter(c=>!q||(c.f+' '+c.b).toLowerCase().includes(q)).sort((x,y)=>x.f.replace(/[^a-z0-9]/gi,'').localeCompare(y.f.replace(/[^a-z0-9]/gi,''))).map(c=>`<div><b>${esc(c.f)}</b><span>${esc(c.b)}</span><small>${esc(xT(c.topic).name)}</small></div>`).join('')||'<p class="meta">No matches.</p>'}
+function xFlip(i){const M=XA.mem;if(!M||M.lock)return;const t=M.tiles[i];if(t.up||t.got)return;t.up=true;const op=M.tiles.filter(x=>x.up&&!x.got);
+ if(op.length===2){M.moves++;if(op[0].pair===op[1].pair){op.forEach(x=>{x.got=true;x.up=false});M.found++;play('match');
+   if(M.found===M.n){M.done=true;const o=XS(XA.aid);o.mem.wins=(o.mem.wins||0)+1;o.mem.best[M.n]=Math.min(o.mem.best[M.n]||1e9,M.moves);xChange('You won the memory game!',`${M.moves} moves`,'world');return}}
+  else{M.lock=true;play('wrong');setTimeout(()=>{op.forEach(x=>x.up=false);M.lock=false;renderX()},900)}}else play('flip');renderX()}
+document.addEventListener('click',e=>{
+ if($('xacad').hidden)return;let t;const k=XA.aid,o=()=>XS(k);
+ if(t=e.target.closest('[data-xjump]')){const[tab,tp]=t.dataset.xjump.split('|');XA.topic=tp;XA.card.deck=[];if(tab==='quiz'){xStartQuiz(tp);go(`#ac-${k}-quiz`);return}go(`#ac-${k}-${tab}`);if(tab==='challenges')setTimeout(()=>{const el=$('xc-'+tp);el&&el.scrollIntoView({behavior:'smooth'})},60)}
+ else if(e.target.closest('[data-xflip]')){XA.card.flip=!XA.card.flip;play('flip');renderX()}
+ else if(t=e.target.closest('[data-xcard]')){const C=XA.card,ix=((C.i%C.deck.length)+C.deck.length)%C.deck.length,c=C.deck[ix],a=t.dataset.xcard;
+  if(a==='got'){const s=o().srs,r=s[c.id]||{b:0};r.b=Math.min(5,(r.b||0)+1);r.due=addDays(dayKey(),SRS_DAYS[r.b-1]);s[c.id]=r;const isNew=!o().known[c.id];o().known[c.id]=1;if(XA.topic==='due')C.deck.splice(ix,1);else C.i++;C.flip=false;if(isNew)xChange('+2 XP','Card known: '+c.f);else{save();renderX()}}
+  else if(a==='again'){o().srs[c.id]={b:0,due:dayKey()};C.deck.push(C.deck.splice(ix,1)[0]);C.flip=false;save();renderX()}
+  else{C.deck=shuffle(C.deck);C.i=0;C.flip=false;renderX()}}
+ else if(t=e.target.closest('[data-xq]')){if(t.dataset.xq)xStartQuiz(t.dataset.xq);else{XA.quiz=null;renderX()}}
+ else if(t=e.target.closest('[data-xans]')){const Q=XA.quiz;if(!Q||Q.ans!=null)return;Q.ans=Number(t.dataset.xans);const ok=Q.ans===Q.qs[Q.i].c;if(ok)Q.score++;play(ok?'right':'wrong');renderX()}
+ else if(e.target.closest('[data-xqnext]')){const Q=XA.quiz;Q.i++;Q.ans=null;if(Q.i>=Q.qs.length){const pct=Math.round(Q.score/Q.qs.length*100),was=o().quiz[Q.topic]||0;o().quiz[Q.topic]=Math.max(was,pct);if(pct>=80&&was<80)xChange('Quiz passed! +30 XP',`${pct}%`,'chal');else{save();renderX()}}else renderX()}
+ else if(t=e.target.closest('[data-xmem]')){const v=t.dataset.xmem;if(v==='quit'){XA.mem=null;renderX();return}const n=Number(v),pick=shuffle(XCARDS[k]).slice(0,n),sh=s=>s.length>80?s.slice(0,77)+'...':s;XA.mem={n:pick.length,moves:0,found:0,lock:false,tiles:shuffle(pick.flatMap((c,i)=>[{pair:i,text:c.f,side:'term'},{pair:i,text:sh(c.b),side:'mean'}]))};renderX()}
+ else if(t=e.target.closest('[data-xtile]'))xFlip(Number(t.dataset.xtile));
+});
+document.addEventListener('change',e=>{
+ if($('xacad').hidden)return;const c=e.target,o=XS(XA.aid);
+ if(c.dataset.xseen){if(c.checked){o.seen[c.dataset.xseen]=1;keepY(()=>xChange('+10 XP','Lesson done'))}else{delete o.seen[c.dataset.xseen];keepY(()=>xChange())}}
+ else if(c.dataset.xstep){if(c.checked){o.steps[c.dataset.xstep]=1;floatXP(5);keepY(()=>xChange('+5 XP','Practice step done'))}else{delete o.steps[c.dataset.xstep];keepY(()=>xChange())}}
+ else if(c.dataset.xchal){if(c.checked){o.chal[c.dataset.xchal]=1;keepY(()=>xChange('Challenge complete! +25 XP','','chal'))}else{delete o.chal[c.dataset.xchal];keepY(()=>xChange())}}
+ else if(c.id==='xctopic'){XA.topic=c.value;XA.card.deck=[];renderX()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='xgq'){XA.gq=e.target.value;$('xglist').innerHTML=xGlossList()}});
+function xSeenFromVideo(task){const[,k,id]=task.split(':');if(!ACADS[k])return;const o=XS(k);if(!o.seen[id]){o.seen[id]=1;acadChange('Lesson video finished!','+10 XP');renderX()}}
+
 // ================= MENU + VIEWS =================
-const VIEWS=['menu','questv','acad','statsv'];let VCUR=null;
+const VIEWS=['menu','questv','acad','statsv','xacad'];let VCUR=null;
 function showView(v){if(VCUR&&VCUR!==v)play('whoosh');VCUR=v;for(const id of VIEWS){const el=$(id);if(el)el.hidden=id!==v}$('topnav').hidden=v==='menu';$('navtitle').textContent={acad:'C# for Gaming',questv:'Learner Space',statsv:'My Stats'}[v]||'';music(v==='menu'?'menu':'study');scrollTo(0,0)}
 function route(){
  const h=location.hash||'#menu';
  if(h.startsWith('#world-')||h==='#quest'){showView('questv');const k=h.replace('#world-','');if(BY[k]&&cur!==BY[k])openWorld(k,false);else render()}
  else if(h.startsWith('#cs')){showView('acad');AC.tab=h.slice(4)||'lessons';if(!ACTABS.some(t=>t[0]===AC.tab))AC.tab='lessons';renderAcad()}
  else if(h==='#stats'){showView('statsv');renderStats()}
+ else if(h.startsWith('#ac-')){const m=h.match(/^#ac-([a-z]+)-?([a-z]*)/)||[],k=m[1],tab=m[2];if(!ACADS[k]){go('#menu');return}if(XA.aid!==k){XA.aid=k;XA.topic='all';XA.card.deck=[];XA.quiz=null;XA.mem=null;XA.gq=''}XA.tab=XTABS.some(t=>t[0]===tab)?tab:'lessons';showView('xacad');$('navtitle').textContent=ACADS[k].name;renderX()}
  else{showView('menu');renderMenu()}
 }
 function go(h){if(location.hash===h)route();else location.hash=h}
@@ -1643,6 +1888,7 @@ function renderMenu(){
  $('mquest').textContent=P?(n?`Next up: ${n.w.name}, ${n.it.t}`:'Your path is complete!'):'Pick your path to start';
  const s=acadStats();$('mcs').textContent=`${s.seen}/${CS.length} lessons · ${s.passed}/${CS.length} quizzes passed · ${s.known} cards known · ${dueCount()} cards due today`;
  renderHome();
+ for(const k of XA_IDS){const x=xStats(k),n=ACADS[k].topics.length;$('mx-'+k).textContent=`${x.seen}/${n} lessons · ${x.passed}/${n} quizzes passed · ${xDue(k).length} cards due`}
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.dataset.go)}});
 addEventListener('hashchange',route);
@@ -1653,9 +1899,9 @@ const AC={tab:'lessons',topic:'vars',card:{deck:[],i:0,flip:false},quiz:null,mem
 const A=()=>{S.acad=S.acad||{};for(const k of ['seen','quiz','known','chal','proj','pred','blank','ord'])S.acad[k]=S.acad[k]||{};S.acad.mem=S.acad.mem||{wins:0,best:{}};return S.acad};
 const CARDS=CS.flatMap(t=>t.cards.map((c,i)=>({id:t.id+'.'+i,topic:t.id,f:c[0],b:c[1]})));
 const PSTEPS=CS_PROJECTS.reduce((a,p)=>a+p.steps.length,0);
-const ACAD_MAX=CS.length*10+CS.length*30+50+CS.length*25+PSTEPS*15+CARDS.length*2+10*20+PRED.length*5+BLNK.length*5+ORDS.length*10;
+const ACAD_MAX=CS.length*10+CS.length*30+50+CS.length*25+PSTEPS*15+CARDS.length*2+10*20+PRED.length*5+BLNK.length*5+ORDS.length*10+X_MAX;
 function acadStats(){const a=A();return{seen:Object.keys(a.seen).length,passed:CS.filter(t=>(a.quiz[t.id]||0)>=80).length,known:Object.keys(a.known).length,chal:Object.keys(a.chal).length,proj:Object.keys(a.proj).length,final:(a.quiz.final||0)>=80,wins:Math.min(10,a.mem.wins||0),pred:Object.keys(a.pred).length,blank:Object.keys(a.blank).length,ord:Object.keys(a.ord).length}}
-function acadXP(){const s=acadStats();return s.seen*10+s.passed*30+(s.final?50:0)+s.chal*25+s.proj*15+s.known*2+s.wins*20+s.pred*5+s.blank*5+s.ord*10}
+function acadXP(){const s=acadStats();return s.seen*10+s.passed*30+(s.final?50:0)+s.chal*25+s.proj*15+s.known*2+s.wins*20+s.pred*5+s.blank*5+s.ord*10+xacadXP()}
 function acadChange(msg,sub,snd){const lv0=1+Math.floor(xp()/PER);save();const lv=1+Math.floor(xp()/PER);if(lv>lv0){play('level');toast(`Level up! You're level ${lv}`,`Rank: ${rank(xp())}`,false);celebrate('LEVEL UP!',`You're level ${lv} · ${rank(xp())}`)}else if(msg){play(snd||'tick');toast(msg,sub||'',false)}renderPlayer();renderAcad()}
 const topicSel=(id)=>`<select class="fld tsel" id="${id}">${CS.map(t=>`<option value="${t.id}" ${AC.topic===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`;
 const codeBlock=c=>`<div class="codewrap"><button class="mini copy" data-copy>Copy</button><pre class="code"><code>${esc(c)}</code></pre></div>`;
@@ -1850,6 +2096,8 @@ const BADGES=[
  ['proj1','Project starter','Finish a project step','🛠️',()=>acadStats().proj>=1],
  ['ord5','Puzzle master','Solve 5 order-the-code puzzles','🧱',()=>acadStats().ord>=5],
  ['pred10','Mind reader','Solve 10 predict-the-output questions','🔮',()=>acadStats().pred>=10],
+ ['xq3','All-rounder','Pass quizzes in 3 different academies','🎨',()=>[acadStats().passed>0,...XA_IDS.map(k=>xStats(k).passed>0)].filter(Boolean).length>=3],
+ ['xl10','Bookworm','Finish 10 lessons in the Blender, Pixel Art, Music or Design academies','📚',()=>XA_IDS.reduce((a,k)=>a+xStats(k).seen,0)>=10],
  ['notes','Note taker','Write notes on a level','📝',()=>Object.keys(S.notes||{}).length>=1],
  ['legend','Legend','Finish your whole path','💎',()=>!!P&&!nextUp()]
 ];
@@ -1883,6 +2131,7 @@ function floatXP(n){if(!FPT||!n)return;const d=document.createElement('div');d.c
 
 // home: streak + continue card
 function renderHome(){
+ if(!S.badges&&P)try{checkBadges()}catch(e){}
  const st=streak(),td=todayXP(),g=goal(),n=P?nextUp():null;
  $('mcont').innerHTML=`<div class="streak ${st?'':'cold'}"><span class="flame" aria-hidden="true">🔥</span><div style="flex:1 1 160px"><b class="big2">${st}</b> <span>day streak${st?'':' (do one task to start it)'}</span><div class="bar"><i style="width:${Math.min(100,td/g*100)}%"></i></div><div class="meta">Today: ${td} / ${g} XP${td>=g?' · Goal hit!':''}</div></div></div>
  <div class="cont"><div style="flex:1 1 240px"><small>CONTINUE WHERE YOU LEFT OFF</small><h3>${n?esc(n.w.name)+', level '+(n.l.li+1):P?'Your path is complete!':'Pick your path to start'}</h3><p class="meta" style="margin:4px 0 0">${n?esc(n.it.t):''}</p></div><button class="go" data-cont>${n?'Continue':'Open Learner Space'}</button></div>`;
@@ -1910,6 +2159,7 @@ function searchIndex(){const r=[];
  for(const t of CS)r.push({t:'C# lesson: '+t.name,s:t.learn,k:'cs',id:t.id});
  for(const c of CARDS)r.push({t:c.f,s:'Flashcard: '+c.b,k:'card',id:c.topic});
  for(const[t]of CS_CHEAT)r.push({t:'Cheat sheet: '+t,s:'C# for Gaming',k:'cheat'});
+ for(const a of XA_IDS){for(const t of ACADS[a].topics)r.push({t:ACADS[a].name+': '+t.name,s:t.learn,k:'x',aid:a,id:t.id});for(const c of XCARDS[a])r.push({t:c.f,s:ACADS[a].name+' flashcard: '+c.b,k:'xc',aid:a,id:c.topic})}
  return r}
 function doSearch(){const q=$('sq').value.trim().toLowerCase(),ws=q.split(/\s+/).filter(Boolean);
  if(!ws.length){$('sres').innerHTML='<p class="meta">Type a word, like jump, UV, loops or music.</p>';SRES=[];return}
@@ -1922,6 +2172,8 @@ $('sres').onclick=e=>{const b=e.target.closest('[data-sr]');if(!b)return;const x
  else if(x.k==='l'){go('#world-'+x.w);setTimeout(()=>{const el=$(`lv-${x.w}-${x.li}`);el&&el.scrollIntoView({behavior:'smooth',block:'start'})},120)}
  else if(x.k==='cs'){AC.topic=x.id;go('#cs-lessons');setTimeout(()=>{const el=$('les-'+x.id);el&&el.scrollIntoView({behavior:'smooth',block:'start'})},120)}
  else if(x.k==='card'){AC.topic=x.id;AC.card.deck=[];go('#cs-cards')}
+ else if(x.k==='x'){go(`#ac-${x.aid}-lessons`);setTimeout(()=>{const el=$('xl-'+x.id);el&&el.scrollIntoView({behavior:'smooth',block:'start'})},150)}
+ else if(x.k==='xc'){XA.aid=x.aid;XA.quiz=null;XA.mem=null;XA.topic=x.id;XA.card.deck=[];go(`#ac-${x.aid}-cards`)}
  else go('#cs-cheat')};
 $('msearch').onclick=openSearch;$('srch2').onclick=openSearch;
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.matches('input,textarea,select')&&!document.querySelector('.dlg.show')){e.preventDefault();openSearch()}});
