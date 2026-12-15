@@ -79,7 +79,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
     <button class="go" id="nxtgo">Go</button>
    </div>
    <div class="meta" id="saved">Loading your progress…</div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button id="inst" style="display:none;flex:1">Install app</button><button id="imp" class="mini">Import progress</button><button id="out" class="mini">Sign out</button></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button id="inst" style="display:none;flex:1">Install app</button><button id="opt" class="mini">Options</button><button id="imp" class="mini">Import progress</button><button id="out" class="mini">Sign out</button></div>
   </div>
  </div>
 </header>
@@ -155,7 +155,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .task input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--done);cursor:pointer}
 .task span{flex:1}.task em{font-style:normal;font-size:13px;font-weight:800;color:var(--mute);flex:none}
 .task.d span{text-decoration:line-through;color:var(--mute)}
-.chal{margin-top:10px;border:2px dashed var(--hot);border-radius:12px;padding:6px 10px;background:light-dark(#fff1ea,#1d3f3c)}
+.chal{margin-top:10px;border:2px dashed var(--hot);border-radius:12px;padding:6px 10px;background:color-mix(in srgb,var(--hot) 12%,var(--panel))}
 .chal .task{border:0}
 .chal small{display:block;font-weight:800;color:var(--hot-ink);font-size:13px}
 .res{font-size:14px;margin:10px 0 0;color:var(--mute)}.res b{color:var(--ink)}
@@ -183,6 +183,52 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .dlg h3{font-size:24px;margin-bottom:8px}
 .dlg .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 </style>
+
+<style>
+.vids{margin-top:12px;border-top:2px solid var(--line);padding-top:10px}
+.vids>b{display:block;margin-bottom:6px}
+.vid{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0}
+.vid span{flex:1 1 200px}.vid small{color:var(--mute);font-weight:600}
+.vplay{min-height:40px;padding:6px 14px;background:var(--hot);border-color:var(--hot);color:#fff}
+.vbtn{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:10px;border:2px solid var(--ink);color:var(--ink);font-weight:800;text-decoration:none;font-size:14px}
+.vrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.dlg>div.wide{max-width:900px;width:100%}
+.pframe{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.pframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.obox{max-height:90vh;overflow:auto}
+.obox h4{margin:16px 0 8px;font:700 18px "Pixelify Sans",sans-serif}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.sw button{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:10px;min-height:0;border-width:2px;border-color:var(--line)}
+.sw button.on{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot)}
+.sw i{display:flex;gap:4px}.sw i b{width:18px;height:18px;border-radius:50%;border:1px solid rgb(128 128 128/.5)}
+.trow{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.trow input[type=checkbox],.trow input[type=radio]{width:22px;height:22px;accent-color:var(--hot)}
+.trow input[type=range]{flex:1;accent-color:var(--hot)}
+.fld{width:100%;font:16px Nunito,sans-serif;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;margin-bottom:8px}
+</style>
+<div class="dlg" id="optdlg"><div class="wide obox"><h3>Options</h3>
+ <h4>Color theme</h4><div class="sw" id="sw"></div>
+ <h4>Sound</h4>
+ <label class="trow"><input type="checkbox" id="osnd"> Sound effects for clicks, ticks and level ups</label>
+ <label class="trow">Volume <input type="range" id="ovol" min="0" max="100"></label>
+ <button class="mini" id="otest">Test the level-up sound</button>
+ <h4>Videos</h4>
+ <label class="trow"><input type="radio" name="ovid" value="app"> Play videos inside the app</label>
+ <label class="trow"><input type="radio" name="ovid" value="youtube"> Open videos on YouTube</label>
+ <div class="row"><button class="go" id="oclose">Done</button></div>
+</div></div>
+<div class="dlg" id="vdlg"><div><h3>Add a video</h3><p>Paste a YouTube link. Everyone on the team will see it on this level.</p>
+ <input class="fld" id="vurl" placeholder="https://www.youtube.com/watch?v=..." inputmode="url">
+ <input class="fld" id="vtitle" placeholder="Short name, like: Blender basics part 1">
+ <p class="meta" id="vmsg"></p>
+ <div class="row"><button class="go" id="vsave">Add video</button><button id="vno">Cancel</button></div>
+</div></div>
+<div class="dlg" id="pdlg"><div class="wide">
+ <div class="pframe"><iframe id="pif" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+ <p style="margin:10px 0 0"><b id="pt"></b></p>
+ <p class="meta">If it says the video can't play here, press Open on YouTube.</p>
+ <div class="row"><a id="pyt" class="vbtn" target="_blank" rel="noopener">Open on YouTube</a><button id="pclose">Close</button></div>
+</div></div>
 <div class="toast" id="toast" role="status"><div><b id="tt"></b><span id="ts"></span></div><button id="tundo">Undo</button></div>
 <div class="dlg" id="dlg"><div><h3>Start over?</h3><p>This clears every tick and note. You can't undo it.</p><div class="row"><button class="go" id="dyes">Yes, reset everything</button><button id="dno">Keep my progress</button></div></div></div>
 
@@ -339,7 +385,7 @@ const PER=200;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let S={done:{},notes:{},open:{},path:null};
-const norm=d=>({done:{...(d&&d.done||{})},notes:{...(d&&d.notes||{})},open:{...(d&&d.open||{})},path:(d&&PATHS[d.path])?d.path:null});
+const norm=d=>({done:{...(d&&d.done||{})},notes:{...(d&&d.notes||{})},open:{...(d&&d.open||{})},path:(d&&PATHS[d.path])?d.path:null,opts:(d&&d.opts&&typeof d.opts==='object')?{...d.opts}:undefined});
 try{const s=JSON.parse(localStorage.getItem('devquest')||'null');if(s&&s.done)S=norm(s)}catch(e){}
 
 // the active path: picked, or Game Developer for anyone with progress from before paths existed
@@ -390,14 +436,14 @@ function renderWorld(){
  if(!op)h+=`<div class="worldlock"><div><b>This world is locked.</b> Finish ${need.join(' and ')} first. If you already know this stuff, you can open it now.</div><button data-ow="${w.k}">Open it anyway</button></div>`;
  h+=w.levels.map(l=>{const o=lvOpen(l),dn=lvDone(l),c=all(l).filter(x=>isD(x.id)).length;
   return`<article class="lv ${dn?'done':''} ${o?'':'locked'}" style="--c:${w.c}" id="lv-${w.k}-${l.li}"><header><span class="num">${l.li+1}</span><h3>${esc(l.name)}</h3>${l.boss?'<span class="tag boss">Boss level</span>':''}${dn?'<span class="tag ok">Complete</span>':`<span class="tag">${c}/${all(l).length}</span>`}</header>`+
-  (o?`<div class="body"><p class="why">${esc(l.why)}</p>${l.tasks.map(itemRow).join('')}<div class="chal"><small>${l.boss?'BOSS CHALLENGE':'CHALLENGE'}</small>${itemRow(l.ch)}</div><p class="res"><b>Where to learn:</b> ${esc(l.res)}</p><details class="notes"><summary>My notes</summary><textarea data-n="${l.w.k}.${l.li}" placeholder="Links, what you learned, what was hard…"></textarea></details></div>`
+  (o?`<div class="body"><p class="why">${esc(l.why)}</p>${l.tasks.map(itemRow).join('')}<div class="chal"><small>${l.boss?'BOSS CHALLENGE':'CHALLENGE'}</small>${itemRow(l.ch)}</div><p class="res"><b>Where to learn:</b> ${esc(l.res)}</p>${vidsBlock(l)}<details class="notes"><summary>My notes</summary><textarea data-n="${l.w.k}.${l.li}" placeholder="Links, what you learned, what was hard…"></textarea></details></div>`
    :`<div class="lockbox"><span>${op?`Finish level ${l.li} first.`:'Locked with this world.'}</span>${op?`<button data-ol="${w.k}.${l.li}">I already know this, unlock it</button>`:''}</div>`)+`</article>`}).join('');
  const nx=PW[PW.indexOf(w)+1];
  h+=`<div class="foot"><span>${nx?`Next world: ${nx.name}`:'Last world on your path'}</span><span style="display:flex;gap:10px;flex-wrap:wrap">${nx?`<button data-w="${nx.k}">Go to ${nx.name}</button>`:''}<button id="reset">Reset all progress</button></span></div>`;
  $('world').innerHTML=h;
  for(const ta of $('world').querySelectorAll('textarea'))ta.value=S.notes[ta.dataset.n]||'';
 }
-function render(){setPath();if(cur&&!PW.includes(cur))cur=null;if(!cur&&P){const n=nextUp();cur=n?n.w:PW[0]}renderPlayer();renderMap();renderWorld();renderTeam()}
+function render(){syncOpts();setPath();if(cur&&!PW.includes(cur))cur=null;if(!cur&&P){const n=nextUp();cur=n?n.w:PW[0]}renderPlayer();renderMap();renderWorld();renderTeam()}
 function openWorld(k,scroll){setPath();cur=PW.includes(BY[k])?BY[k]:PW[0]||null;render();if(cur&&location.hash!=='#world-'+cur.k)history.replaceState(null,'','#world-'+cur.k);if(scroll&&cur)$('world').scrollIntoView({behavior:'smooth'})}
 const keepY=f=>{const y=scrollY;f();scrollTo(0,y)};
 
@@ -420,6 +466,7 @@ function toggle(id,on){
   else if(it.ch)toast(l.boss?'Boss beaten!':'Challenge complete',`+${it.xp} XP`,true);
   else toast(`+${it.xp} XP`,it.t,true);
  }
+ play(!on?'untick':lv>lv0?'level':(!wasW&&wDone(w))?'world':((!wasL&&lvDone(l))||it.ch)?'chal':'tick');
  keepY(render);
 }
 
@@ -438,7 +485,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{const c=e.target;if(c.matches('input[data-id]'))toggle(c.dataset.id,c.checked)});
 document.addEventListener('input',e=>{const a=e.target;if(a.matches('textarea[data-n]')){if(a.value)S.notes[a.dataset.n]=a.value;else delete S.notes[a.dataset.n];save(1200)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(const d of document.querySelectorAll('.dlg.show'))d.classList.remove('show');$('pif').src='about:blank'}});
 addEventListener('hashchange',()=>{const k=location.hash.replace('#world-','');if(BY[k]&&cur!==BY[k])openWorld(k,true)});
 
 // ---------- online saving (Firebase) ----------
@@ -457,7 +504,7 @@ function renderTeam(){
   return`<div class="mate ${me?'me':''}"><div class="badge"><div><small>LV</small><b>${Number(m.lv)||1}</b></div></div><div style="flex:1"><h3>${esc(nm)}${me?' (you)':''}</h3><div class="meta">${esc(pn)} · ${esc(m.rank||'Rookie')} · ${Number(m.xp)||0} XP</div><div class="bar"><i style="width:${pct}%"></i></div><div class="meta">${m.next?'Working on: '+esc(m.next):'All done'}</div></div></div>`}).join('');
 }
 function summary(){setPath();if(!P)return null;const x=xp(),n=nextUp();return{name:MYNAME,path:pathKey(),xp:x,lv:1+Math.floor(x/PER),rank:rank(x),pct:Math.round(x/TOTAL*100),next:n?`${n.w.name}: ${n.l.name}`:'',at:Date.now()}}
-function pushTeam(){const s=summary();if(!teamRef||!s)return;const o=TEAM[ME]||{};if(o.xp===s.xp&&o.path===s.path&&o.next===s.next&&o.name===s.name)return;FB.setDoc(teamRef,s).catch(()=>{})}
+function pushTeam(){const s=summary();if(!teamRef||!s)return;const o=TEAM[ME]||{};if(o.xp===s.xp&&o.path===s.path&&o.next===s.next&&o.name===s.name)return;FB.setDoc(teamRef,s,{merge:true}).catch(()=>{})}
 function save(wait){try{localStorage.setItem('devquest',JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(st);st=setTimeout(push,wait||700)}
 function push(){if(!ready||!ref||!dirty)return;if(busy){st=setTimeout(push,500);return}busy=true;dirty=false;status('Saving…');
  FB.setDoc(ref,JSON.parse(JSON.stringify(S))).then(()=>{status('Progress saved online');pushTeam()}).catch(()=>{dirty=true;status('Saved on this device for now. It will sync when you are back online.');setTimeout(push,15000)}).finally(()=>{busy=false})}
@@ -482,7 +529,7 @@ function push(){if(!ready||!ref||!dirty)return;if(busy){st=setTimeout(push,500);
   ME=user.uid;MYNAME=user.displayName||(user.email||'').split('@')[0]||'Teammate';
   ref=FS.doc(db,'users',ME);teamRef=FS.doc(db,'team',ME);
   const denied=e=>{if(e&&e.code==='permission-denied')gate(`${user.email} isn't on the team list. Ask the owner to add it in the Firebase rules.`,false);else status('Saved on this device for now')};
-  unsub.push(FS.onSnapshot(FS.collection(db,'team'),q=>{const t={};q.forEach(d=>{t[d.id]=d.data()});TEAM=t;renderTeam()},denied));
+  unsub.push(FS.onSnapshot(FS.collection(db,'team'),q=>{const t={};q.forEach(d=>{t[d.id]=d.data()});TEAM=t;renderTeam();if(!document.activeElement.matches('textarea,input'))keepY(()=>renderWorld())},denied));
   unsub.push(FS.onSnapshot(ref,s=>{
    if(!ready){ready=true;
     if(s.exists()){const loc=S;S=norm(s.data());if(dirty){Object.assign(S.done,loc.done);if(loc.path)S.path=loc.path;push()}else pushTeam()}
@@ -493,6 +540,103 @@ function push(){if(!ready||!ref||!dirty)return;if(busy){st=setTimeout(push,500);
   },denied));
  });
 })();
+
+// ---------- options: themes ----------
+const THEMES={
+ auto:{name:'Match my computer'},
+ forest:{name:'Forest night',s:'dark',v:['#0e2b2a','#143836','#f4ecdc','#a8bcb8','#24504d','#e8b23a','#ff6b4a','#ff8a6e','#5fd49a']},
+ parchment:{name:'Parchment',s:'light',v:['#f4ecdc','#fffaf0','#1b2a29','#5a6563','#dccfb6','#e8b23a','#ff6b4a','#c9411f','#2f8f5b']},
+ ember:{name:'Ember',s:'dark',v:['#2a1510','#3a1e16','#f7e6d8','#c9a99a','#5a3326','#f0a030','#ff5a3c','#ff8a6e','#8fd16a']},
+ arcade:{name:'Arcade',s:'dark',v:['#1a1033','#251848','#f0eaff','#b3a6d6','#3d2c6e','#ffd23f','#ff3d9a','#ff7ab8','#3ee6c1']},
+ ocean:{name:'Deep ocean',s:'dark',v:['#0b2238','#12304d','#e8f4ff','#9fb8cf','#1f4466','#ffc857','#2ec4f1','#7fdcff','#6ee7a8']},
+ snow:{name:'Snow',s:'light',v:['#f3f6fa','#ffffff','#18222e','#5b6878','#d6dee8','#e2a52a','#3d7bd9','#2a5fb0','#2f8f5b']}
+};
+const VARS=['--bg','--panel','--ink','--mute','--line','--gold','--hot','--hot-ink','--done'];
+let OPT={theme:'auto',sound:true,vol:60,video:'app'};
+try{Object.assign(OPT,JSON.parse(localStorage.getItem('dq-opts')||'{}'))}catch(e){}
+let optsTouched=false;
+function applyOpts(){
+ const r=document.documentElement,t=THEMES[OPT.theme]||THEMES.auto;
+ VARS.forEach((k,i)=>{if(t.v)r.style.setProperty(k,t.v[i]);else r.style.removeProperty(k)});
+ if(t.s)r.dataset.theme=t.s;else delete r.dataset.theme;
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.v?t.v[0]:'#0e2b2a';
+ SND.on=!!OPT.sound;SND.vol=Math.max(0,Math.min(100,Number(OPT.vol)||0))/100;
+}
+function syncOpts(){if(S.opts&&!optsTouched&&JSON.stringify(S.opts)!==JSON.stringify(OPT)){Object.assign(OPT,S.opts);try{localStorage.setItem('dq-opts',JSON.stringify(OPT))}catch(e){}applyOpts()}}
+function saveOpts(){optsTouched=true;try{localStorage.setItem('dq-opts',JSON.stringify(OPT))}catch(e){}applyOpts();S.opts={...OPT};save(1500)}
+function renderOpts(){
+ $('sw').innerHTML=Object.entries(THEMES).map(([k,t])=>{const c=t.v?[t.v[0],t.v[5],t.v[6]]:['#f4ecdc','#0e2b2a','#ff6b4a'];return`<button data-th="${k}" class="${OPT.theme===k?'on':''}"><i>${c.map(x=>`<b style="background:${x}"></b>`).join('')}</i>${t.name}</button>`}).join('');
+ $('osnd').checked=!!OPT.sound;$('ovol').value=OPT.vol;
+ for(const r of document.querySelectorAll('input[name=ovid]'))r.checked=r.value===OPT.video;
+}
+$('opt').onclick=()=>{renderOpts();$('optdlg').classList.add('show')};
+$('oclose').onclick=()=>$('optdlg').classList.remove('show');
+$('sw').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;OPT.theme=b.dataset.th;saveOpts();renderOpts()};
+$('osnd').onchange=()=>{OPT.sound=$('osnd').checked;saveOpts()};
+$('ovol').oninput=()=>{OPT.vol=Number($('ovol').value);applyOpts()};
+$('ovol').onchange=()=>{OPT.vol=Number($('ovol').value);saveOpts();play('tick')};
+$('otest').onclick=()=>{const was=SND.on;SND.on=true;play('level');SND.on=was};
+for(const r of document.querySelectorAll('input[name=ovid]'))r.onchange=()=>{OPT.video=r.value;saveOpts()};
+
+// ---------- sound effects (made in code, no files) ----------
+const SND={ctx:null,on:true,vol:.6};
+function ac(){if(!SND.ctx){try{SND.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx}
+function tone(f,t0,d,type,v){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(Math.max(0.0002,v*SND.vol),s+0.012);g.gain.exponentialRampToValueAtTime(0.0001,s+d);o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+d+0.03)}
+const SFX={
+ tap:()=>tone(700,0,.05,'square',.05),
+ tick:()=>{tone(784,0,.09,'square',.09);tone(1175,.07,.14,'square',.09)},
+ untick:()=>{tone(523,0,.09,'triangle',.14);tone(392,.07,.14,'triangle',.14)},
+ chal:()=>[659,784,988,1319].forEach((f,i)=>tone(f,i*.07,.16,'square',.09)),
+ level:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.24,'square',.09));[1047,1319,1568].forEach((f,i)=>tone(f,.46+i*.05,.6,'triangle',.13))},
+ world:()=>{[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.09,.25,'square',.08));[784,988,1175,1568].forEach(f=>tone(f,.6,1,'triangle',.08))}
+};
+function play(n){if(SND.on&&SFX[n])try{SFX[n]()}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('button,.tile,a.vbtn')&&!e.target.closest('#otest'))play('tap')},true);
+applyOpts();
+
+// ---------- videos ----------
+const STARTER={
+ setup_1:[{id:'XtQMytORBmM',t:"Game Maker's Toolkit: The Unity tutorial for complete beginners"}],
+ unity_0:[{id:'XtQMytORBmM',t:"Game Maker's Toolkit: The Unity tutorial for complete beginners"}],
+ blender_0:[{id:'B0J27sf9N1Y',t:'Blender Guru: Blender for complete beginners, part 1 (donut series)'}],
+ anim_0:[{id:'uDqjIdI4bF4',t:'Alan Becker: 12 principles of animation (full series)'}],
+ rigready_0:[{id:'uDqjIdI4bF4',t:'Alan Becker: 12 principles of animation (see how bodies need to bend)'}]
+};
+const HINT={setup:'Unity',csharp:'Unity C#',unity:'Unity',game2d:'Unity 2D',art2d:'pixel art Aseprite',design:'game design',audio:'Unity audio',blender:'Blender',texture:'Blender texturing',rig:'Blender rigging',anim:'Blender animation',unity3d:'Unity 3D',code2:'Unity C#',polish:'Unity game feel',ship:'indie game',summit:'indie game devlog',abase:'game art for beginners',concept:'concept art',music:'video game music composing',sfx:'game sound design',style:'game art style',rigready:'Blender low poly character',asummit:'indie game art'};
+const lkey=l=>l.w.k+'_'+l.li;
+const ytId=u=>{u=String(u||'').trim();const m=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/)||u.match(/^([\w-]{11})$/);return m?m[1]:null};
+function vidsFor(lk){
+ const out=(STARTER[lk]||[]).map(v=>({...v,starter:1}));
+ for(const uid in TEAM){const m=TEAM[uid]||{},vs=m.vids&&m.vids[lk];if(Array.isArray(vs))for(const v of vs)if(v&&/^[\w-]{11}$/.test(String(v.id))&&!out.some(o=>o.id===v.id))out.push({id:v.id,t:String(v.t||'YouTube video').slice(0,120),by:uid,byName:m.name||'Teammate'})}
+ return out}
+function vidsBlock(l){
+ const lk=lkey(l),vs=vidsFor(lk);
+ const q=encodeURIComponent(`${HINT[l.w.k]||''} ${l.name} tutorial`);
+ const list=vs.length?vs.map(v=>`<div class="vid"><button class="vplay" data-play="${v.id}" data-t="${esc(v.t)}">Play</button><span>${esc(v.t)}${v.by?` <small>added by ${v.by===ME?'you':esc(v.byName)}</small>`:''}</span><a class="vbtn" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">YouTube</a>${v.by&&v.by===ME?`<button class="mini" data-delv="${lk}|${v.id}">Remove</button>`:''}</div>`).join('')
+  :'<p class="meta" style="margin:0">No videos picked for this level yet. Find a good one and add it for the team.</p>';
+ return`<div class="vids"><b>Videos</b>${list}<div class="vrow"><a class="vbtn" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Find more on YouTube</a><button class="mini" data-addv="${lk}">Add a video for the team</button></div></div>`}
+let addFor=null;
+document.addEventListener('click',e=>{
+ const p=e.target.closest('[data-play]'),a=e.target.closest('[data-addv]'),d=e.target.closest('[data-delv]');
+ if(p){const id=p.dataset.play,url='https://www.youtube.com/watch?v='+id;
+  if(OPT.video==='youtube'){window.open(url,'_blank','noopener');return}
+  $('pif').src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';$('pt').textContent=p.dataset.t||'';$('pyt').href=url;$('pdlg').classList.add('show')}
+ else if(a){addFor=a.dataset.addv;$('vurl').value='';$('vtitle').value='';$('vmsg').textContent='';$('vdlg').classList.add('show');$('vurl').focus()}
+ else if(d){const[lk,id]=d.dataset.delv.split('|');const mine=((TEAM[ME]||{}).vids||{})[lk]||[];writeVids(lk,mine.filter(v=>v.id!==id))}
+});
+function writeVids(lk,list){
+ if(!FB||!teamRef){$('vmsg').textContent='Sign in first to add videos.';return false}
+ TEAM[ME]=TEAM[ME]||{name:MYNAME};TEAM[ME].vids={...(TEAM[ME].vids||{}),[lk]:list};
+ FB.setDoc(teamRef,{name:MYNAME,vids:{[lk]:list}},{merge:true}).catch(()=>toast('Could not save the video','Check your internet and try again.',false));
+ keepY(()=>renderWorld());return true}
+$('vno').onclick=()=>$('vdlg').classList.remove('show');
+$('vsave').onclick=()=>{
+ const id=ytId($('vurl').value);if(!id){$('vmsg').textContent='That doesn\'t look like a YouTube link. Copy it from the address bar or the Share button.';return}
+ const t=$('vtitle').value.trim().slice(0,120)||'YouTube video';
+ const mine=(((TEAM[ME]||{}).vids||{})[addFor]||[]).filter(v=>v.id!==id);
+ if(writeVids(addFor,[...mine,{id,t,at:Date.now()}])){$('vdlg').classList.remove('show');toast('Video added','Your teammate will see it on this level too.',false);play('tick')}
+};
+$('pclose').onclick=()=>{$('pdlg').classList.remove('show');$('pif').src='about:blank'};
 
 // ---------- import from the Claude version ----------
 $('imp').onclick=()=>{$('impmsg').textContent='';$('impcode').value='';$('impdlg').classList.add('show')};
