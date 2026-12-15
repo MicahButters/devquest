@@ -57,6 +57,104 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 </style>
 <div class="gate" id="gate"><div><h1>Dev Quest</h1><p id="gmsg">Loading…</p><button class="go" id="gin" hidden>Sign in with Google</button></div></div>
 <div class="dlg" id="impdlg"><div><h3>Import progress</h3><p>In the Claude version of Dev Quest, press "Copy my progress", then paste the code here.</p><textarea id="impcode" style="width:100%;min-height:90px;font:14px monospace;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px"></textarea><p id="impmsg" class="meta"></p><div class="row"><button class="go" id="impgo">Import</button><button id="impno">Cancel</button></div></div></div>
+<style>
+.topnav{position:sticky;top:0;z-index:6;background:var(--hero);color:var(--hero-ink);display:flex;align-items:center;gap:12px;padding:8px clamp(16px,4vw,32px);border-bottom:2px solid var(--gold)}
+.topnav b{flex:1;font:700 20px "Pixelify Sans",sans-serif}
+.topnav button{background:transparent;color:var(--hero-ink);border-color:var(--hero-ink);min-height:40px;padding:6px 14px;font-size:14px}
+.mhero{background:var(--hero);color:var(--hero-ink);padding:40px 0 48px}
+.mhero .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mhero h1{font-size:clamp(48px,9vw,84px);color:var(--gold)}
+.mhero p{margin:8px 0 0;max-width:44ch;opacity:.9}
+.mme{display:flex;gap:14px;align-items:center;background:var(--bg);color:var(--ink);border:3px solid var(--gold);border-radius:16px;padding:14px 18px}
+.mme .badge{width:70px;height:70px}.mme .badge b{font-size:32px}
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:32px 0 60px}
+.mt{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:3px solid var(--line);border-top:10px solid var(--c);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;min-height:170px;transition:transform .15s}
+.mt:hover,.mt:focus-visible{transform:translateY(-3px);border-color:var(--ink);border-top-color:var(--c);outline:none}
+.mt h2{font-size:30px}.mt p{margin:0}.mt .meta{margin-top:auto}
+.mt.big{grid-column:1/-1;min-height:200px;background:color-mix(in srgb,var(--gold) 14%,var(--panel))}
+.mt.big h2{font-size:clamp(34px,5vw,48px)}
+.mt.soon{cursor:default;opacity:.6}.mt.soon:hover{transform:none;border-color:var(--line)}
+.achead{background:var(--hero);color:var(--hero-ink);padding:26px 0 0}
+.achead h1{font-size:clamp(36px,6vw,56px);color:var(--gold)}
+.achead p{margin:6px 0 16px;opacity:.9;max-width:60ch}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.stat{background:color-mix(in srgb,var(--hero-ink) 10%,transparent);border-radius:12px;padding:8px 14px;display:flex;flex-direction:column}
+.stat b{font:700 24px "Pixelify Sans",sans-serif;color:var(--gold)}.stat b small{font-size:14px;opacity:.7}.stat span{font-size:13px;opacity:.85}
+.actabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.actabs a{flex:none;color:var(--hero-ink);text-decoration:none;font-weight:800;padding:12px 16px;border-radius:12px 12px 0 0;min-height:44px}
+.actabs a.on{background:var(--bg);color:var(--ink)}
+.acbody{padding:24px 0 60px}
+.lead{font-size:17px;margin:0 0 16px}
+.h3{font-size:26px;margin:14px 0 10px}
+.lesson{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.lesson.done{border-color:var(--done)}
+.lesson>header{display:flex;gap:12px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.lesson>header>div{flex:1 1 220px}
+.lesson .num{flex:none;min-width:44px;height:44px;padding:0 6px;border-radius:10px;display:grid;place-items:center;font:700 18px "Pixelify Sans",sans-serif;background:var(--hot);color:#fff}
+.lesson.done .num{background:var(--done)}
+.lesson h3{font-size:22px}
+.lesson details{margin:8px 0}.lesson summary{cursor:pointer;font-weight:800;min-height:36px}
+.tipbox{background:color-mix(in srgb,var(--gold) 18%,var(--panel));border-radius:10px;padding:10px 12px;margin:6px 0 10px;font-size:15px}
+.codewrap{position:relative;margin:8px 0}
+.codewrap .copy{position:absolute;top:8px;right:8px;background:#2b3440;color:#e6edf3;border-color:#5b6878}
+pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:8px 0;white-space:pre}
+.notes2 li{margin:4px 0}
+.bar2{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.bar2 .fld{width:auto;min-width:240px;margin:0}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.flash{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;width:100%;min-height:260px;padding:28px;border-radius:20px;background:var(--panel);border:3px solid var(--line);border-bottom:8px solid var(--gold)}
+.flash b{font:700 clamp(24px,4vw,36px)/1.2 "Pixelify Sans",sans-serif}
+.flash.flip{background:color-mix(in srgb,var(--hot) 10%,var(--panel))}
+.flash.flip b{font:600 20px/1.5 Nunito,sans-serif;max-width:52ch}
+.flash .side{font-size:13px;font-weight:800;color:var(--mute)}
+.flash:focus-visible{outline:3px solid var(--hot)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.qpick{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border-width:2px;border-color:var(--line);min-height:80px}
+.qpick span{font-weight:600;color:var(--mute);font-size:14px}.qpick.ok{border-color:var(--done)}.qpick.final{border-color:var(--gold);border-width:3px}
+.qcard{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px}
+.qq{font-size:20px;font-weight:800;margin:0 0 10px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{text-align:left;border-width:2px;border-color:var(--line);font-weight:700}
+.opt:disabled{cursor:default;opacity:1}
+.opt.right{border-color:var(--done);background:color-mix(in srgb,var(--done) 22%,var(--panel))}
+.opt.wrong{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 20%,var(--panel))}
+.explain{margin:14px 0}
+.qres{text-align:center;background:var(--panel);border-radius:16px;padding:24px;margin-bottom:16px}
+.bigscore{font:700 40px "Pixelify Sans",sans-serif;color:var(--gold);margin:6px 0}
+[hidden]{display:none!important}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mtile{min-height:120px;border-width:2px;border-color:var(--line);font-weight:700;font-size:14px;line-height:1.3;padding:10px;display:grid;place-items:center;text-align:center}
+.mtile .q{font:700 36px "Pixelify Sans",sans-serif;color:var(--gold)}
+.mtile.up{background:color-mix(in srgb,var(--gold) 16%,var(--panel))}
+.mtile.got{background:color-mix(in srgb,var(--done) 22%,var(--panel));border-color:var(--done)}
+.mtile .term{font:700 18px "Pixelify Sans",sans-serif}
+.cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.cheat>div{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px}
+</style>
+<nav class="topnav" id="topnav" hidden><button data-go="#menu">Menu</button><b id="navtitle"></b><button id="opt2">Options</button></nav>
+<section id="menu" hidden>
+ <div class="mhero"><div class="wrap">
+  <div><h1>Dev Quest</h1><p>Everything you need to make your own 2D and 3D games, one level at a time.</p></div>
+  <div class="mme"><div class="badge"><div><small>LEVEL</small><b id="mlv">1</b></div></div><div><div class="rank" id="mrank">Rookie</div><div class="meta" id="mxp"></div></div></div>
+ </div></div>
+ <div class="wrap mtiles">
+  <button class="mt big" style="--c:var(--gold)" data-go="#quest"><h2>Enter Learner Space</h2><p>Your quest: worlds, levels, videos, team board.</p><span class="meta" id="mquest"></span></button>
+  <button class="mt" style="--c:#2a9d8f" data-go="#cs-lessons"><h2>C# for Gaming</h2><p>Lessons, examples, flashcards, quizzes, memory game, challenges and projects.</p><span class="meta" id="mcs"></span></button>
+  <div class="mt soon" style="--c:#ff6b4a"><h2>Blender Academy</h2><p>3D modeling, UVs and texturing.</p><span class="meta">Coming soon</span></div>
+  <div class="mt soon" style="--c:#e8b23a"><h2>Pixel Art Academy</h2><p>Sprites, tiles and animation.</p><span class="meta">Coming soon</span></div>
+  <div class="mt soon" style="--c:#8e6bd8"><h2>Game Music Academy</h2><p>Loops, themes and sound effects.</p><span class="meta">Coming soon</span></div>
+  <button class="mt" style="--c:#3d7bd9" id="mopt"><h2>Options</h2><p>Color themes, sound and video settings.</p></button>
+ </div>
+</section>
+<section id="acad" hidden>
+ <div class="achead"><div class="wrap">
+  <h1>C# for Gaming</h1><p>The code side of making games in Unity, from your first variable to enemy brains and save files.</p>
+  <div class="stats" id="acstats"></div>
+  <nav class="actabs" id="actabs"></nav>
+ </div></div>
+ <div class="wrap acbody" id="acbody"></div>
+</section>
+<div id="questv">
 <header class="hero">
  <div class="wrap">
   <div>
@@ -173,6 +271,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .foot button{font-size:14px}
 </style>
 <section class="world wrap" id="world"></section>
+</div>
 
 <style>
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 14px 12px 18px;border-radius:14px;display:flex;gap:14px;align-items:center;box-shadow:0 8px 0 var(--gold);transition:transform .3s;z-index:9;max-width:calc(100% - 24px)}
@@ -458,14 +557,14 @@ const PER=200;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let S={done:{},notes:{},open:{},path:null,vpos:{}};
-const norm=d=>({done:{...(d&&d.done||{})},notes:{...(d&&d.notes||{})},open:{...(d&&d.open||{})},path:(d&&PATHS[d.path])?d.path:null,opts:(d&&d.opts&&typeof d.opts==='object')?{...d.opts}:undefined,vpos:(d&&d.vpos&&typeof d.vpos==='object')?{...d.vpos}:{}});
+const norm=d=>({done:{...(d&&d.done||{})},notes:{...(d&&d.notes||{})},open:{...(d&&d.open||{})},path:(d&&PATHS[d.path])?d.path:null,opts:(d&&d.opts&&typeof d.opts==='object')?{...d.opts}:undefined,vpos:(d&&d.vpos&&typeof d.vpos==='object')?{...d.vpos}:{},acad:(d&&d.acad&&typeof d.acad==='object')?JSON.parse(JSON.stringify(d.acad)):{}});
 try{const s=JSON.parse(localStorage.getItem('devquest')||'null');if(s&&s.done)S=norm(s)}catch(e){}
 
 // the active path: picked, or Game Developer for anyone with progress from before paths existed
 let pendingPick=false;
 const pathKey=()=>pendingPick?null:S.path||(Object.keys(S.done).some(k=>BY[k.split('.')[0]]&&PATHS.dev.worlds.includes(k.split('.')[0]))?'dev':null);
 let P=null,PW=[],ITEMS=[],TOTAL=1;
-function setPath(){const k=pathKey();P=k?PATHS[k]:null;PW=P?P.worlds.map(x=>BY[x]):[];ITEMS=PW.flatMap(w=>w.levels.flatMap(all));TOTAL=ITEMS.reduce((a,b)=>a+b.xp,0)||1}
+function setPath(){const k=pathKey();P=k?PATHS[k]:null;PW=P?P.worlds.map(x=>BY[x]):[];ITEMS=PW.flatMap(w=>w.levels.flatMap(all));TOTAL=ITEMS.reduce((a,b)=>a+b.xp,0)+ACAD_MAX||1}
 const reqOf=w=>((P&&P.req&&P.req[w.k])||w.req).filter(k=>P.worlds.includes(k));
 const num=w=>PW.indexOf(w)+1;
 
@@ -475,7 +574,7 @@ const wDone=w=>w.levels.every(lvDone);
 const wCount=w=>{const it=w.levels.flatMap(all);return[it.filter(x=>isD(x.id)).length,it.length]};
 const wOpen=w=>reqOf(w).every(k=>wDone(BY[k]))||!!S.open[w.k];
 const lvOpen=l=>wOpen(l.w)&&(l.li===0||lvDone(l.w.levels[l.li-1])||!!S.open[l.w.k+'.'+l.li]);
-const xp=()=>ITEMS.reduce((a,x)=>a+(isD(x.id)?x.xp:0),0);
+const xp=()=>ITEMS.reduce((a,x)=>a+(isD(x.id)?x.xp:0),0)+acadXP();
 const rank=x=>{let r=RANKS[0][1];for(const[f,n]of RANKS)if(x>=f*TOTAL)r=n;return r};
 function nextUp(){for(const w of PW){if(!wOpen(w))continue;for(const l of w.levels){if(!lvOpen(l))break;for(const it of all(l))if(!isD(it.id))return{w,l,it}}}for(const w of PW)for(const l of w.levels)for(const it of all(l))if(!isD(it.id))return{w,l,it};return null}
 
@@ -519,7 +618,7 @@ function renderWorld(){
  $('world').innerHTML=h;
  for(const ta of $('world').querySelectorAll('textarea'))ta.value=S.notes[ta.dataset.n]||'';
 }
-function render(){syncOpts();setPath();if(cur&&!PW.includes(cur))cur=null;if(!cur&&P){const n=nextUp();cur=n?n.w:PW[0]}renderPlayer();renderMap();renderWorld();renderTeam()}
+function render(){syncOpts();setPath();if(cur&&!PW.includes(cur))cur=null;if(!cur&&P){const n=nextUp();cur=n?n.w:PW[0]}renderPlayer();renderMap();renderWorld();renderTeam();renderMenu();renderAcad()}
 function openWorld(k,scroll){setPath();cur=PW.includes(BY[k])?BY[k]:PW[0]||null;render();if(cur&&location.hash!=='#world-'+cur.k)history.replaceState(null,'','#world-'+cur.k);if(scroll&&cur)$('world').scrollIntoView({behavior:'smooth'})}
 const keepY=f=>{const y=scrollY;f();scrollTo(0,y)};
 
@@ -562,7 +661,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const c=e.target;if(c.matches('input[data-id]'))toggle(c.dataset.id,c.checked)});
 document.addEventListener('input',e=>{const a=e.target;if(a.matches('textarea[data-n]')){if(a.value)S.notes[a.dataset.n]=a.value;else delete S.notes[a.dataset.n];save(1200)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('pdlg').classList.contains('show'))closeVideo();for(const d of document.querySelectorAll('.dlg.show'))d.classList.remove('show')}});
-addEventListener('hashchange',()=>{const k=location.hash.replace('#world-','');if(BY[k]&&cur!==BY[k])openWorld(k,true)});
+
 
 // ---------- online saving (Firebase) ----------
 let TEAM={},ME=null,MYNAME='',teamRef=null,ref=null,ready=false,dirty=false,busy=false,st,FB=null;
@@ -674,8 +773,8 @@ const SFX={
  level:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.24,'square',.09));[1047,1319,1568].forEach((f,i)=>tone(f,.46+i*.05,.6,'triangle',.13))},
  world:()=>{[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.09,.25,'square',.08));[784,988,1175,1568].forEach(f=>tone(f,.6,1,'triangle',.08))}
 };
-function play(n){if(SND.on&&SFX[n])try{SFX[n]()}catch(e){}}
-document.addEventListener('click',e=>{if(e.target.closest('button,.tile,a.vbtn')&&!e.target.closest('#otest'))play('tap')},true);
+function play(n){if(!SND.on)return;const f=typeof SFILES!=='undefined'&&SFILES[n];if(f){try{const c=f.cloneNode();c.volume=Math.min(1,SND.vol);c.play().catch(()=>{})}catch(e){}return}if(SFX[n])try{SFX[n]()}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('button,.tile,a.vbtn,.actabs a')&&!e.target.closest('#otest,[data-ans],[data-tile],[data-flip]'))play('tap')},true);
 applyOpts();
 
 // ---------- videos ----------
@@ -736,11 +835,723 @@ async function openVideo(id,st,title,task){
  YTP=new YT.Player('ytp',{videoId:id,host:'https://www.youtube-nocookie.com',playerVars:{autoplay:1,rel:0,start:from,playsinline:1},events:{
   onStateChange:e=>{
    if(e.data===YT.PlayerState.PAUSED)rememberSpot(false);
-   if(e.data===YT.PlayerState.ENDED){S.vpos&&delete S.vpos[vkey(id,st)];save(300);if(task&&!isD(task)){toggle(task,true);toast('Video finished','Ticked off for you. Now try the Build task!',true)}}
+   if(e.data===YT.PlayerState.ENDED){S.vpos&&delete S.vpos[vkey(id,st)];save(300);if(task&&task.startsWith('cs:')){const a=A();if(!a.seen[task.slice(3)]){a.seen[task.slice(3)]=1;acadChange('Lesson video finished!','+10 XP')}}else if(task&&!isD(task)){toggle(task,true);toast('Video finished','Ticked off for you. Now try the Build task!',true)}}
   }}});
  clearInterval(vtimer);vtimer=setInterval(()=>rememberSpot(false),15000);
 }
-function closeVideo(){rememberSpot(true);clearInterval(vtimer);try{YTP&&YTP.destroy()}catch(e){}YTP=null;cur_v=null;$('pbox').innerHTML='';$('pdlg').classList.remove('show');keepY(()=>renderWorld())}
+function closeVideo(){rememberSpot(true);clearInterval(vtimer);try{YTP&&YTP.destroy()}catch(e){}YTP=null;cur_v=null;$('pbox').innerHTML='';$('pdlg').classList.remove('show');keepY(()=>{renderWorld();renderAcad()})}
+
+// ================= C# FOR GAMING: COURSE CONTENT =================
+// Topic: {id,name,learn,videos:[[title,id,start]],tip,cards:[[front,back]],quiz:[[q,[opts],correct,explain,code]],ex:{code,notes:[]},chal:{t,task,hint,sol}}
+const CSV='pReR6Z9rK-o',GMV='XtQMytORBmM',CMU='AmGSEH7QcDg';
+const CS=[
+{id:'vars',name:'Variables and data types',learn:'How a game remembers things: lives, speed, names, and true/false switches.',
+ videos:[['Code Monkey: Programming basics',CSV,3260],['Code Monkey: Variables',CSV,3715],['Code Monkey: Data types',CSV,5430]],
+ cards:[['int','A whole number, like 3 or -10. Use it for ammo, lives and score.'],['float','A number with decimals, like 4.5f. Unity uses floats for speed and positions. It needs an f on the end.'],['bool','true or false. Good for isGrounded, isDead, hasKey.'],['string','Text in quotes, like "Mouse Musketeer".'],['[SerializeField]','Shows a private variable in the Inspector so you can tweak it without making it public.']],
+ quiz:[['Which type should hold a speed of 4.5?',['int','float','bool','string'],1,'Numbers with decimals use float (written 4.5f).'],
+  ['What is wrong with this line?',['Nothing','It needs an f: 4.5f','float cannot hold decimals','It should be int'],1,'C# reads 4.5 as a double. Add f to make it a float.','float speed = 4.5;'],
+  ['Best type for isGrounded?',['int','string','bool','float'],2,'It is either true or false, so bool.'],
+  ['What does [SerializeField] do?',['Makes it public to other scripts','Shows a private variable in the Inspector','Saves it to disk','Makes it never change'],1,'It only shows it in the Inspector. Other scripts still cannot touch it.']],
+ ex:{code:`using UnityEngine;
+
+public class PlayerStats : MonoBehaviour
+{
+    [SerializeField] private string playerName = "Mouse Musketeer";
+    [SerializeField] private int lives = 3;
+    [SerializeField] private float moveSpeed = 4.5f;
+    private bool isGrounded = true;
+
+    void Start()
+    {
+        Debug.Log(playerName + " has " + lives + " lives");
+        Debug.Log("Speed: " + moveSpeed + ", grounded: " + isGrounded);
+    }
+}`,notes:['Each variable has a type, a name and a starting value.','[SerializeField] lets you change lives and speed in the Inspector.','Debug.Log prints to the Console window so you can check values.']},
+ chal:{t:'Character card',task:'Make a script with variables for a name, level, health, speed and isAlive. In Start, print one sentence that uses all of them.',hint:'Join text and variables with +, like "Level " + level.',sol:`[SerializeField] private string heroName = "Pip";
+[SerializeField] private int level = 1;
+[SerializeField] private int health = 100;
+[SerializeField] private float speed = 5f;
+private bool isAlive = true;
+
+void Start()
+{
+    Debug.Log(heroName + " is level " + level + " with " + health +
+              " health, speed " + speed + ", alive: " + isAlive);
+}`}},
+{id:'math',name:'Operators and math',learn:'Adding score, taking damage, and keeping numbers in a safe range.',
+ videos:[],
+ cards:[['+=','Adds to a variable. score += 10 is the same as score = score + 10.'],['% (modulo)','The remainder after dividing. 7 % 3 is 1. Handy for "every 3rd shot" logic.'],['Mathf.Clamp','Keeps a number between a min and max: Mathf.Clamp(health, 0, 100).'],['Integer division','5 / 2 with two ints gives 2, not 2.5. Use 5f / 2 to get 2.5.']],
+ quiz:[['What is 7 % 3?',['0','1','2','2.33'],1,'7 divided by 3 is 2 with 1 left over.'],
+  ['What does a hold after this line?',['2.5','2','3','An error'],1,'Both numbers are ints, so the decimal part is dropped.','int a = 5 / 2;'],
+  ['Which line keeps health between 0 and 100?',['health = Mathf.Clamp(health, 0, 100);','health = Mathf.Max(100);','health = health % 100;','health = Clamp(0, 100);'],0,'Mathf.Clamp(value, min, max).'],
+  ['What does score += 5 do?',['Sets score to 5','Adds 5 to score','Compares score to 5','Takes 5 away'],1,'+= adds to what is already there.']],
+ ex:{code:`public class Health : MonoBehaviour
+{
+    [SerializeField] private int maxHealth = 100;
+    private int health;
+
+    void Start() { health = maxHealth; }
+
+    public void TakeDamage(int amount)
+    {
+        health -= amount;
+        health = Mathf.Clamp(health, 0, maxHealth);
+        float percent = (float)health / maxHealth; // 0.0 to 1.0
+        Debug.Log("Health " + health + " (" + Mathf.RoundToInt(percent * 100) + "%)");
+    }
+}`,notes:['-= takes damage away.','Clamp stops health going below 0 or over the max.','(float) turns health into a float so the division keeps its decimals.']},
+ chal:{t:'Damage with armor',task:'Write a method that works out damage as attack minus armor, but never less than 1.',hint:'Mathf.Max(a, b) gives the bigger of two numbers.',sol:`int CalculateDamage(int attack, int armor)
+{
+    return Mathf.Max(attack - armor, 1);
+}`}},
+{id:'if',name:'If, else and switch',learn:'Making the game react: jump only on the ground, game over at zero lives.',
+ videos:[['Code Monkey: If statements and conditions',CSV,6455],['Code Monkey: Switch',CSV,7358]],
+ cards:[['== vs =','== compares, = sets a value. Write if (lives == 0), never if (lives = 0).'],['&&','AND: both sides must be true.'],['||','OR: at least one side must be true.'],['switch','Picks one block of code based on a value. Cleaner than many else ifs.'],['!','NOT: flips true to false. if (!isDead) means "if not dead".']],
+ quiz:[['What is wrong here?',['It needs == to compare','GameOver needs a semicolon outside','lives must be a bool','Nothing'],0,'= sets a value. == checks if two things are equal.','if (lives = 0) { GameOver(); }'],
+  ['When does this run? if (hasKey && nearDoor)',['When either is true','Only when both are true','Never','When both are false'],1,'&& means both must be true.'],
+  ['What does else if let you do?',['Check another condition when the first was false','Repeat code','End the program','Make a loop'],0,'It is checked only if the if above it was false.'],
+  ['Cleanest way to handle weapon 1, 2, 3 and 4?',['switch','while','foreach','return'],0,'switch picks one case from many values.']],
+ ex:{code:`void Update()
+{
+    if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
+    {
+        Jump();
+    }
+    else if (Input.GetKeyDown(KeyCode.Space))
+    {
+        Debug.Log("Can't jump in the air!");
+    }
+
+    switch (currentWeapon)
+    {
+        case 1: damage = 10; break;
+        case 2: damage = 25; break;
+        default: damage = 5; break;
+    }
+}`,notes:['The jump only happens when Space is pressed AND the player is on the ground.','else if catches the air-jump case.','Every case in a switch ends with break.']},
+ chal:{t:'Health traffic light',task:'Print "Full health" above 70, "Hurt" above 30, and "Critical!" otherwise.',hint:'Use if, else if, else, checking the biggest number first.',sol:`if (health > 70) Debug.Log("Full health");
+else if (health > 30) Debug.Log("Hurt");
+else Debug.Log("Critical!");`}},
+{id:'loops',name:'Loops',learn:'Repeating work: spawning waves, hurting every enemy, counting down.',
+ videos:[['Code Monkey: Loops',CSV,9735]],
+ cards:[['for loop','Repeats a set number of times: for (int i = 0; i < 10; i++).'],['foreach','Goes through every item in a list or array.'],['while','Repeats while something is true. Careful: if it never ends, the game freezes.'],['break','Leaves a loop early.']],
+ quiz:[['How many times does this run?',['4','5','6','Forever'],1,'i goes 0, 1, 2, 3, 4. That is 5 times.','for (int i = 0; i < 5; i++) { }'],
+  ['Best loop to go through every enemy in a list?',['foreach','while (true)','switch','if'],0,'foreach visits each item once.'],
+  ['What is wrong here?',['health never changes, so it loops forever and freezes the game','Missing semicolon','Debug.Log cannot print ints','Nothing'],0,'A while loop needs something inside it that eventually makes the condition false.','while (health > 0)\n{\n    Debug.Log(health);\n}'],
+  ['What does break do?',['Leaves the loop','Skips to the next frame','Deletes the list','Restarts the loop'],0,'break jumps out of the loop straight away.']],
+ ex:{code:`// Spawn 5 rats in a row
+for (int i = 0; i < 5; i++)
+{
+    Vector3 pos = new Vector3(i * 2f, 0f, 0f);
+    Instantiate(ratPrefab, pos, Quaternion.identity);
+}
+
+// Hurt every enemy in the list
+foreach (Enemy e in enemies)
+{
+    e.TakeDamage(10);
+}`,notes:['i counts 0 to 4, so each rat is placed 2 units further along.','foreach is the easy way to touch every item in a list.']},
+ chal:{t:'Countdown',task:'Print 3, 2, 1 and then "Go!" using a for loop that counts down.',hint:'Start i at 3, keep going while i > 0, and use i--.',sol:`for (int i = 3; i > 0; i--)
+{
+    Debug.Log(i);
+}
+Debug.Log("Go!");`}},
+{id:'lists',name:'Arrays and lists',learn:'Holding many things at once: inventories, enemy lists, spawn points.',
+ videos:[['Code Monkey: Arrays and lists',CSV,9063]],
+ cards:[['Array','A fixed-size list: int[] scores = new int[5];'],['List<T>','A list that can grow and shrink: List<string> items = new List<string>();'],['Index','The position of an item, starting at 0. The first item is items[0].'],['.Count and .Length','A List uses .Count, an array uses .Length to say how many items it holds.']],
+ quiz:[['How do you get the first item in a list called items?',['items[1]','items[0]','items.First','items[-1]'],1,'Counting starts at 0.'],
+  ['How do you get how many items a List holds?',['.Length','.Count','.Size','.Total'],1,'Lists use .Count. Arrays use .Length.'],
+  ['Which one can grow and shrink?',['int[]','List<int>','Both','Neither'],1,'Arrays keep their size. Lists can Add and Remove.'],
+  ['What is wrong here?',['Index 3 is out of range. The last one is 2','Arrays cannot hold ints','You must use a List','Nothing'],0,'An array of size 3 has spots 0, 1 and 2.','int[] ammo = new int[3];\nammo[3] = 10;']],
+ ex:{code:`using System.Collections.Generic;
+using UnityEngine;
+
+public class Inventory : MonoBehaviour
+{
+    private List<string> items = new List<string>();
+
+    void Start()
+    {
+        items.Add("Cheese");
+        items.Add("Musket Ball");
+        items.Add("Key");
+        items.Remove("Cheese");
+
+        Debug.Log("First item: " + items[0]);
+        Debug.Log("Item count: " + items.Count);
+    }
+}`,notes:['Lists need "using System.Collections.Generic;" at the top.','After removing Cheese, Musket Ball is now at index 0.']},
+ chal:{t:'Loot bag',task:'Add 3 items to a list, remove one, then print every item and the total count.',hint:'Use Add, Remove, a foreach loop and .Count.',sol:`List<string> loot = new List<string>();
+loot.Add("Gold");
+loot.Add("Potion");
+loot.Add("Map");
+loot.Remove("Potion");
+foreach (string item in loot) Debug.Log(item);
+Debug.Log("Total: " + loot.Count);`}},
+{id:'methods',name:'Methods',learn:'Wrapping actions in named blocks like Jump(), Shoot() and TakeDamage().',
+ videos:[['Code Monkey: Functions (methods)',CSV,7570],['Code Monkey: Scope',CSV,8499]],
+ cards:[['Method','A named block of code you can call again and again, like Jump().'],['Parameter','A value you pass in: TakeDamage(int amount).'],['return','Sends a value back: int GetScore() { return score; }'],['void','Means the method gives nothing back.']],
+ quiz:[['A method that gives nothing back uses...',['int','void','return','null'],1,'void means "returns nothing".'],
+  ['In TakeDamage(int amount), what is amount?',['A parameter','A class','A loop','A field'],0,'It is the value passed in.'],
+  ['What is wrong here?',['It never returns a value','int cannot be returned','It needs void','Nothing'],0,'A method with a return type must return something.','int GetScore()\n{\n    score + 10;\n}'],
+  ['Why use methods?',['To reuse code and keep it tidy','To make the game slower','Only for math','Every line needs one'],0,'Write it once, call it anywhere.']],
+ ex:{code:`public class Musket : MonoBehaviour
+{
+    [SerializeField] private int ammo = 6;
+
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(0)) Shoot();
+    }
+
+    void Shoot()
+    {
+        if (!HasAmmo()) { Debug.Log("Click! Reload!"); return; }
+        ammo--;
+        Debug.Log("Bang! Ammo left: " + ammo);
+    }
+
+    bool HasAmmo()
+    {
+        return ammo > 0;
+    }
+}`,notes:['Shoot() is called when you click.','HasAmmo() returns true or false.','return inside Shoot() stops the method early.']},
+ chal:{t:'Heal method',task:'Write Heal(int amount) that adds health but never goes over maxHealth, and returns the new health.',hint:'Add first, then use Mathf.Min with maxHealth.',sol:`int Heal(int amount)
+{
+    health = Mathf.Min(health + amount, maxHealth);
+    return health;
+}`}},
+{id:'classes',name:'Classes and objects',learn:'Blueprints for weapons, enemies and items, and making copies of them.',
+ videos:[['Code Monkey: Classes',CSV,10620],['Code Monkey: Static',CSV,11482],['Code Monkey: Access modifiers',CSV,11973]],
+ cards:[['Class','A blueprint, like Enemy. It holds data (health) and actions (Attack).'],['Object (instance)','One real thing made from a class, like new Weapon("Musket", 25, 0.8f).'],['public vs private','public can be used by other scripts. private only works inside its own class.'],['static','Belongs to the class itself: one shared copy, not one per object.'],['Constructor','A special method that runs when you use new, to set the starting values.']],
+ quiz:[['How do you make an object from a plain C# class?',['new','make','class','this'],0,'new Weapon(...) makes a new object.'],
+  ['Who can use a private field?',['Any script','Only code inside that class','Only Unity','Nobody'],1,'private keeps it inside the class.'],
+  ['What does static mean?',['One shared copy for the whole class','It can never change','It is hidden','It is a float'],0,'Every object shares the same static value.'],
+  ['In Unity, how do you make a copy of an enemy prefab?',['new Enemy()','Instantiate(enemyPrefab)','Enemy.Copy()','clone enemy'],1,'Scripts on GameObjects (MonoBehaviours) are made with Instantiate or AddComponent, never new.']],
+ ex:{code:`// A plain C# class (not on a GameObject)
+public class Weapon
+{
+    public string name;
+    public int damage;
+    public float fireRate;
+
+    public Weapon(string name, int damage, float fireRate) // constructor
+    {
+        this.name = name;
+        this.damage = damage;
+        this.fireRate = fireRate;
+    }
+
+    public void Describe()
+    {
+        Debug.Log(name + " does " + damage + " damage");
+    }
+}
+
+// Somewhere inside a MonoBehaviour:
+Weapon musket = new Weapon("Musket", 25, 0.8f);
+musket.Describe();`,notes:['The constructor fills in the values when you write new.','this.name means "the name that belongs to this object".','Plain classes use new. Scripts on GameObjects use Instantiate.']},
+ chal:{t:'Rat class',task:'Make a plain Rat class with a name, health and a Squeak() method. Create two rats and make both squeak.',hint:'Give it a constructor that takes the name and health.',sol:`public class Rat
+{
+    public string name;
+    public int health;
+    public Rat(string name, int health) { this.name = name; this.health = health; }
+    public void Squeak() { Debug.Log(name + " squeaks!"); }
+}
+
+Rat a = new Rat("Nibbles", 10);
+Rat b = new Rat("Gnaw", 15);
+a.Squeak();
+b.Squeak();`}},
+{id:'mono',name:'Unity scripts: MonoBehaviour',learn:'How Unity runs your scripts: Awake, Start, Update, FixedUpdate and GetComponent.',
+ videos:[["Game Maker's Toolkit: Step 1, the Unity screen",GMV,222],["Game Maker's Toolkit: Step 2, physics and programming",GMV,431]],
+ tip:'Unity 6 note: new projects only allow the new Input System. To use Input.GetKey like in these lessons, go to Edit > Project Settings > Player > Active Input Handling and choose Both.',
+ cards:[['MonoBehaviour','The base class for scripts you put on GameObjects.'],['Awake vs Start','Awake runs first when the object loads. Start runs just before its first frame.'],['Update','Runs every frame. Good for reading input.'],['FixedUpdate','Runs on the physics clock. Put Rigidbody movement and forces here.'],['GetComponent<T>()','Grabs another component on the same GameObject, like its Rigidbody2D.']],
+ quiz:[['Which one runs every frame?',['Start','Awake','Update','OnEnable'],2,'Update runs once per frame.'],
+  ['Where should Rigidbody forces go?',['Update','FixedUpdate','Awake','OnDestroy'],1,'FixedUpdate runs in step with physics.'],
+  ['Which runs first?',['Start','Awake','Update','FixedUpdate'],1,'Awake, then Start, then the Update loop.'],
+  ['What is wrong here?',['rb is empty (null). Use GetComponent<Rigidbody2D>() or drag it in','You cannot set velocity','Vector2.up is wrong','Nothing'],0,'rb was never given a Rigidbody2D, so using it causes a NullReferenceException.','private Rigidbody2D rb;\n\nvoid Start()\n{\n    rb.linearVelocity = Vector2.up;\n}']],
+ ex:{code:`public class Mover : MonoBehaviour
+{
+    private Rigidbody2D rb;
+    private float input;
+
+    void Awake()  { rb = GetComponent<Rigidbody2D>(); }       // grab parts first
+    void Start()  { Debug.Log("Ready!"); }                   // just before the first frame
+    void Update() { input = Input.GetAxisRaw("Horizontal"); } // read input every frame
+
+    void FixedUpdate() // physics clock
+    {
+        rb.linearVelocity = new Vector2(input * 5f, rb.linearVelocity.y);
+        // In Unity 2022 and older this is called rb.velocity
+    }
+}`,notes:['Read input in Update, move physics in FixedUpdate.','GetComponent in Awake so it is ready before anything uses it.','Each script must be in its own file named the same as the class.']},
+ chal:{t:'Spinner',task:'Make a coin that spins smoothly at a speed you can set in the Inspector.',hint:'transform.Rotate(0, 0, speed * Time.deltaTime) in Update.',sol:`public class Spinner : MonoBehaviour
+{
+    [SerializeField] private float speed = 180f;
+    void Update()
+    {
+        transform.Rotate(0f, 0f, speed * Time.deltaTime);
+    }
+}`}},
+{id:'move',name:'Vectors and movement',learn:'Positions, directions and smooth movement that is the same speed on every PC.',
+ videos:[["Game Maker's Toolkit: Step 2, physics and programming",GMV,431]],
+ cards:[['Vector2 / Vector3','A position or direction with x and y (and z in 3D).'],['Time.deltaTime','Seconds since the last frame. Multiply speed by it so movement is the same on fast and slow PCs.'],['transform.position','Where the object is in the world.'],['.normalized','Makes a direction length 1, so moving diagonally is not faster.']],
+ quiz:[['Why multiply speed by Time.deltaTime?',['Same speed at any frame rate','It makes things faster','C# requires it','To stop the object'],0,'Without it, faster PCs move things faster.'],
+  ['Moving diagonally is faster unless you...',['normalize the direction','use int','use Start','rotate the camera'],0,'(1,1) is longer than (1,0). normalized fixes that.'],
+  ['What is transform.position?',['Where the object is','Its speed','Its size','Its colour'],0,'Position is a place in the world.'],
+  ['Which way does new Vector2(1, 0) point?',['Up','Right','Left','Down'],1,'x is left and right. Positive x is right.']],
+ ex:{code:`public class TopDownMove : MonoBehaviour
+{
+    [SerializeField] private float speed = 5f;
+
+    void Update()
+    {
+        Vector2 dir = new Vector2(Input.GetAxisRaw("Horizontal"),
+                                  Input.GetAxisRaw("Vertical"));
+        dir = dir.normalized; // no extra speed on diagonals
+        transform.position += (Vector3)(dir * speed * Time.deltaTime);
+    }
+}`,notes:['GetAxisRaw gives -1, 0 or 1 for each direction.','normalized keeps diagonal speed the same.','Time.deltaTime makes it smooth on every PC.']},
+ chal:{t:'Follow the mouse',task:'Make an object slide toward the mouse at a set speed.',hint:'Camera.main.ScreenToWorldPoint(Input.mousePosition) and Vector2.MoveTowards.',sol:`void Update()
+{
+    Vector2 mouse = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+    transform.position = Vector2.MoveTowards(transform.position, mouse, 4f * Time.deltaTime);
+}`}},
+{id:'phys',name:'Physics and collisions',learn:'Gravity, bullets that hit, and pickups you walk through.',
+ videos:[["Game Maker's Toolkit: Step 2, physics and programming",GMV,431],["Game Maker's Toolkit: Step 4, logic and UI",GMV,1712]],
+ cards:[['Rigidbody2D','Lets physics move the object: gravity, velocity and forces.'],['Collider','The shape used for bumping into things.'],['OnCollisionEnter2D','Called when two solid colliders hit each other.'],['OnTriggerEnter2D','Called when something enters a collider with Is Trigger ticked. Great for pickups.'],['CompareTag','Checks an object\'s tag, like other.CompareTag("Player").']],
+ quiz:[['For a coin you walk through, use...',['A trigger collider and OnTriggerEnter2D','OnCollisionEnter2D','No collider','Only a Rigidbody'],0,'Triggers detect without blocking.'],
+  ['What makes an object fall with gravity?',['Rigidbody2D','A collider on its own','Transform','SpriteRenderer'],0,'Rigidbody2D adds physics.'],
+  ['What is wrong in a 2D game?',['2D needs OnTriggerEnter2D(Collider2D other)','It is missing public','It should be in Update','Nothing'],0,'2D physics calls the 2D versions only.','void OnTriggerEnter(Collider2D other)\n{\n    Debug.Log("Got it");\n}'],
+  ['Two solid colliders bumping calls...',['OnCollisionEnter2D','OnTriggerEnter2D','Start','OnMouseDown'],0,'Collision is for solid hits.']],
+ ex:{code:`public class Cheese : MonoBehaviour
+{
+    // The Collider2D on this object has "Is Trigger" ticked
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            Debug.Log("Cheese collected!");
+            Destroy(gameObject);
+        }
+    }
+}
+
+public class Bullet : MonoBehaviour
+{
+    private void OnCollisionEnter2D(Collision2D hit)
+    {
+        Debug.Log("Hit " + hit.gameObject.name);
+        Destroy(gameObject);
+    }
+}`,notes:['At least one of the two objects needs a Rigidbody2D for these to fire.','Tag your player "Player" in the Inspector.','Put each class in its own file.']},
+ chal:{t:'Spike trap',task:'Make spikes that print "Ouch!" and send the player back to the start point.',hint:'Store the start position in Start, then set other.transform.position on trigger.',sol:`public class Spikes : MonoBehaviour
+{
+    [SerializeField] private Transform startPoint;
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!other.CompareTag("Player")) return;
+        Debug.Log("Ouch!");
+        other.transform.position = startPoint.position;
+    }
+}`}},
+{id:'corou',name:'Coroutines and timers',learn:'Waiting without freezing: reloads, spawn timers, flashing when hit.',
+ videos:[["Game Maker's Toolkit: Step 3, spawning on a timer",GMV,969]],
+ cards:[['Coroutine','A method that can pause and continue later. It returns IEnumerator.'],['yield return new WaitForSeconds(2f)','Pauses that coroutine for 2 seconds, then carries on.'],['StartCoroutine','How you start one: StartCoroutine(Reload());'],['Timer with deltaTime','timer -= Time.deltaTime; if (timer <= 0) { ... } is a simple countdown in Update.']],
+ quiz:[['A coroutine method returns...',['void','IEnumerator','int','bool'],1,'IEnumerator lets it use yield.'],
+  ['How do you start Reload() as a coroutine?',['StartCoroutine(Reload());','Reload();','Coroutine.Run(Reload)','yield Reload();'],0,'Calling Reload() on its own does nothing useful.'],
+  ['What does yield return new WaitForSeconds(1f) do?',['Pauses that coroutine for 1 second','Freezes the whole game','Waits 1 frame','Nothing'],0,'Only that coroutine waits. The game keeps running.'],
+  ['A simple countdown in Update uses...',['timer -= Time.deltaTime','timer = 0','timer++ every second','Thread.Sleep'],0,'Thread.Sleep would freeze the game.']],
+ ex:{code:`using System.Collections;
+using UnityEngine;
+
+public class Reloader : MonoBehaviour
+{
+    private bool reloading;
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.R) && !reloading)
+            StartCoroutine(Reload());
+    }
+
+    IEnumerator Reload()
+    {
+        reloading = true;
+        Debug.Log("Reloading...");
+        yield return new WaitForSeconds(1.5f);
+        Debug.Log("Ready!");
+        reloading = false;
+    }
+}`,notes:['Coroutines need "using System.Collections;".','The reloading bool stops you starting two reloads at once.']},
+ chal:{t:'Hit flash',task:'When hit, make the sprite blink on and off 3 times.',hint:'Loop 3 times: turn spriteRenderer.enabled off, wait, turn it on, wait.',sol:`IEnumerator Flash()
+{
+    for (int i = 0; i < 3; i++)
+    {
+        sr.enabled = false;
+        yield return new WaitForSeconds(0.1f);
+        sr.enabled = true;
+        yield return new WaitForSeconds(0.1f);
+    }
+}`}},
+{id:'inherit',name:'Inheritance and interfaces',learn:'Sharing code between enemy types, and one bullet that can hurt anything.',
+ videos:[],
+ cards:[['Inheritance','A class can build on another. class Rat : Enemy gets everything Enemy has.'],['virtual / override','virtual lets a child class replace a method. override is how it replaces it.'],['Interface','A promise of methods, like IDamageable with TakeDamage(). Many different classes can have it.'],['base.','Calls the parent\'s version of a method from inside an override.']],
+ quiz:[['class Rat : Enemy means...',['Rat gets everything Enemy has','Enemy gets everything Rat has','They are unrelated','Rat is an interface'],0,'The child inherits from the parent.'],
+  ['To let a child replace a method, the parent marks it...',['virtual','static','private','void'],0,'The child then uses override.'],
+  ['An interface like IDamageable is...',['A promise of methods','A component','A variable','A loop'],0,'Any class that has it must have those methods.'],
+  ['Why is IDamageable great for bullets?',['The bullet can hurt anything that has it: rats, crates, players','It makes bullets faster','Unity requires it','It stores ammo'],0,'The bullet does not need to know what it hit.']],
+ ex:{code:`public interface IDamageable
+{
+    void TakeDamage(int amount);
+}
+
+public class Enemy : MonoBehaviour, IDamageable
+{
+    protected int health = 30;
+
+    public virtual void TakeDamage(int amount)
+    {
+        health -= amount;
+        if (health <= 0) Destroy(gameObject);
+    }
+}
+
+public class ArmoredRat : Enemy
+{
+    public override void TakeDamage(int amount)
+    {
+        base.TakeDamage(amount / 2); // armor halves damage
+    }
+}
+
+// In the bullet:
+// IDamageable target = hit.gameObject.GetComponent<IDamageable>();
+// if (target != null) target.TakeDamage(10);`,notes:['protected means child classes can use it, others cannot.','ArmoredRat reuses Enemy\'s code but changes the damage.','Each class goes in its own file.']},
+ chal:{t:'One bullet, many targets',task:'Make a Crate and a Rat that both use IDamageable, and a bullet that damages whichever it hits.',hint:'In the bullet, use GetComponent<IDamageable>() and check it is not null.',sol:`public class Crate : MonoBehaviour, IDamageable
+{
+    public void TakeDamage(int amount) { Destroy(gameObject); }
+}
+
+// Bullet:
+private void OnCollisionEnter2D(Collision2D hit)
+{
+    IDamageable d = hit.gameObject.GetComponent<IDamageable>();
+    if (d != null) d.TakeDamage(10);
+    Destroy(gameObject);
+}`}},
+{id:'enums',name:'Enums and state machines',learn:'Clean enemy brains: patrol, chase, attack.',
+ videos:[['Code Monkey: Complete Unity course (state machine chapter)',CMU,0]],
+ cards:[['enum','A list of named options: enum State { Idle, Patrol, Chase }.'],['State machine','The character is in one state at a time and switches by rules.'],['switch on an enum','switch (state) { case State.Idle: ... } runs the code for the current state.'],['Why enums?','They stop typos you get with strings, like "chase" vs "Chase".']],
+ quiz:[['With enum State { Idle, Chase }, how do you use Chase?',['State.Chase','"Chase"','Chase()','State[1]'],0,'Write the enum name, a dot, then the value.'],
+  ['A state machine means...',['One state at a time, with rules to switch','Many states at once','A random choice','A physics setting'],0,'Patrol OR chase OR attack, never two at once.'],
+  ['Best way to run code for the current state?',['switch (state)','A for loop','while (true)','static'],0,'switch picks the matching case.'],
+  ['Why not use strings for states?',['Typos like "chase" vs "Chase" cause silent bugs','Strings are not allowed','Strings are slower to type','No reason'],0,'An enum typo is a compile error you see right away.']],
+ ex:{code:`public class RatAI : MonoBehaviour
+{
+    enum State { Patrol, Chase, Attack }
+    private State state = State.Patrol;
+    [SerializeField] private Transform player;
+
+    void Update()
+    {
+        float dist = Vector2.Distance(transform.position, player.position);
+
+        switch (state)
+        {
+            case State.Patrol:
+                // walk back and forth here...
+                if (dist < 5f) state = State.Chase;
+                break;
+            case State.Chase:
+                transform.position = Vector2.MoveTowards(
+                    transform.position, player.position, 3f * Time.deltaTime);
+                if (dist < 1f) state = State.Attack;
+                else if (dist > 8f) state = State.Patrol;
+                break;
+            case State.Attack:
+                Debug.Log("Bite!");
+                if (dist > 1.5f) state = State.Chase;
+                break;
+        }
+    }
+}`,notes:['Each case only handles its own state and the rules to leave it.','Distances decide when to switch.']},
+ chal:{t:'Door states',task:'Make a door with Locked, Closed and Open states. Pressing E opens a closed door; a locked door only opens if hasKey is true.',hint:'enum DoorState, then a switch inside an if for the E key.',sol:`enum DoorState { Locked, Closed, Open }
+DoorState door = DoorState.Locked;
+
+void Update()
+{
+    if (!Input.GetKeyDown(KeyCode.E)) return;
+    switch (door)
+    {
+        case DoorState.Locked: if (hasKey) door = DoorState.Open; else Debug.Log("Locked"); break;
+        case DoorState.Closed: door = DoorState.Open; break;
+        case DoorState.Open: door = DoorState.Closed; break;
+    }
+}`}},
+{id:'events',name:'Events and ScriptableObjects',learn:'Scripts talking without knowing each other, and shared data assets.',
+ videos:[['Brackeys: ScriptableObjects in Unity','aPXvoWVabPY',0],['Code Monkey: Complete Unity course (events chapter)',CMU,0]],
+ cards:[['event / Action','Lets one script shout "this happened!" while others listen, without knowing each other.'],['Subscribe','OnDied += ShowGameOver; means "call ShowGameOver when OnDied fires".'],['Unsubscribe','OnDied -= ShowGameOver; do this in OnDisable to avoid errors.'],['?.Invoke()','Fires the event only if someone is listening: OnDied?.Invoke();'],['ScriptableObject','A data asset, like WeaponData, that many objects can share.']],
+ quiz:[['What does OnDied += ShowGameOver; do?',['Subscribes ShowGameOver to OnDied','Calls it right now','Deletes it','Compares them'],0,'Now ShowGameOver runs whenever OnDied fires.'],
+  ['When should you unsubscribe?',['In OnDisable or OnDestroy','Never','In Update','Before subscribing'],0,'Otherwise a destroyed object may still get called.'],
+  ['A ScriptableObject is good for...',['Shared data like weapon stats','Reading input','Physics','Nothing in games'],0,'Make one asset per weapon and share it.'],
+  ['Why use events?',['Scripts can react without knowing each other','They are faster than if','Unity requires them','To save files'],0,'The player does not need to know about the UI.']],
+ ex:{code:`using System;
+using UnityEngine;
+
+public class PlayerHealth : MonoBehaviour
+{
+    public event Action OnDied;
+    private int hp = 3;
+
+    public void Hurt()
+    {
+        hp--;
+        if (hp <= 0) OnDied?.Invoke(); // shout "I died!"
+    }
+}
+
+public class GameOverScreen : MonoBehaviour
+{
+    [SerializeField] private PlayerHealth player;
+    [SerializeField] private GameObject panel;
+
+    void OnEnable()  { player.OnDied += Show; }
+    void OnDisable() { player.OnDied -= Show; }
+    void Show()      { panel.SetActive(true); }
+}
+
+[CreateAssetMenu(menuName = "Game/Weapon")]
+public class WeaponData : ScriptableObject
+{
+    public string weaponName;
+    public int damage;
+}`,notes:['PlayerHealth never mentions the game over screen.','CreateAssetMenu adds WeaponData to the right-click Create menu.','Each class goes in its own file.']},
+ chal:{t:'Score event',task:'Give a ScoreKeeper an OnScoreChanged event that sends the new score, and make a UI script update its text when it fires.',hint:'public event Action<int> OnScoreChanged; then OnScoreChanged?.Invoke(score);',sol:`public class ScoreKeeper : MonoBehaviour
+{
+    public event Action<int> OnScoreChanged;
+    int score;
+    public void Add(int n) { score += n; OnScoreChanged?.Invoke(score); }
+}
+
+public class ScoreText : MonoBehaviour
+{
+    [SerializeField] ScoreKeeper keeper;
+    [SerializeField] TMPro.TMP_Text label;
+    void OnEnable()  { keeper.OnScoreChanged += Show; }
+    void OnDisable() { keeper.OnScoreChanged -= Show; }
+    void Show(int s) { label.text = "Score: " + s; }
+}`}},
+{id:'debug',name:'Debugging and fixing errors',learn:'Reading errors, finding bugs fast, and writing code that is easy to fix.',
+ videos:[['Code Monkey: Common errors',CSV,2560],['Code Monkey: Clean code guidelines',CSV,12594]],
+ cards:[['Debug.Log','Prints a message to the Console so you can see what your code is doing.'],['NullReferenceException','You used something empty (null), often a field you forgot to drag in.'],['Breakpoint','Pauses the code on a line in Visual Studio so you can look at the values.'],['Compile error','A typo or rule break. Unity will not play until every red error is fixed.']],
+ quiz:[['NullReferenceException usually means...',['You used something that is empty (null)','A number is too big','A missing semicolon','The game is too slow'],0,'Check which variable on that line was never set.'],
+  ['Fastest way to see a value while playing?',['Debug.Log(value)','Restart Unity','Delete the script','Change its colour'],0,'Then read it in the Console.'],
+  ['Double-clicking an error in the Console...',['Opens that line in your code','Deletes it','Hides it','Runs the game'],0,'It jumps straight to the problem.'],
+  ['How many bugs are in this code?',['1','2','3','None'],2,'Missing semicolon after speed = 5, = instead of ==, and rb is never set.','Rigidbody2D rb;\nfloat speed = 5\nvoid Update()\n{\n    if (speed = 0) return;\n    rb.linearVelocity = Vector2.right * speed;\n}']],
+ ex:{code:`public class DebugDemo : MonoBehaviour
+{
+    [SerializeField] private Transform target; // forgot to drag it in? NullReferenceException!
+
+    void Start()
+    {
+        if (target == null)
+        {
+            Debug.LogError("Target is missing! Drag it into the Inspector.", this);
+            return;
+        }
+        Debug.Log("Target is at " + target.position);
+    }
+}`,notes:['Checking for null first turns a crash into a clear message.','Passing this to LogError lets you click the message to find the object.']},
+ chal:{t:'Bug hunt',task:'Find and fix all 3 bugs: float speed = 5 (no semicolon), if (speed = 0), and rb never being set.',hint:'Check every line ending, every if, and every variable that is used but never filled in.',sol:`private Rigidbody2D rb;
+private float speed = 5f;
+
+void Awake() { rb = GetComponent<Rigidbody2D>(); }
+
+void Update()
+{
+    if (speed == 0) return;
+    rb.linearVelocity = Vector2.right * speed;
+}`}}
+];
+const CS_PROJECTS=[
+ {id:'p1',t:'Cheese Clicker',why:'UI, variables, methods and saving.',steps:['Make a Canvas with a big cheese Button and a score text (TextMeshPro)','Clicking the cheese adds 1 to the score','Add an "Upgrade" button that costs 10 and gives +1 per click','Disable the upgrade button when you cannot afford it','Save the score with PlayerPrefs and load it on start','Play a sound on every click']},
+ {id:'p2',t:'Musket Range',why:'Movement, shooting, collisions and interfaces.',steps:['Top-down player that moves with WASD (normalized)','Player aims at the mouse','Shoot bullet prefabs from the musket with a fire-rate cooldown','Targets that use IDamageable and break when hit','60 second timer and score','Game over screen with a Restart button']},
+ {id:'p3',t:'Rat Patrol AI',why:'Enums, state machines, coroutines and gizmos.',steps:['Rat walks between two patrol points','Switches to Chase when the player is close','Attacks with a cooldown using a coroutine','Goes back to Patrol when the player escapes','Draw the chase range with OnDrawGizmos','Add a hit flash coroutine when the rat is shot']},
+ {id:'p4',t:'Inventory and Save',why:'Lists, ScriptableObjects, events and JSON saving.',steps:['Make an ItemData ScriptableObject (name, icon, value)','Pickups that add their ItemData to a List','An OnInventoryChanged event','A UI list that redraws when the event fires','Save the inventory to JSON in Application.persistentDataPath','Load it again when the game starts']}
+];
+const CS_CHEAT=[
+ ['Variables','int lives = 3;\nfloat speed = 4.5f;\nbool isDead = false;\nstring name = "Pip";'],
+ ['If / else','if (a > b) { }\nelse if (a == b) { }\nelse { }'],
+ ['Loops','for (int i = 0; i < 10; i++) { }\nforeach (var e in enemies) { }\nwhile (x > 0) { x--; }'],
+ ['Lists','List<int> nums = new List<int>();\nnums.Add(5);\nnums.Remove(5);\nint n = nums.Count;'],
+ ['Methods','void Jump() { }\nint Add(int a, int b) { return a + b; }'],
+ ['Unity events','void Awake() { }\nvoid Start() { }\nvoid Update() { }\nvoid FixedUpdate() { }'],
+ ['Input (old system)','Input.GetKeyDown(KeyCode.Space)\nInput.GetAxisRaw("Horizontal")\nInput.GetMouseButtonDown(0)'],
+ ['Movement','transform.position += dir * speed * Time.deltaTime;\nrb.linearVelocity = new Vector2(x, y);'],
+ ['Physics','void OnCollisionEnter2D(Collision2D c) { }\nvoid OnTriggerEnter2D(Collider2D o) { }'],
+ ['Spawning','Instantiate(prefab, pos, Quaternion.identity);\nDestroy(gameObject, 2f);'],
+ ['Components','rb = GetComponent<Rigidbody2D>();\nsr = GetComponent<SpriteRenderer>();'],
+ ['Coroutines','IEnumerator Wait() {\n  yield return new WaitForSeconds(1f);\n}\nStartCoroutine(Wait());'],
+ ['Events','public event Action OnDied;\nOnDied?.Invoke();\nOnDied += Handler;\nOnDied -= Handler;'],
+ ['Unity 6 input tip','Edit > Project Settings > Player >\nActive Input Handling = Both\n(so Input.GetKey works)']
+];
+
+// ================= MENU + VIEWS =================
+const VIEWS=['menu','questv','acad'];
+function showView(v){for(const id of VIEWS){const el=$(id);if(el)el.hidden=id!==v}$('topnav').hidden=v==='menu';$('navtitle').textContent=v==='acad'?'C# for Gaming':v==='questv'?'Learner Space':'';scrollTo(0,0)}
+function route(){
+ const h=location.hash||'#menu';
+ if(h.startsWith('#world-')||h==='#quest'){showView('questv');const k=h.replace('#world-','');if(BY[k]&&cur!==BY[k])openWorld(k,false);else render()}
+ else if(h.startsWith('#cs')){showView('acad');AC.tab=h.slice(4)||'lessons';if(!ACTABS.some(t=>t[0]===AC.tab))AC.tab='lessons';renderAcad()}
+ else{showView('menu');renderMenu()}
+}
+function go(h){if(location.hash===h)route();else location.hash=h}
+function renderMenu(){
+ setPath();const x=xp(),lv=1+Math.floor(x/PER),n=P?nextUp():null;
+ $('mlv').textContent=lv;$('mrank').textContent=rank(x);$('mxp').textContent=x.toLocaleString()+' XP';
+ $('mquest').textContent=P?(n?`Next up: ${n.w.name}, ${n.it.t}`:'Your path is complete!'):'Pick your path to start';
+ const s=acadStats();$('mcs').textContent=`${s.seen}/${CS.length} lessons · ${s.passed}/${CS.length} quizzes passed · ${s.known} cards known`;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.dataset.go)}});
+addEventListener('hashchange',route);
+
+// ================= ACADEMY STATE =================
+const ACTABS=[['lessons','Lessons'],['examples','Examples'],['cards','Flashcards'],['quiz','Quizzes'],['memory','Memory game'],['challenges','Challenges'],['projects','Projects'],['cheat','Cheat sheet']];
+const AC={tab:'lessons',topic:'vars',card:{deck:[],i:0,flip:false},quiz:null,mem:null};
+const A=()=>{S.acad=S.acad||{};for(const k of ['seen','quiz','known','chal','proj'])S.acad[k]=S.acad[k]||{};S.acad.mem=S.acad.mem||{wins:0,best:{}};return S.acad};
+const CARDS=CS.flatMap(t=>t.cards.map((c,i)=>({id:t.id+'.'+i,topic:t.id,f:c[0],b:c[1]})));
+const PSTEPS=CS_PROJECTS.reduce((a,p)=>a+p.steps.length,0);
+const ACAD_MAX=CS.length*10+CS.length*30+50+CS.length*25+PSTEPS*15+CARDS.length*2+10*20;
+function acadStats(){const a=A();return{seen:Object.keys(a.seen).length,passed:CS.filter(t=>(a.quiz[t.id]||0)>=80).length,known:Object.keys(a.known).length,chal:Object.keys(a.chal).length,proj:Object.keys(a.proj).length,final:(a.quiz.final||0)>=80,wins:Math.min(10,a.mem.wins||0)}}
+function acadXP(){const s=acadStats();return s.seen*10+s.passed*30+(s.final?50:0)+s.chal*25+s.proj*15+s.known*2+s.wins*20}
+function acadChange(msg,sub,snd){const lv0=1+Math.floor(xp()/PER);save();const lv=1+Math.floor(xp()/PER);if(lv>lv0){play('level');toast(`Level up! You're level ${lv}`,`Rank: ${rank(xp())}`,false)}else if(msg){play(snd||'tick');toast(msg,sub||'',false)}renderPlayer();renderAcad()}
+const topicSel=(id)=>`<select class="fld tsel" id="${id}">${CS.map(t=>`<option value="${t.id}" ${AC.topic===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`;
+const codeBlock=c=>`<div class="codewrap"><button class="mini copy" data-copy>Copy</button><pre class="code"><code>${esc(c)}</code></pre></div>`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ================= ACADEMY RENDER =================
+function renderAcad(){
+ if($('acad').hidden)return;
+ const s=acadStats();
+ $('acstats').innerHTML=[[s.seen,CS.length,'lessons watched'],[s.passed,CS.length,'quizzes passed'],[s.known,CARDS.length,'cards known'],[s.chal,CS.length,'challenges done'],[s.proj,PSTEPS,'project steps']].map(([a,b,l])=>`<div class="stat"><b>${a}<small>/${b}</small></b><span>${l}</span></div>`).join('');
+ $('actabs').innerHTML=ACTABS.map(([k,n])=>`<a href="#cs-${k}" class="${AC.tab===k?'on':''}">${n}</a>`).join('');
+ const f={lessons,examples,cards:cardsTab,quiz:quizTab,memory:memTab,challenges:chalTab,projects:projTab,cheat:cheatTab}[AC.tab];
+ $('acbody').innerHTML=f();
+ const ts=$('acbody').querySelector('.tsel');if(ts)ts.onchange=()=>{AC.topic=ts.value;if(AC.tab==='cards')AC.card.deck=[];renderAcad()};
+}
+function lessons(){
+ const a=A();
+ return `<p class="lead">Go in order. Watch the videos, then use the buttons to practise that topic.</p>`+CS.map((t,i)=>{
+  const q=a.quiz[t.id]||0,done=!!a.seen[t.id];
+  const vids=t.videos.length?t.videos.map(([tt,id,st])=>`<div class="vid"><button class="vplay" data-play="${id}" data-s="${st}" data-task="cs:${t.id}" data-t="${esc(tt)}">${resumeAt(id,st)?'Resume':'Play'}</button><span>${esc(tt)}${st?` <small>(starts at ${fmtT(st)})</small>`:''}</span></div>`).join(''):'<p class="meta" style="margin:0">No video picked yet for this one. Use Find more on YouTube.</p>';
+  return `<article class="lesson ${done?'done':''}" id="les-${t.id}"><header><span class="num">${i+1}</span><div><h3>${esc(t.name)}</h3><p class="meta" style="margin:2px 0 0">${esc(t.learn)}</p></div>${q?`<span class="tag ${q>=80?'ok':''}">Quiz best ${q}%</span>`:''}</header>
+  ${t.tip?`<p class="tipbox">${esc(t.tip)}</p>`:''}${vids}
+  <div class="vrow"><label class="trow" style="min-height:40px"><input type="checkbox" data-seen="${t.id}" ${done?'checked':''}> I watched and understood this (+10 XP)</label></div>
+  <div class="vrow"><a class="vbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent('Unity C# '+t.name+' tutorial')}" target="_blank" rel="noopener">Find more on YouTube</a>
+  <button class="mini" data-jump="examples|${t.id}">Example</button><button class="mini" data-jump="cards|${t.id}">Flashcards</button><button class="mini" data-jump="quiz|${t.id}">Quiz</button><button class="mini" data-jump="challenges|${t.id}">Challenge</button></div></article>`}).join('');
+}
+function examples(){const t=CS.find(x=>x.id===AC.topic)||CS[0];return `<div class="bar2">${topicSel('extopic')}</div><h3 class="h3">${esc(t.name)}</h3>${codeBlock(t.ex.code)}<ul class="notes2">${t.ex.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p class="meta">Tip: type it out yourself instead of copying. You remember far more that way.</p>`}
+function cardsTab(){
+ const a=A(),C=AC.card;
+ if(!C.deck.length){C.deck=shuffle(AC.topic==='all'?CARDS:CARDS.filter(c=>c.topic===AC.topic));C.i=0;C.flip=false}
+ const c=C.deck[C.i%C.deck.length],kn=C.deck.filter(x=>a.known[x.id]).length;
+ return `<div class="bar2"><select class="fld tsel" id="cardtopic"><option value="all" ${AC.topic==='all'?'selected':''}>All topics</option>${CS.map(t=>`<option value="${t.id}" ${AC.topic===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select><span class="meta">${kn} of ${C.deck.length} known · each new card you know +2 XP</span></div>
+ <button class="flash ${C.flip?'flip':''}" data-flip><span class="side">${C.flip?'Answer':'Tap to flip'}</span><b>${esc(C.flip?c.b:c.f)}</b>${a.known[c.id]?'<span class="tag ok">Known</span>':''}</button>
+ <div class="row2"><button data-card="again">Again</button><button class="go" data-card="got">Got it</button><button class="mini" data-card="shuffle">Shuffle</button></div>`;
+}
+function quizTab(){
+ const a=A(),Q=AC.quiz;
+ if(!Q){
+  return `<p class="lead">Pass a quiz with 80% or more to earn 30 XP. The final test mixes 20 questions from every topic (+50 XP).</p><div class="qgrid">`+CS.map(t=>{const b=a.quiz[t.id]||0;return`<button class="qpick ${b>=80?'ok':''}" data-q="${t.id}"><b>${esc(t.name)}</b><span>${b?`Best ${b}%`:'Not taken'}</span></button>`}).join('')+`<button class="qpick final ${(a.quiz.final||0)>=80?'ok':''}" data-q="final"><b>Final test</b><span>${a.quiz.final?`Best ${a.quiz.final}%`:'20 mixed questions'}</span></button></div>`;
+ }
+ if(Q.i>=Q.qs.length){const pct=Math.round(Q.score/Q.qs.length*100);
+  return `<div class="qres"><h3 class="h3">${pct>=80?'Passed!':'Keep going'}</h3><p class="bigscore">${Q.score} / ${Q.qs.length} · ${pct}%</p><p>${pct>=80?'Nice work. That topic is locked in.':'Watch the lesson again, try the flashcards, then retake it. You need 80% to pass.'}</p><div class="row2"><button class="go" data-q="${Q.topic}">Try again</button><button data-q="">All quizzes</button></div></div>`}
+ const q=Q.qs[Q.i];
+ return `<div class="bar2"><b>${Q.topic==='final'?'Final test':esc(CS.find(t=>t.id===Q.topic).name)}</b><span class="meta">Question ${Q.i+1} of ${Q.qs.length} · Score ${Q.score}</span></div>
+ <div class="qcard"><p class="qq">${esc(q.q)}</p>${q.code?`<pre class="code"><code>${esc(q.code)}</code></pre>`:''}
+ <div class="opts">${q.order.map(oi=>{let cls='';if(Q.ans!=null){if(oi===q.c)cls='right';else if(oi===Q.ans)cls='wrong'}return`<button class="opt ${cls}" data-ans="${oi}" ${Q.ans!=null?'disabled':''}>${esc(q.o[oi])}</button>`}).join('')}</div>
+ ${Q.ans!=null?`<p class="explain"><b>${Q.ans===q.c?'Correct!':'Not quite.'}</b> ${esc(q.e)}</p><button class="go" data-qnext>${Q.i+1<Q.qs.length?'Next question':'See my score'}</button>`:''}</div>`;
+}
+function startQuiz(id){
+ const pool=id==='final'?shuffle(CS.flatMap(t=>t.quiz.map(q=>({q:q[0],o:q[1],c:q[2],e:q[3],code:q[4]})))).slice(0,20):CS.find(t=>t.id===id).quiz.map(q=>({q:q[0],o:q[1],c:q[2],e:q[3],code:q[4]}));
+ AC.quiz={topic:id,qs:shuffle(pool).map(q=>({...q,order:shuffle(q.o.map((_,i)=>i))})),i:0,score:0,ans:null};renderAcad()
+}
+function memTab(){
+ const M=AC.mem,a=A();
+ if(!M||M.done){
+  return `${M&&M.done?`<div class="qres"><h3 class="h3">You matched them all!</h3><p class="bigscore">${M.moves} moves</p></div>`:''}
+  <p class="lead">Flip two cards at a time. Match each word with what it means. Each win gives 20 XP (up to 10 wins).</p>
+  <div class="bar2">${topicSel('memtopic').replace('<select','<select data-keep').replace('</select>','<option value="all">All topics</option></select>')}</div>
+  <div class="row2"><button class="go" data-mem="6">Easy (6 pairs)</button><button data-mem="10">Hard (10 pairs)</button></div>
+  <p class="meta">Wins: ${a.mem.wins||0}${a.mem.best[6]?` · Best easy: ${a.mem.best[6]} moves`:''}${a.mem.best[10]?` · Best hard: ${a.mem.best[10]} moves`:''}</p>`;
+ }
+ return `<div class="bar2"><b>Moves: ${M.moves}</b><span class="meta">Pairs found: ${M.found}/${M.n}</span><button class="mini" data-mem="quit">Stop</button></div>
+ <div class="mgrid">${M.tiles.map((t,i)=>`<button class="mtile ${t.up||t.got?'up':''} ${t.got?'got':''}" data-tile="${i}" ${t.got?'disabled':''}>${t.up||t.got?`<span class="${t.side}">${esc(t.text)}</span>`:'<span class="q">?</span>'}</button>`).join('')}</div>`;
+}
+function startMem(n){
+ const sel=$('memtopic'),tp=sel?sel.value:'all';
+ let pool=tp==='all'?CARDS:CARDS.filter(c=>c.topic===tp);if(pool.length<n)pool=CARDS;
+ const pick=shuffle(pool).slice(0,n);
+ const short=s=>s.length>80?s.slice(0,77)+'...':s;
+ AC.mem={n,moves:0,found:0,lock:false,tiles:shuffle(pick.flatMap((c,i)=>[{pair:i,text:c.f,side:'term'},{pair:i,text:short(c.b),side:'mean'}]))};renderAcad()
+}
+function flipTile(i){
+ const M=AC.mem;if(!M||M.lock)return;const t=M.tiles[i];if(t.up||t.got)return;
+ t.up=true;const open=M.tiles.filter(x=>x.up&&!x.got);
+ if(open.length===2){M.moves++;
+  if(open[0].pair===open[1].pair){open.forEach(x=>{x.got=true;x.up=false});M.found++;play('tick');
+   if(M.found===M.n){M.done=true;const a=A();a.mem.wins=(a.mem.wins||0)+1;a.mem.best[M.n]=Math.min(a.mem.best[M.n]||1e9,M.moves);acadChange('You won the memory game!',`${M.moves} moves`,'world');return}}
+  else{M.lock=true;play('untick');setTimeout(()=>{open.forEach(x=>x.up=false);M.lock=false;renderAcad()},900)}}
+ else play('tap');
+ renderAcad()
+}
+function chalTab(){
+ const a=A();
+ return `<p class="lead">Try each one yourself in Unity first. Open the hint if you are stuck, and the answer only after you have tried. Each one done gives 25 XP.</p>`+CS.map((t,i)=>`<article class="lesson ${a.chal[t.id]?'done':''}" id="ch-${t.id}"><header><span class="num">${i+1}</span><div><h3>${esc(t.chal.t)}</h3><p class="meta" style="margin:2px 0 0">${esc(t.name)}</p></div></header>
+ <p>${esc(t.chal.task)}</p><details><summary>Show a hint</summary><p>${esc(t.chal.hint)}</p></details><details><summary>Show one answer</summary>${codeBlock(t.chal.sol)}</details>
+ <label class="trow"><input type="checkbox" data-chal="${t.id}" ${a.chal[t.id]?'checked':''}> I got it working in Unity</label></article>`).join('');
+}
+function projTab(){
+ const a=A();
+ return `<p class="lead">Bigger builds that use lots of topics together. Each step you finish gives 15 XP.</p>`+CS_PROJECTS.map(p=>{const d=p.steps.filter((_,i)=>a.proj[p.id+'.'+i]).length;
+  return `<article class="lesson ${d===p.steps.length?'done':''}"><header><span class="num">${d}/${p.steps.length}</span><div><h3>${esc(p.t)}</h3><p class="meta" style="margin:2px 0 0">Practises: ${esc(p.why)}</p></div></header>
+  ${p.steps.map((s,i)=>`<label class="task ${a.proj[p.id+'.'+i]?'d':''}"><input type="checkbox" data-proj="${p.id}.${i}" ${a.proj[p.id+'.'+i]?'checked':''}><span>${esc(s)}</span><em>+15</em></label>`).join('')}</article>`}).join('');
+}
+function cheatTab(){return `<p class="lead">Quick reminders. Keep this open next to Unity.</p><div class="cheat">${CS_CHEAT.map(([t,c])=>`<div><b>${esc(t)}</b>${codeBlock(c)}</div>`).join('')}</div>`}
+
+// ================= ACADEMY EVENTS =================
+document.addEventListener('click',e=>{
+ if($('acad').hidden)return;
+ const g=(s)=>e.target.closest(s);let t;
+ if(t=g('[data-jump]')){const[tab,tp]=t.dataset.jump.split('|');AC.topic=tp;AC.card.deck=[];if(tab==='quiz'){startQuiz(tp);go('#cs-quiz');return}go('#cs-'+tab);if(tab==='challenges')setTimeout(()=>{const el=$('ch-'+tp);el&&el.scrollIntoView({behavior:'smooth'})},50)}
+ else if(t=g('[data-flip]')){AC.card.flip=!AC.card.flip;play('tap');renderAcad()}
+ else if(t=g('[data-card]')){const C=AC.card,c=C.deck[C.i%C.deck.length],k=t.dataset.card;
+  if(k==='got'){const a=A();const isNew=!a.known[c.id];a.known[c.id]=1;C.i++;C.flip=false;if(isNew)acadChange('+2 XP','Card known: '+c.f);else renderAcad()}
+  else if(k==='again'){C.deck.push(C.deck.splice(C.i%C.deck.length,1)[0]);C.flip=false;renderAcad()}
+  else{C.deck=shuffle(C.deck);C.i=0;C.flip=false;renderAcad()}}
+ else if(t=g('[data-q]')){if(t.dataset.q)startQuiz(t.dataset.q);else{AC.quiz=null;renderAcad()}}
+ else if(t=g('[data-ans]')){const Q=AC.quiz;if(!Q||Q.ans!=null)return;Q.ans=Number(t.dataset.ans);const ok=Q.ans===Q.qs[Q.i].c;if(ok)Q.score++;play(ok?'tick':'untick');renderAcad()}
+ else if(g('[data-qnext]')){const Q=AC.quiz;Q.i++;Q.ans=null;
+  if(Q.i>=Q.qs.length){const pct=Math.round(Q.score/Q.qs.length*100),a=A(),was=a.quiz[Q.topic]||0;a.quiz[Q.topic]=Math.max(was,pct);
+   if(pct>=80&&was<80)acadChange(Q.topic==='final'?'Final test passed! +50 XP':'Quiz passed! +30 XP',`${pct}%`,'chal');else{save();renderAcad()}}else renderAcad()}
+ else if(t=g('[data-mem]')){const v=t.dataset.mem;if(v==='quit'){AC.mem=null;renderAcad()}else startMem(Number(v))}
+ else if(t=g('[data-tile]'))flipTile(Number(t.dataset.tile));
+ else if(t=g('[data-copy]')){const c=t.parentElement.querySelector('code').textContent;navigator.clipboard.writeText(c).then(()=>{t.textContent='Copied!'},()=>{t.textContent='Select and Ctrl+C'})}
+});
+document.addEventListener('change',e=>{
+ const c=e.target;if($('acad').hidden)return;const a=A();
+ if(c.dataset.seen){if(c.checked){a.seen[c.dataset.seen]=1;acadChange('+10 XP','Lesson done')}else{delete a.seen[c.dataset.seen];acadChange()}}
+ else if(c.dataset.chal){if(c.checked){a.chal[c.dataset.chal]=1;acadChange('Challenge complete! +25 XP','','chal')}else{delete a.chal[c.dataset.chal];acadChange()}}
+ else if(c.dataset.proj){if(c.checked){a.proj[c.dataset.proj]=1;acadChange('+15 XP','Project step done')}else{delete a.proj[c.dataset.proj];acadChange()}}
+ else if(c.id==='cardtopic'){AC.topic=c.value;AC.card.deck=[];renderAcad()}
+});
+
+// ================= SOUND FILES (ElevenLabs) =================
+// Put tap.mp3, tick.mp3, untick.mp3, chal.mp3, level.mp3, world.mp3 in a "sounds" folder next to index.html.
+const SFILES={};
+for(const n of ['tap','tick','untick','chal','level','world']){try{const au=new Audio('sounds/'+n+'.mp3');au.preload='auto';au.addEventListener('canplaythrough',()=>{SFILES[n]=au},{once:true});au.load()}catch(e){}}
 
 // ---------- import from the Claude version ----------
 $('imp').onclick=()=>{$('impmsg').textContent='';$('impcode').value='';$('impdlg').classList.add('show')};
@@ -760,10 +1571,9 @@ $('inst').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred
 addEventListener('appinstalled',()=>{$('inst').style.display='none'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
-const hk=location.hash.replace('#world-','');
 setPath();
-if(BY[hk]&&PW.includes(BY[hk]))cur=BY[hk];
-render();
+$('mopt').onclick=()=>$('opt').click();$('opt2').onclick=()=>$('opt').click();
+route();
 }
 </script>
 </body>
