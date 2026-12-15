@@ -131,18 +131,20 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 .cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .cheat>div{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px}
 </style>
-<nav class="topnav" id="topnav" hidden><button data-go="#menu">Menu</button><b id="navtitle"></b><button id="opt2">Options</button></nav>
+<nav class="topnav" id="topnav" hidden><button data-go="#menu">Menu</button><b id="navtitle"></b><button id="srch2">Search</button><button id="opt2">Options</button></nav>
 <section id="menu" hidden>
- <div class="mhero"><div class="wrap">
-  <div><h1>Dev Quest</h1><p>Everything you need to make your own 2D and 3D games, one level at a time.</p></div>
+ <div class="mhero"><div class="stars" id="stars" aria-hidden="true"></div><div class="wrap">
+  <div><h1 class="logo" id="logo">Dev Quest</h1><p>Everything you need to make your own 2D and 3D games, one level at a time.</p><button class="msearch" id="msearch"><span>Search everything…</span><kbd>/</kbd></button></div>
   <div class="mme"><div class="badge"><div><small>LEVEL</small><b id="mlv">1</b></div></div><div><div class="rank" id="mrank">Rookie</div><div class="meta" id="mxp"></div></div></div>
  </div></div>
+ <div class="wrap mcont" id="mcont"></div>
  <div class="wrap mtiles">
   <button class="mt big" style="--c:var(--gold)" data-go="#quest"><h2>Enter Learner Space</h2><p>Your quest: worlds, levels, videos, team board.</p><span class="meta" id="mquest"></span></button>
   <button class="mt" style="--c:#2a9d8f" data-go="#cs-lessons"><h2>C# for Gaming</h2><p>Lessons, examples, flashcards, quizzes, memory game, challenges and projects.</p><span class="meta" id="mcs"></span></button>
   <div class="mt soon" style="--c:#ff6b4a"><h2>Blender Academy</h2><p>3D modeling, UVs and texturing.</p><span class="meta">Coming soon</span></div>
   <div class="mt soon" style="--c:#e8b23a"><h2>Pixel Art Academy</h2><p>Sprites, tiles and animation.</p><span class="meta">Coming soon</span></div>
   <div class="mt soon" style="--c:#8e6bd8"><h2>Game Music Academy</h2><p>Loops, themes and sound effects.</p><span class="meta">Coming soon</span></div>
+  <button class="mt" style="--c:#5fd49a" data-go="#stats"><h2>My Stats</h2><p>Badges, streaks, your XP chart and world progress.</p><span class="meta" id="mst"></span></button>
   <button class="mt" style="--c:#3d7bd9" id="mopt"><h2>Options</h2><p>Color themes, sound and video settings.</p></button>
  </div>
 </section>
@@ -207,6 +209,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 
 <section class="team wrap" id="teamsec" hidden>
  <div class="sec"><h2>Team</h2></div>
+ <div class="wkbar" id="wkbar"></div>
  <div class="grid" id="team"></div>
 </section>
 
@@ -314,6 +317,12 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
  <label class="trow"><input type="checkbox" id="osnd"> Sound effects for clicks, ticks and level ups</label>
  <label class="trow">Volume <input type="range" id="ovol" min="0" max="100"></label>
  <button class="mini" id="otest">Test the level-up sound</button>
+ <h4>Music</h4>
+ <label class="trow"><input type="checkbox" id="omus"> Play calm background music (one track on the menu, one while you study)</label>
+ <label class="trow">Music volume <input type="range" id="omvol" min="0" max="100"></label>
+ <p class="meta" style="margin:0">Music pauses by itself while a video is playing.</p>
+ <h4>Daily goal</h4>
+ <select class="fld" id="ogoal" style="max-width:320px"><option value="30">Easy: 30 XP a day</option><option value="50">Normal: 50 XP a day</option><option value="100">Serious: 100 XP a day</option><option value="150">Hard: 150 XP a day</option><option value="250">Beast: 250 XP a day</option></select>
  <h4>Videos</h4>
  <label class="trow"><input type="radio" name="ovid" value="app"> Play videos inside the app</label>
  <label class="trow"><input type="radio" name="ovid" value="youtube"> Open videos on YouTube</label>
@@ -333,6 +342,69 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 </div></div>
 <div class="toast" id="toast" role="status"><div><b id="tt"></b><span id="ts"></span></div><button id="tundo">Undo</button></div>
 <div class="dlg" id="dlg"><div><h3>Start over?</h3><p>This clears every tick and note. You can't undo it.</p><div class="row"><button class="go" id="dyes">Yes, reset everything</button><button id="dno">Keep my progress</button></div></div></div>
+
+<style>
+.mhero{position:relative;overflow:hidden}.mhero .wrap{position:relative;z-index:1}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:6px;height:6px;background:var(--gold);opacity:0;animation:twk 4s infinite;box-shadow:0 0 10px var(--gold)}
+@keyframes twk{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:.85;transform:translateY(-16px)}}
+.logo span{display:inline-block;text-shadow:4px 4px 0 var(--hot);animation:drop .6s cubic-bezier(.3,1.6,.5,1) both,bob 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*70ms),calc(1s + var(--i)*130ms)}
+.logo .sp{width:.3em}
+@keyframes drop{from{transform:translateY(-140px);opacity:0}to{transform:none;opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.msearch{margin-top:16px;display:flex;gap:10px;align-items:center;justify-content:space-between;min-width:min(360px,100%);background:color-mix(in srgb,var(--hero-ink) 10%,transparent);color:var(--hero-ink);border:2px solid color-mix(in srgb,var(--hero-ink) 40%,transparent);font-weight:600}
+kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-radius:6px;padding:1px 7px;opacity:.8}
+.mcont{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-top:-26px;position:relative;z-index:2}
+@media(max-width:760px){.mcont{grid-template-columns:minmax(0,1fr)}}
+.streak,.cont{background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cont{border-color:var(--gold)}
+.flame{font-size:46px;line-height:1;animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08) rotate(2deg)}}
+.streak.cold .flame{filter:grayscale(1);opacity:.45;animation:none}
+.streak b.big2{font:700 34px "Pixelify Sans",sans-serif}
+.cont small{font-weight:800;color:var(--hot-ink);font-size:13px}.cont h3{font-size:26px;margin-top:4px}
+.bar i{position:relative;overflow:hidden;transition:width .8s cubic-bezier(.3,1.2,.5,1)}
+.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgb(255 255 255/.45),transparent);transform:translateX(-100%);animation:shine 3.5s infinite}
+@keyframes shine{55%,100%{transform:translateX(100%)}}
+.cele{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:rgb(0 0 0/.55);cursor:pointer;padding:16px}
+.cele.show{display:grid}
+.cele canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cbox{position:relative;text-align:center;padding:30px 40px;border-radius:24px;background:var(--hero);color:var(--hero-ink);border:4px solid var(--gold);box-shadow:0 10px 0 var(--gold);animation:cpop .55s cubic-bezier(.3,1.6,.5,1)}
+.cbox h2{font-size:clamp(44px,9vw,92px);color:var(--gold);text-shadow:5px 5px 0 var(--hot)}
+.cbox p{font-size:20px;margin:12px 0 0;font-weight:700}.cbox small{display:block;margin-top:14px;opacity:.7}
+@keyframes cpop{from{transform:scale(.3) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.bpop{position:fixed;top:16px;right:16px;z-index:31;display:flex;gap:12px;align-items:center;background:var(--panel);color:var(--ink);border:3px solid var(--gold);border-radius:16px;padding:12px 16px;box-shadow:0 6px 0 var(--gold);transform:translateX(140%);transition:transform .45s cubic-bezier(.3,1.4,.5,1);max-width:min(340px,calc(100% - 32px))}
+.bpop.show{transform:none}
+.bicon{flex:none;font-size:34px;width:56px;height:56px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 25%,var(--panel));border-radius:12px}
+.bpop small{font-weight:800;color:var(--hot-ink);display:block;font-size:12px}.bpop b{font:700 20px "Pixelify Sans",sans-serif;display:block}.bpop span{font-size:14px;color:var(--mute)}
+.fxp{position:fixed;z-index:29;font:700 24px "Pixelify Sans",sans-serif;color:var(--gold);text-shadow:2px 2px 0 #1b2a29;pointer-events:none;animation:fup 1.1s ease-out forwards}
+@keyframes fup{from{transform:translateY(0) scale(.8);opacity:1}to{transform:translateY(-70px) scale(1.15);opacity:0}}
+.chart{display:flex;gap:6px;align-items:flex-end;height:190px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:26px 14px 34px}
+.chart div{flex:1;background:var(--gold);border-radius:6px 6px 0 0;position:relative;min-height:3px;transition:height .8s}
+.chart div.today{background:var(--hot)}
+.chart div span{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--mute);white-space:nowrap}
+.chart div em{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11px;font-style:normal;font-weight:800}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.bdg{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center}
+.bdg.got{border-color:var(--gold)}.bdg:not(.got){opacity:.55}.bdg:not(.got) .bicon{filter:grayscale(1)}
+.bdg .bicon{width:46px;height:46px;font-size:26px}.bdg b{display:block;font-size:15px;line-height:1.2}.bdg span{font-size:12px;color:var(--mute)}
+.wl{display:grid;gap:8px}.wl div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 60px;gap:12px;align-items:center}.wl .bar{margin:0}.wl .bar i{background:var(--c)}
+.sres{max-height:60vh;overflow:auto;display:grid;gap:6px;margin-top:8px}
+.sres button{text-align:left;border-width:2px;border-color:var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-weight:700}
+.sres small{color:var(--mute);font-weight:600}
+.wkbar{background:color-mix(in srgb,var(--gold) 18%,var(--panel));border:2px solid var(--gold);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:700}
+</style>
+<section id="statsv" hidden>
+ <div class="achead"><div class="wrap"><h1>My Stats</h1><p>Your streaks, XP and badges. Every tick counts.</p><div class="stats" id="ststats"></div></div></div>
+ <div class="wrap acbody">
+  <h3 class="h3">XP in the last 14 days</h3><div class="chart" id="stchart"></div>
+  <h3 class="h3" id="sthb">Badges</h3><div class="bgrid" id="stbadges"></div>
+  <h3 class="h3">Worlds on your path</h3><div class="wl" id="stworlds"></div>
+ </div>
+</section>
+<div class="cele" id="cele" role="dialog" aria-live="assertive"><canvas id="ccv"></canvas><div class="cbox"><h2 id="celeT"></h2><p id="celeS"></p><small>Click anywhere to keep going</small></div></div>
+<div class="bpop" id="bpop" role="status"><div class="bicon" id="bpi"></div><div><small>BADGE UNLOCKED</small><b id="bpn"></b><span id="bpd"></span></div></div>
+<div class="dlg" id="sdlg"><div class="wide obox"><h3>Search</h3><input class="fld" id="sq" placeholder="Search tasks, worlds, C# topics, flashcards…" autocomplete="off"><div class="sres" id="sres"></div><div class="row"><button id="sclose">Close</button></div></div></div>
 
 <script type="module">
 {
@@ -575,7 +647,7 @@ const PER=200;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let S={done:{},notes:{},open:{},path:null,vpos:{}};
-const norm=d=>({done:{...(d&&d.done||{})},notes:{...(d&&d.notes||{})},open:{...(d&&d.open||{})},path:(d&&PATHS[d.path])?d.path:null,opts:(d&&d.opts&&typeof d.opts==='object')?{...d.opts}:undefined,vpos:(d&&d.vpos&&typeof d.vpos==='object')?{...d.vpos}:{},acad:(d&&d.acad&&typeof d.acad==='object')?JSON.parse(JSON.stringify(d.acad)):{}});
+const norm=d=>({done:{...(d&&d.done||{})},notes:{...(d&&d.notes||{})},open:{...(d&&d.open||{})},path:(d&&PATHS[d.path])?d.path:null,opts:(d&&d.opts&&typeof d.opts==='object')?{...d.opts}:undefined,vpos:(d&&d.vpos&&typeof d.vpos==='object')?{...d.vpos}:{},acad:(d&&d.acad&&typeof d.acad==='object')?JSON.parse(JSON.stringify(d.acad)):{},days:(d&&d.days&&typeof d.days==='object')?{...d.days}:{},lastXp:(d&&typeof d.lastXp==='number')?d.lastXp:undefined,lastP:d&&d.lastP!==undefined?d.lastP:undefined,badges:(d&&d.badges&&typeof d.badges==='object')?{...d.badges}:undefined,goal:(d&&Number(d.goal))||undefined});
 try{const s=JSON.parse(localStorage.getItem('devquest')||'null');if(s&&s.done)S=norm(s)}catch(e){}
 
 // the active path: picked, or Game Developer for anyone with progress from before paths existed
@@ -639,7 +711,7 @@ function renderWorld(){
  $('world').innerHTML=h;
  for(const ta of $('world').querySelectorAll('textarea'))ta.value=S.notes[ta.dataset.n]||'';
 }
-function render(){syncOpts();setPath();if(cur&&!PW.includes(cur))cur=null;if(!cur&&P){const n=nextUp();cur=n?n.w:PW[0]}renderPlayer();renderMap();renderWorld();renderTeam();renderMenu();renderAcad()}
+function render(){syncOpts();setPath();if(cur&&!PW.includes(cur))cur=null;if(!cur&&P){const n=nextUp();cur=n?n.w:PW[0]}renderPlayer();renderMap();renderWorld();renderTeam();renderMenu();renderAcad();renderStats()}
 function openWorld(k,scroll){setPath();cur=PW.includes(BY[k])?BY[k]:PW[0]||null;render();if(cur&&location.hash!=='#world-'+cur.k)history.replaceState(null,'','#world-'+cur.k);if(scroll&&cur)$('world').scrollIntoView({behavior:'smooth'})}
 const keepY=f=>{const y=scrollY;f();scrollTo(0,y)};
 
@@ -662,6 +734,7 @@ function toggle(id,on){
   else if(it.ch)toast(l.boss?'Boss beaten!':'Challenge complete',`+${it.xp} XP`,true);
   else toast(`+${it.xp} XP`,it.t,true);
  }
+ if(on){floatXP(it.xp);if(lv>lv0)celebrate('LEVEL UP!',`You're level ${lv} · ${rank(xp())}`);else if(!wasW&&wDone(w))celebrate('WORLD CLEARED!',w.name)}
  play(!on?'untick':lv>lv0?'level':(!wasW&&wDone(w))?'world':((!wasL&&lvDone(l))||it.ch)?'chal':'tick');
  keepY(render);
 }
@@ -697,11 +770,13 @@ function renderTeam(){
   const nm=m.name||'Teammate';
   const pn=PATHS[m.path]?PATHS[m.path].name:'No path yet';
   const pct=Math.max(0,Math.min(100,Number(m.pct)||0));
-  return`<div class="mate ${me?'me':''}"><div class="badge"><div><small>LV</small><b>${Number(m.lv)||1}</b></div></div><div style="flex:1"><h3>${esc(nm)}${me?' (you)':''}</h3><div class="meta">${esc(pn)} · ${esc(m.rank||'Rookie')} · ${Number(m.xp)||0} XP</div><div class="bar"><i style="width:${pct}%"></i></div><div class="meta">${m.next?'Working on: '+esc(m.next):'All done'}</div></div></div>`}).join('');
+  return`<div class="mate ${me?'me':''}"><div class="badge"><div><small>LV</small><b>${Number(m.lv)||1}</b></div></div><div style="flex:1"><h3>${esc(nm)}${me?' (you)':''}</h3><div class="meta">${esc(pn)} · ${esc(m.rank||'Rookie')} · ${Number(m.xp)||0} XP</div><div class="bar"><i style="width:${pct}%"></i></div><div class="meta">${m.next?'Working on: '+esc(m.next):'All done'}</div><div class="meta">🔥 ${Number(m.streak)||0} day streak · This week: ${m.wkid===weekId()?Number(m.wk)||0:0} XP</div></div></div>`}).join('');
+ const wk=ids.map(id=>({n:(TEAM[id]||{}).name||'Teammate',v:TEAM[id]&&TEAM[id].wkid===weekId()?Number(TEAM[id].wk)||0:0})).sort((a,b)=>b.v-a.v);
+ $('wkbar').innerHTML=wk[0]&&wk[0].v?`🏆 Weekly challenge: most XP this week wins. Leading: <b>${esc(wk[0].n)}</b> with ${wk[0].v} XP${wk[1]?` · ${esc(wk[1].n)}: ${wk[1].v} XP`:''}. Resets every Monday.`:'🏆 Weekly challenge: most XP this week wins. Nobody has scored yet this week. Resets every Monday.';
 }
-function summary(){setPath();if(!P)return null;const x=xp(),n=nextUp();return{name:MYNAME,path:pathKey(),xp:x,lv:1+Math.floor(x/PER),rank:rank(x),pct:Math.round(x/TOTAL*100),next:n?`${n.w.name}: ${n.l.name}`:'',at:Date.now()}}
-function pushTeam(){const s=summary();if(!teamRef||!s)return;const o=TEAM[ME]||{};if(o.xp===s.xp&&o.path===s.path&&o.next===s.next&&o.name===s.name)return;FB.setDoc(teamRef,s,{merge:true}).catch(()=>{})}
-function save(wait){try{localStorage.setItem('devquest',JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(st);st=setTimeout(push,wait||700)}
+function summary(){setPath();if(!P)return null;const x=xp(),n=nextUp();return{name:MYNAME,path:pathKey(),xp:x,lv:1+Math.floor(x/PER),rank:rank(x),pct:Math.round(x/TOTAL*100),next:n?`${n.w.name}: ${n.l.name}`:'',wk:weekXP(),wkid:weekId(),today:todayXP(),streak:streak(),at:Date.now()}}
+function pushTeam(){const s=summary();if(!teamRef||!s)return;const o=TEAM[ME]||{};if(o.xp===s.xp&&o.path===s.path&&o.next===s.next&&o.name===s.name&&o.wk===s.wk&&o.wkid===s.wkid&&o.streak===s.streak&&o.today===s.today)return;FB.setDoc(teamRef,s,{merge:true}).catch(()=>{})}
+function save(wait){try{progressHook()}catch(e){}try{localStorage.setItem('devquest',JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(st);st=setTimeout(push,wait||700)}
 function push(){if(!ready||!ref||!dirty)return;if(busy){st=setTimeout(push,500);return}busy=true;dirty=false;status('Saving…');
  FB.setDoc(ref,JSON.parse(JSON.stringify(S))).then(()=>{status('Progress saved online');pushTeam()}).catch(()=>{dirty=true;status('Saved on this device for now. It will sync when you are back online.');setTimeout(push,15000)}).finally(()=>{busy=false})}
 
@@ -756,7 +831,7 @@ const THEMES={
  snow:{name:'Snow',s:'light',v:['#f3f6fa','#ffffff','#18222e','#5b6878','#d6dee8','#e2a52a','#3d7bd9','#2a5fb0','#2f8f5b','#18222e','#f3f6fa']}
 };
 const VARS=['--bg','--panel','--ink','--mute','--line','--gold','--hot','--hot-ink','--done','--hero','--hero-ink'];
-let OPT={theme:'auto',sound:true,vol:60,video:'app'};
+let OPT={theme:'auto',sound:true,vol:60,video:'app',music:true,mvol:35};
 try{Object.assign(OPT,JSON.parse(localStorage.getItem('dq-opts')||'{}'))}catch(e){}
 let optsTouched=false;
 function applyOpts(){
@@ -772,6 +847,7 @@ function renderOpts(){
  $('sw').innerHTML=Object.entries(THEMES).map(([k,t])=>{const c=t.v?[t.v[9],t.v[0],t.v[5],t.v[6]]:['#1b2a29','#f4ecdc','#e8b23a','#ff6b4a'];return`<button data-th="${k}" class="${OPT.theme===k?'on':''}"><i>${c.map(x=>`<b style="background:${x}"></b>`).join('')}</i>${t.name}</button>`}).join('');
  $('osnd').checked=!!OPT.sound;$('ovol').value=OPT.vol;
  for(const r of document.querySelectorAll('input[name=ovid]'))r.checked=r.value===OPT.video;
+ $('omus').checked=!!OPT.music;$('omvol').value=OPT.mvol??35;$('ogoal').value=String(goal());
 }
 $('opt').onclick=()=>{renderOpts();$('optdlg').classList.add('show')};
 $('oclose').onclick=()=>$('optdlg').classList.remove('show');
@@ -1420,12 +1496,13 @@ const CS_CHEAT=[
 ];
 
 // ================= MENU + VIEWS =================
-const VIEWS=['menu','questv','acad'];
-function showView(v){for(const id of VIEWS){const el=$(id);if(el)el.hidden=id!==v}$('topnav').hidden=v==='menu';$('navtitle').textContent=v==='acad'?'C# for Gaming':v==='questv'?'Learner Space':'';scrollTo(0,0)}
+const VIEWS=['menu','questv','acad','statsv'];let VCUR=null;
+function showView(v){if(VCUR&&VCUR!==v)play('whoosh');VCUR=v;for(const id of VIEWS){const el=$(id);if(el)el.hidden=id!==v}$('topnav').hidden=v==='menu';$('navtitle').textContent={acad:'C# for Gaming',questv:'Learner Space',statsv:'My Stats'}[v]||'';music(v==='menu'?'menu':'study');scrollTo(0,0)}
 function route(){
  const h=location.hash||'#menu';
  if(h.startsWith('#world-')||h==='#quest'){showView('questv');const k=h.replace('#world-','');if(BY[k]&&cur!==BY[k])openWorld(k,false);else render()}
  else if(h.startsWith('#cs')){showView('acad');AC.tab=h.slice(4)||'lessons';if(!ACTABS.some(t=>t[0]===AC.tab))AC.tab='lessons';renderAcad()}
+ else if(h==='#stats'){showView('statsv');renderStats()}
  else{showView('menu');renderMenu()}
 }
 function go(h){if(location.hash===h)route();else location.hash=h}
@@ -1434,6 +1511,7 @@ function renderMenu(){
  $('mlv').textContent=lv;$('mrank').textContent=rank(x);$('mxp').textContent=x.toLocaleString()+' XP';
  $('mquest').textContent=P?(n?`Next up: ${n.w.name}, ${n.it.t}`:'Your path is complete!'):'Pick your path to start';
  const s=acadStats();$('mcs').textContent=`${s.seen}/${CS.length} lessons · ${s.passed}/${CS.length} quizzes passed · ${s.known} cards known`;
+ renderHome();
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.dataset.go)}});
 addEventListener('hashchange',route);
@@ -1447,7 +1525,7 @@ const PSTEPS=CS_PROJECTS.reduce((a,p)=>a+p.steps.length,0);
 const ACAD_MAX=CS.length*10+CS.length*30+50+CS.length*25+PSTEPS*15+CARDS.length*2+10*20;
 function acadStats(){const a=A();return{seen:Object.keys(a.seen).length,passed:CS.filter(t=>(a.quiz[t.id]||0)>=80).length,known:Object.keys(a.known).length,chal:Object.keys(a.chal).length,proj:Object.keys(a.proj).length,final:(a.quiz.final||0)>=80,wins:Math.min(10,a.mem.wins||0)}}
 function acadXP(){const s=acadStats();return s.seen*10+s.passed*30+(s.final?50:0)+s.chal*25+s.proj*15+s.known*2+s.wins*20}
-function acadChange(msg,sub,snd){const lv0=1+Math.floor(xp()/PER);save();const lv=1+Math.floor(xp()/PER);if(lv>lv0){play('level');toast(`Level up! You're level ${lv}`,`Rank: ${rank(xp())}`,false)}else if(msg){play(snd||'tick');toast(msg,sub||'',false)}renderPlayer();renderAcad()}
+function acadChange(msg,sub,snd){const lv0=1+Math.floor(xp()/PER);save();const lv=1+Math.floor(xp()/PER);if(lv>lv0){play('level');toast(`Level up! You're level ${lv}`,`Rank: ${rank(xp())}`,false);celebrate('LEVEL UP!',`You're level ${lv} · ${rank(xp())}`)}else if(msg){play(snd||'tick');toast(msg,sub||'',false)}renderPlayer();renderAcad()}
 const topicSel=(id)=>`<select class="fld tsel" id="${id}">${CS.map(t=>`<option value="${t.id}" ${AC.topic===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`;
 const codeBlock=c=>`<div class="codewrap"><button class="mini copy" data-copy>Copy</button><pre class="code"><code>${esc(c)}</code></pre></div>`;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1522,10 +1600,10 @@ function flipTile(i){
  const M=AC.mem;if(!M||M.lock)return;const t=M.tiles[i];if(t.up||t.got)return;
  t.up=true;const open=M.tiles.filter(x=>x.up&&!x.got);
  if(open.length===2){M.moves++;
-  if(open[0].pair===open[1].pair){open.forEach(x=>{x.got=true;x.up=false});M.found++;play('tick');
+  if(open[0].pair===open[1].pair){open.forEach(x=>{x.got=true;x.up=false});M.found++;play('match');
    if(M.found===M.n){M.done=true;const a=A();a.mem.wins=(a.mem.wins||0)+1;a.mem.best[M.n]=Math.min(a.mem.best[M.n]||1e9,M.moves);acadChange('You won the memory game!',`${M.moves} moves`,'world');return}}
-  else{M.lock=true;play('untick');setTimeout(()=>{open.forEach(x=>x.up=false);M.lock=false;renderAcad()},900)}}
- else play('tap');
+  else{M.lock=true;play('wrong');setTimeout(()=>{open.forEach(x=>x.up=false);M.lock=false;renderAcad()},900)}}
+ else play('flip');
  renderAcad()
 }
 function chalTab(){
@@ -1547,13 +1625,13 @@ document.addEventListener('click',e=>{
  if($('acad').hidden)return;
  const g=(s)=>e.target.closest(s);let t;
  if(t=g('[data-jump]')){const[tab,tp]=t.dataset.jump.split('|');AC.topic=tp;AC.card.deck=[];if(tab==='quiz'){startQuiz(tp);go('#cs-quiz');return}go('#cs-'+tab);if(tab==='challenges')setTimeout(()=>{const el=$('ch-'+tp);el&&el.scrollIntoView({behavior:'smooth'})},50)}
- else if(t=g('[data-flip]')){AC.card.flip=!AC.card.flip;play('tap');renderAcad()}
+ else if(t=g('[data-flip]')){AC.card.flip=!AC.card.flip;play('flip');renderAcad()}
  else if(t=g('[data-card]')){const C=AC.card,c=C.deck[C.i%C.deck.length],k=t.dataset.card;
   if(k==='got'){const a=A();const isNew=!a.known[c.id];a.known[c.id]=1;C.i++;C.flip=false;if(isNew)acadChange('+2 XP','Card known: '+c.f);else renderAcad()}
   else if(k==='again'){C.deck.push(C.deck.splice(C.i%C.deck.length,1)[0]);C.flip=false;renderAcad()}
   else{C.deck=shuffle(C.deck);C.i=0;C.flip=false;renderAcad()}}
  else if(t=g('[data-q]')){if(t.dataset.q)startQuiz(t.dataset.q);else{AC.quiz=null;renderAcad()}}
- else if(t=g('[data-ans]')){const Q=AC.quiz;if(!Q||Q.ans!=null)return;Q.ans=Number(t.dataset.ans);const ok=Q.ans===Q.qs[Q.i].c;if(ok)Q.score++;play(ok?'tick':'untick');renderAcad()}
+ else if(t=g('[data-ans]')){const Q=AC.quiz;if(!Q||Q.ans!=null)return;Q.ans=Number(t.dataset.ans);const ok=Q.ans===Q.qs[Q.i].c;if(ok)Q.score++;play(ok?'right':'wrong');renderAcad()}
  else if(g('[data-qnext]')){const Q=AC.quiz;Q.i++;Q.ans=null;
   if(Q.i>=Q.qs.length){const pct=Math.round(Q.score/Q.qs.length*100),a=A(),was=a.quiz[Q.topic]||0;a.quiz[Q.topic]=Math.max(was,pct);
    if(pct>=80&&was<80)acadChange(Q.topic==='final'?'Final test passed! +50 XP':'Quiz passed! +30 XP',`${pct}%`,'chal');else{save();renderAcad()}}else renderAcad()}
@@ -1572,7 +1650,7 @@ document.addEventListener('change',e=>{
 // ================= SOUND FILES (ElevenLabs) =================
 // Put tap.mp3, tick.mp3, untick.mp3, chal.mp3, level.mp3, world.mp3 in a "sounds" folder next to index.html.
 const SFILES={};
-for(const n of ['tap','tick','untick','chal','level','world']){try{const au=new Audio('sounds/'+n+'.mp3');au.preload='auto';au.addEventListener('canplaythrough',()=>{SFILES[n]=au},{once:true});au.load()}catch(e){}}
+for(const n of ['tap','tick','untick','chal','level','world','right','wrong','flip','match','badge','whoosh']){try{const au=new Audio('sounds/'+n+'.mp3');au.preload='auto';au.addEventListener('canplaythrough',()=>{SFILES[n]=au},{once:true});au.load()}catch(e){}}
 
 // ---------- import from the Claude version ----------
 $('imp').onclick=()=>{$('impmsg').textContent='';$('impcode').value='';$('impdlg').classList.add('show')};
@@ -1591,6 +1669,146 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!mat
 $('inst').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('inst').style.display='none'};
 addEventListener('appinstalled',()=>{$('inst').style.display='none'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+// ================= PHASE 2: STREAKS, BADGES, CELEBRATIONS, STATS, SEARCH, MUSIC =================
+const dayKey=(d=new Date())=>d.toLocaleDateString('en-CA');
+const addDays=(k,n)=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return dayKey(d)};
+const weekId=()=>addDays(dayKey(),-((new Date().getDay()+6)%7));
+const todayXP=()=>(S.days||{})[dayKey()]||0;
+const goal=()=>Number(S.goal)||50;
+function streak(){const d=S.days||{};let k=dayKey();if(!(d[k]>0))k=addDays(k,-1);let n=0;while(d[k]>0){n++;k=addDays(k,-1)}return n}
+function bestStreak(){let best=0,run=0,prev=null;for(const k of Object.keys(S.days||{}).filter(k=>S.days[k]>0).sort()){run=prev&&addDays(prev,1)===k?run+1:1;best=Math.max(best,run);prev=k}return best}
+function weekXP(){const n=(new Date().getDay()+6)%7;let s=0;for(let i=0;i<=n;i++)s+=(S.days||{})[addDays(dayKey(),-i)]||0;return s}
+function progressHook(){
+ setPath();const pk=pathKey()||null,x=xp();S.days=S.days||{};
+ if(S.lastP!==pk||typeof S.lastXp!=='number'){S.lastP=pk;S.lastXp=x}
+ else if(x!==S.lastXp){const k=dayKey();S.days[k]=Math.max(0,(S.days[k]||0)+x-S.lastXp);if(!S.days[k])delete S.days[k];S.lastXp=x}
+ const ks=Object.keys(S.days).sort();while(ks.length>200)delete S.days[ks.shift()];
+ checkBadges();
+}
+const lvlNow=()=>1+Math.floor(xp()/PER);
+const cnt=f=>ITEMS.filter(i=>f(i)&&isD(i.id)).length;
+const BADGES=[
+ ['first','First step','Tick your first task','👣',()=>Object.keys(S.done).length>=1],
+ ['vid1','Watcher','Finish a video task','📺',()=>cnt(i=>i.v)>=1],
+ ['chal1','Challenger','Beat your first challenge','⚔️',()=>cnt(i=>i.ch)>=1],
+ ['lv1','Level clear','Finish a whole level','✅',()=>PW.some(w=>w.levels.some(lvDone))],
+ ['world1','Boss slayer','Clear a whole world','🐉',()=>PW.some(wDone)],
+ ['build5','Builder','Finish 5 Build tasks','🔨',()=>cnt(i=>String(i.t).startsWith('Build:'))>=5],
+ ['vid10','Film buff','Finish 10 video tasks','🎬',()=>cnt(i=>i.v)>=10],
+ ['world3','Explorer','Clear 3 worlds','🗺️',()=>PW.filter(wDone).length>=3],
+ ['world8','Veteran','Clear 8 worlds','🏰',()=>PW.filter(wDone).length>=8],
+ ['xp500','500 XP','Earn 500 XP','⭐',()=>xp()>=500],
+ ['xp2000','2,000 XP','Earn 2,000 XP','🌟',()=>xp()>=2000],
+ ['xp5000','5,000 XP','Earn 5,000 XP','💫',()=>xp()>=5000],
+ ['lv5','Level 5','Reach level 5','🥉',()=>lvlNow()>=5],
+ ['lv10','Level 10','Reach level 10','🥈',()=>lvlNow()>=10],
+ ['lv20','Level 20','Reach level 20','🥇',()=>lvlNow()>=20],
+ ['goal1','Goal getter','Hit your daily goal','🎯',()=>Object.values(S.days||{}).some(v=>v>=goal())],
+ ['st3','On fire','3 day streak','🔥',()=>bestStreak()>=3],
+ ['st7','Week warrior','7 day streak','🛡️',()=>bestStreak()>=7],
+ ['st30','Unstoppable','30 day streak','👑',()=>bestStreak()>=30],
+ ['quiz1','Quiz whiz','Pass a C# quiz','🧠',()=>acadStats().passed>=1],
+ ['quizall','C# scholar','Pass every C# quiz','🎓',()=>acadStats().passed>=CS.length],
+ ['final','Final boss','Pass the C# final test','🏆',()=>acadStats().final],
+ ['cards25','Card shark','Know 25 flashcards','🃏',()=>acadStats().known>=25],
+ ['mem1','Sharp memory','Win the memory game','🧩',()=>acadStats().wins>=1],
+ ['proj1','Project starter','Finish a project step','🛠️',()=>acadStats().proj>=1],
+ ['notes','Note taker','Write notes on a level','📝',()=>Object.keys(S.notes||{}).length>=1],
+ ['legend','Legend','Finish your whole path','💎',()=>!!P&&!nextUp()]
+];
+function checkBadges(){
+ const silent=!S.badges;S.badges=S.badges||{};const fresh=[];
+ for(const B of BADGES){if(S.badges[B[0]])continue;let ok=false;try{ok=B[4]()}catch(e){}if(ok){S.badges[B[0]]=Date.now();fresh.push(B)}}
+ if(fresh.length&&!silent)setTimeout(()=>fresh.forEach(badgePop),$('cele').classList.contains('show')?1400:500);
+}
+const BQ=[];let bshow=false;
+function badgePop(B){BQ.push(B);if(!bshow)nextBadge()}
+function nextBadge(){const B=BQ.shift();if(!B){bshow=false;return}bshow=true;$('bpi').textContent=B[3];$('bpn').textContent=B[1];$('bpd').textContent=B[2];$('bpop').classList.add('show');play('badge');setTimeout(()=>{$('bpop').classList.remove('show');setTimeout(nextBadge,500)},3400)}
+
+// celebration overlay with pixel confetti (no voices)
+function celebrate(big,sub){
+ $('celeT').textContent=big;$('celeS').textContent=sub;const o=$('cele');o.classList.add('show');
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)confetti();
+ clearTimeout(o._t);o._t=setTimeout(()=>o.classList.remove('show'),3600);
+}
+$('cele').onclick=()=>$('cele').classList.remove('show');
+function confetti(){
+ const cv=$('ccv'),cx=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,cs=getComputedStyle(document.documentElement);
+ const cols=['--gold','--hot','--done'].map(v=>cs.getPropertyValue(v).trim()||'#e8b23a').concat(['#ffffff','#7fdcff']);
+ const ps=Array.from({length:160},()=>({x:W/2+(Math.random()-.5)*260,y:H*.5,vx:(Math.random()-.5)*18,vy:-Math.random()*18-5,s:5+Math.floor(Math.random()*3)*3,c:cols[Math.floor(Math.random()*cols.length)]}));
+ cancelAnimationFrame(confetti.raf);const t0=performance.now();let last=t0;
+ const step=now=>{const dt=Math.min(40,now-last)/16;last=now;cx.clearRect(0,0,W,H);for(const p of ps){p.vy+=.5*dt;p.vx*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;cx.fillStyle=p.c;cx.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}if(now-t0<3400)confetti.raf=requestAnimationFrame(step);else cx.clearRect(0,0,W,H)};
+ confetti.raf=requestAnimationFrame(step);
+}
+let FPT=null;
+document.addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]')){const r=e.target.getBoundingClientRect();FPT={x:r.right+8,y:r.top-6}}},true);
+function floatXP(n){if(!FPT||!n)return;const d=document.createElement('div');d.className='fxp';d.textContent='+'+n+' XP';d.style.left=FPT.x+'px';d.style.top=FPT.y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1200);FPT=null}
+
+// home: streak + continue card
+function renderHome(){
+ const st=streak(),td=todayXP(),g=goal(),n=P?nextUp():null;
+ $('mcont').innerHTML=`<div class="streak ${st?'':'cold'}"><span class="flame" aria-hidden="true">🔥</span><div style="flex:1 1 160px"><b class="big2">${st}</b> <span>day streak${st?'':' (do one task to start it)'}</span><div class="bar"><i style="width:${Math.min(100,td/g*100)}%"></i></div><div class="meta">Today: ${td} / ${g} XP${td>=g?' · Goal hit!':''}</div></div></div>
+ <div class="cont"><div style="flex:1 1 240px"><small>CONTINUE WHERE YOU LEFT OFF</small><h3>${n?esc(n.w.name)+', level '+(n.l.li+1):P?'Your path is complete!':'Pick your path to start'}</h3><p class="meta" style="margin:4px 0 0">${n?esc(n.it.t):''}</p></div><button class="go" data-cont>${n?'Continue':'Open Learner Space'}</button></div>`;
+ const b=S.badges||{};$('mst').textContent=`${BADGES.filter(B=>b[B[0]]).length}/${BADGES.length} badges · best streak ${bestStreak()} days`;
+}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-cont]'))return;const n=P?nextUp():null;if(!n){go('#quest');return}go('#world-'+n.w.k);setTimeout(()=>{const el=$(`lv-${n.w.k}-${n.l.li}`);el&&el.scrollIntoView({behavior:'smooth',block:'start'})},120)});
+
+// stats page
+function renderStats(){
+ if($('statsv').hidden)return;setPath();
+ const x=xp(),b=S.badges||{},got=BADGES.filter(B=>b[B[0]]).length;
+ $('ststats').innerHTML=[[1+Math.floor(x/PER),'level'],[x.toLocaleString(),'total XP'],[rank(x),'rank'],[streak(),'day streak'],[bestStreak(),'best streak'],[weekXP(),'XP this week'],[`${got}<small>/${BADGES.length}</small>`,'badges'],[`${PW.filter(wDone).length}<small>/${PW.length}</small>`,'worlds cleared']].map(([a,l])=>`<div class="stat"><b>${a}</b><span>${l}</span></div>`).join('');
+ const ks=Array.from({length:14},(_,i)=>addDays(dayKey(),i-13)),vals=ks.map(k=>(S.days||{})[k]||0),mx=Math.max(goal(),...vals);
+ $('stchart').innerHTML=ks.map((k,i)=>`<div class="${i===13?'today':''}" style="height:${vals[i]/mx*100}%" title="${k}: ${vals[i]} XP">${vals[i]?`<em>${vals[i]}</em>`:''}<span>${i===13?'Today':new Date(k+'T12:00:00').toLocaleDateString(undefined,{weekday:'short'})}</span></div>`).join('');
+ $('sthb').textContent=`Badges (${got} of ${BADGES.length})`;
+ $('stbadges').innerHTML=BADGES.map(B=>`<div class="bdg ${b[B[0]]?'got':''}"><div class="bicon">${B[3]}</div><div><b>${esc(B[1])}</b><span>${esc(B[2])}</span></div></div>`).join('');
+ $('stworlds').innerHTML=P?PW.map(w=>{const[d,t]=wCount(w);return`<div style="--c:${w.c}"><span>${esc(w.name)}</span><div class="bar"><i style="width:${d/t*100}%"></i></div><span class="meta" style="margin:0">${d}/${t}</span></div>`}).join(''):'<p>Pick a path in Learner Space first.</p>';
+}
+
+// search
+let SRES=[];
+function searchIndex(){const r=[];
+ for(const w of PW){r.push({t:w.name,s:`World ${num(w)}: ${w.about}`,k:'w',w:w.k});
+  for(const l of w.levels){r.push({t:l.name,s:`${w.name}, level ${l.li+1}`,k:'l',w:w.k,li:l.li});for(const it of all(l))r.push({t:it.t,s:`${w.name}, level ${l.li+1}${isD(it.id)?' · done':''}`,k:'l',w:w.k,li:l.li})}}
+ for(const t of CS)r.push({t:'C# lesson: '+t.name,s:t.learn,k:'cs',id:t.id});
+ for(const c of CARDS)r.push({t:c.f,s:'Flashcard: '+c.b,k:'card',id:c.topic});
+ for(const[t]of CS_CHEAT)r.push({t:'Cheat sheet: '+t,s:'C# for Gaming',k:'cheat'});
+ return r}
+function doSearch(){const q=$('sq').value.trim().toLowerCase(),ws=q.split(/\s+/).filter(Boolean);
+ if(!ws.length){$('sres').innerHTML='<p class="meta">Type a word, like jump, UV, loops or music.</p>';SRES=[];return}
+ SRES=searchIndex().filter(x=>{const h=(x.t+' '+x.s).toLowerCase();return ws.every(w=>h.includes(w))}).slice(0,40);
+ $('sres').innerHTML=SRES.length?SRES.map((x,i)=>`<button data-sr="${i}"><span>${esc(x.t)}</span><small>${esc(x.s.length>120?x.s.slice(0,117)+'...':x.s)}</small></button>`).join(''):'<p class="meta">Nothing found. Try a shorter word.</p>'}
+function openSearch(){$('sdlg').classList.add('show');$('sq').value='';doSearch();setTimeout(()=>$('sq').focus(),30)}
+$('sq').oninput=doSearch;$('sclose').onclick=()=>$('sdlg').classList.remove('show');
+$('sres').onclick=e=>{const b=e.target.closest('[data-sr]');if(!b)return;const x=SRES[+b.dataset.sr];$('sdlg').classList.remove('show');
+ if(x.k==='w')go('#world-'+x.w);
+ else if(x.k==='l'){go('#world-'+x.w);setTimeout(()=>{const el=$(`lv-${x.w}-${x.li}`);el&&el.scrollIntoView({behavior:'smooth',block:'start'})},120)}
+ else if(x.k==='cs'){AC.topic=x.id;go('#cs-lessons');setTimeout(()=>{const el=$('les-'+x.id);el&&el.scrollIntoView({behavior:'smooth',block:'start'})},120)}
+ else if(x.k==='card'){AC.topic=x.id;AC.card.deck=[];go('#cs-cards')}
+ else go('#cs-cheat')};
+$('msearch').onclick=openSearch;$('srch2').onclick=openSearch;
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.matches('input,textarea,select')&&!document.querySelector('.dlg.show')){e.preventDefault();openSearch()}});
+
+// background music (two calm loops, no singing intended)
+const MUS={menu:new Audio('sounds/music_menu.mp3'),study:new Audio('sounds/music_study.mp3'),want:'menu',blocked:false,video:false};
+for(const k of ['menu','study']){MUS[k].loop=true;MUS[k].preload='none'}
+function applyMusic(){const on=!!OPT.music&&!MUS.video,v=Math.max(0,Math.min(100,Number(OPT.mvol??35)))/100*.5,tgt=on?MUS[MUS.want]:null;
+ for(const k of ['menu','study']){const a=MUS[k];if(a===tgt){a.volume=v;if(a.paused)a.play().catch(()=>{MUS.blocked=true})}else if(!a.paused)a.pause()}}
+function music(w){MUS.want=w;applyMusic()}
+addEventListener('pointerdown',()=>{if(MUS.blocked){MUS.blocked=false;applyMusic()}},true);
+new MutationObserver(()=>{const v=$('pdlg').classList.contains('show');if(v!==MUS.video){MUS.video=v;applyMusic()}}).observe($('pdlg'),{attributes:true,attributeFilter:['class']});
+$('omus').onchange=()=>{OPT.music=$('omus').checked;saveOpts();applyMusic()};
+$('omvol').oninput=()=>{OPT.mvol=Number($('omvol').value);applyMusic()};
+$('omvol').onchange=()=>{OPT.mvol=Number($('omvol').value);saveOpts()};
+$('ogoal').onchange=()=>{S.goal=Number($('ogoal').value);save();renderHome();renderStats()};
+
+// title screen: pixel letters and drifting stars
+(()=>{const h=$('logo');h.innerHTML=[...'Dev Quest'].map((c,i)=>c===' '?'<span class="sp"> </span>':`<span style="--i:${i}">${c}</span>`).join('');h.setAttribute('aria-label','Dev Quest');
+ $('stars').innerHTML=Array.from({length:18},()=>`<i style="left:${Math.random()*100}%;top:${10+Math.random()*80}%;animation-delay:${(Math.random()*4).toFixed(2)}s;animation-duration:${(3+Math.random()*3).toFixed(2)}s"></i>`).join('')})();
+
+// extra synth fallbacks for the new sounds (used only if the files fail to load)
+Object.assign(SFX,{right:()=>{tone(880,0,.08,'square',.08);tone(1320,.06,.16,'square',.08)},wrong:()=>{tone(220,0,.18,'sawtooth',.06);tone(180,.1,.2,'sawtooth',.06)},flip:()=>tone(1200,0,.04,'triangle',.08),match:()=>[784,1047,1319].forEach((f,i)=>tone(f,i*.06,.14,'square',.07)),badge:()=>[1047,1319,1568,2093].forEach((f,i)=>tone(f,i*.08,.3,'triangle',.1)),whoosh:()=>tone(300,0,.12,'sine',.05)});
 
 setPath();
 $('mopt').onclick=()=>$('opt').click();$('opt2').onclick=()=>$('opt').click();
