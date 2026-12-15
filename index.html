@@ -406,6 +406,24 @@ kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-ra
 <div class="bpop" id="bpop" role="status"><div class="bicon" id="bpi"></div><div><small>BADGE UNLOCKED</small><b id="bpn"></b><span id="bpd"></span></div></div>
 <div class="dlg" id="sdlg"><div class="wide obox"><h3>Search</h3><input class="fld" id="sq" placeholder="Search tasks, worlds, C# topics, flashcards…" autocomplete="off"><div class="sres" id="sres"></div><div class="row"><button id="sclose">Close</button></div></div></div>
 
+<style>
+.parsons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0}
+@media(max-width:760px){.parsons{grid-template-columns:minmax(0,1fr)}}
+.parsons>div{background:#161b22;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.parsons small{color:#9aa6b2;font-weight:800;font-size:12px}
+.parsons .meta{color:#9aa6b2}
+.pans{border:2px dashed #5b6878}.pans.ok{border-color:var(--done)}.pans.bad{border-color:var(--hot)}
+.pline{all:unset;box-sizing:border-box;cursor:pointer;background:#22303c;color:#e6edf3;border-radius:8px;padding:8px 10px;font:14px/1.4 ui-monospace,Consolas,monospace;white-space:pre;overflow-x:auto;border:1px solid #3a4a5a}
+.pline:hover,.pline:focus-visible{border-color:var(--gold);outline:none}
+.pline.wrongl{border-color:var(--hot);background:#4a2420}
+.opt code{font:15px ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.gloss{display:grid;gap:8px;margin-top:8px}
+.gloss>div{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;gap:12px;align-items:baseline}
+@media(max-width:700px){.gloss>div{grid-template-columns:minmax(0,1fr)}}
+.gloss small{color:var(--mute)}
+.srsbox{display:inline-block;margin-left:6px}
+</style>
+
 <script type="module">
 {
 const C={code:'#2a9d8f',art:'#ff6b4a',design:'#e8b23a',sound:'#8e6bd8',ship:'#3d7bd9'};
@@ -1495,6 +1513,119 @@ const CS_CHEAT=[
  ['Unity 6 input tip','Edit > Project Settings > Player >\nActive Input Handling = Both\n(so Input.GetKey works)']
 ];
 
+// ================= PHASE 3: MORE WAYS TO PRACTISE C# =================
+// p: predict the output [question, code, options, right index, why]
+// b: fill the blank [code with ___, options, right index, why]
+// o: order the code {goal, lines in the right order}
+const CS_MORE={
+vars:{p:[['What does this print?','int lives = 3;\nlives = lives - 1;\nDebug.Log("Lives: " + lives);',['Lives: 3','Lives: 2','Lives: lives','An error'],1,'lives starts at 3, then becomes 3 - 1 = 2.'],
+ ['What does this print?','string heroName = "Pip";\nint level = 4;\nDebug.Log(heroName + level);',['Pip 4','Pip4','heroName4','An error'],1,'+ glues text and numbers together with no space. Add " " yourself if you want one.']],
+ b:[['___ isGrounded = true;',['bool','int','string','float'],0,'true and false are bool values.'],['float speed = 4.5___;',['f','i','s','.0'],0,'Unity floats need an f on the end, like 4.5f.']],
+ o:{goal:'Start with 3 lives, lose one in Start, then print how many are left.',lines:['[SerializeField] private int lives = 3;','void Start()','{','    lives = lives - 1;','    Debug.Log("Lives left: " + lives);','}']}},
+math:{p:[['What does this print?','int score = 10;\nscore += 5;\nscore *= 2;\nDebug.Log(score);',['25','30','20','15'],1,'10 + 5 = 15, then 15 x 2 = 30.'],
+ ['What does this print?','Debug.Log(7 / 2);',['3.5','3','4','3.0'],1,'7 and 2 are both ints, so the decimal part is dropped. 7f / 2 would give 3.5.']],
+ b:[['health = Mathf.___(health, 0, 100);',['Clamp','Max','Round','Abs'],0,'Mathf.Clamp keeps a value between a min and a max.'],['if (shotCount ___ 3 == 0) // every 3rd shot',['%','/','*','+'],0,'% gives the remainder. It is 0 on every 3rd number.']],
+ o:{goal:'A TakeDamage method: take the damage away, keep health from going below 0, then print it.',lines:['void TakeDamage(int amount)','{','    health -= amount;','    health = Mathf.Clamp(health, 0, maxHealth);','    Debug.Log("Health: " + health);','}']}},
+if:{p:[['What does this print?','int health = 0;\nif (health > 0) Debug.Log("Alive");\nelse Debug.Log("Dead");',['Alive','Dead','Both','Nothing'],1,'0 is not more than 0, so the else part runs.'],
+ ['What does this print?','int ammo = 5;\nbool hasGun = true;\nif (hasGun && ammo > 10) Debug.Log("Fire");\nelse if (hasGun) Debug.Log("Low ammo");\nelse Debug.Log("No gun");',['Fire','Low ammo','No gun','Fire and Low ammo'],1,'&& needs both to be true. ammo is not more than 10, so it falls to the else if, and hasGun is true.']],
+ b:[['if (health ___ 0) // zero or less means dead',['<=','>=','==','!='],0,'<= means less than or equal to.'],['if (hasKey ___ nearDoor) // both must be true',['&&','||','!','=='],0,'&& means AND. || means OR.']],
+ o:{goal:'If health is 0 or less, die. Otherwise, if health is under 20, play a warning sound.',lines:['if (health <= 0)','{','    Die();','}','else if (health < 20)','{','    PlayLowHealthSound();','}']}},
+loops:{p:[['What does this print? (each number on its own line)','for (int i = 0; i < 3; i++)\n    Debug.Log(i);',['1, 2, 3','0, 1, 2','0, 1, 2, 3','3'],1,'It starts at 0 and stops before 3.'],
+ ['What does this print?','int total = 0;\nfor (int i = 1; i <= 4; i++)\n    total += i;\nDebug.Log(total);',['4','10','6','9'],1,'1 + 2 + 3 + 4 = 10. The <= means 4 is included.']],
+ b:[['for (int i = 0; i < 5; ___)',['i++','i--','i+','++'],0,'i++ adds 1 to i each time round.'],['___ (Enemy e in enemies)',['foreach','for','while','each'],0,'foreach goes through every item in a list or array.']],
+ o:{goal:'Start at 0 coins, add a coin while you have fewer than 3, then print the coins.',lines:['int coins = 0;','while (coins < 3)','{','    coins++;','}','Debug.Log("Coins: " + coins);']}},
+lists:{p:[['What does this print?','List<string> items = new List<string>();\nitems.Add("Sword");\nitems.Add("Shield");\nDebug.Log(items.Count);',['1','2','0','Sword'],1,'Two things were added, so Count is 2.'],
+ ['What does this print?','int[] scores = { 5, 8, 12 };\nDebug.Log(scores[1]);',['5','8','12','An error'],1,'Counting starts at 0, so [1] is the second one.']],
+ b:[['items.___("Potion"); // put a potion in the list',['Add','Put','Append','Push'],0,'Lists use Add to put something on the end.'],['for (int i = 0; i < enemies.___; i++) // enemies is a List',['Count','Length','Size','Total'],0,'Lists use Count. Arrays use Length.']],
+ o:{goal:'Make a list, add 10, then add 25, remove the 10, and print how many are left.',lines:['List<int> scores = new List<int>();','scores.Add(10);','scores.Add(25);','scores.Remove(10);','Debug.Log(scores.Count);']}},
+methods:{p:[['What does this print?','int Double(int x)\n{\n    return x * 2;\n}\n\nDebug.Log(Double(4));',['4','8','x * 2','16'],1,'Double gets 4 and gives back 4 x 2.'],
+ ['What does this print?','void Greet(string who)\n{\n    Debug.Log("Hi " + who);\n}\n\nGreet("Rat");',['Hi who','Hi Rat','Rat','Nothing'],1,'"Rat" goes into who, then it prints Hi Rat.']],
+ b:[['int Add(int a, int b)\n{\n    ___ a + b;\n}',['return','give','send','out'],0,'return sends the answer back to whoever called the method.'],['___ Jump() // gives nothing back',['void','int','null','empty'],0,'void means the method does not return anything.']],
+ o:{goal:'A Heal method that adds to health and gives back the new health.',lines:['int Heal(int amount)','{','    health += amount;','    return health;','}']}},
+classes:{p:[['What does this print?','class Rat { public int hp = 3; }\n\nRat a = new Rat();\nRat b = new Rat();\na.hp = 1;\nDebug.Log(b.hp);',['1','3','0','4'],1,'a and b are two separate rats. Changing a does not change b.'],
+ ['What does this print?','class Counter { public static int total = 0; }\n\nCounter.total += 2;\nCounter.total += 3;\nDebug.Log(Counter.total);',['3','5','2','0'],1,'static means there is only one total shared by everyone. 0 + 2 + 3 = 5.']],
+ b:[['Rat r = ___ Rat();',['new','make','create','add'],0,'new makes a fresh object from a class.'],['___ class Rat // other scripts can use it',['public','private','static','void'],0,'public lets other scripts see and use it.']],
+ o:{goal:'A Weapon class with damage, then make a sword with 10 damage and print it.',lines:['public class Weapon','{','    public int damage;','}','Weapon sword = new Weapon();','sword.damage = 10;','Debug.Log(sword.damage);']}},
+mono:{p:[['Both are on the same object. Which prints first?','void Start() { Debug.Log("Start"); }\nvoid Awake() { Debug.Log("Awake"); }',['Start','Awake','They print at the same time','Nothing'],1,'Unity always runs Awake before Start, no matter where they are in the file.'],
+ ['The game runs at 60 frames per second for 1 second. How many times does this print?','void Update()\n{\n    Debug.Log("Hi");\n}',['Once','About 60 times','Never','1000 times'],1,'Update runs once every frame.']],
+ b:[['void ___() // runs once, before the first frame',['Start','Update','Begin','Main'],0,'Start runs once before the first Update.'],['rb = ___<Rigidbody2D>();',['GetComponent','FindComponent','AddScript','GetObject'],0,'GetComponent grabs another component on the same GameObject.']],
+ o:{goal:'In Start: grab the Rigidbody2D, turn its gravity off, then print Ready.',lines:['void Start()','{','    rb = GetComponent<Rigidbody2D>();','    rb.gravityScale = 0f;','    Debug.Log("Ready");','}']}},
+move:{p:[['What does this print?','Vector2 v = new Vector2(3, 4);\nDebug.Log(v.magnitude);',['7','5','12','3.5'],1,'magnitude is the length of the arrow. For 3 and 4 that is 5.'],
+ ['What does this print?','Vector2 dir = new Vector2(1, 1).normalized;\nDebug.Log(dir.magnitude);',['2','1','1.41','0'],1,'normalized makes the length 1. That is why diagonal moves stop being faster.']],
+ b:[['transform.position += move * speed * Time.___;',['deltaTime','time','frameCount','fixedTime'],0,'Time.deltaTime makes movement the same speed on fast and slow computers.'],['float x = Input.___("Horizontal");',['GetAxisRaw','GetKey','GetButton','GetMouse'],0,'GetAxisRaw reads the A/D or arrow keys as -1, 0 or 1.']],
+ o:{goal:'In Update: read Horizontal, then Vertical, make a direction, then move.',lines:['void Update()','{','    float x = Input.GetAxisRaw("Horizontal");','    float y = Input.GetAxisRaw("Vertical");','    Vector3 dir = new Vector3(x, y, 0f).normalized;','    transform.position += dir * speed * Time.deltaTime;','}']}},
+phys:{p:[['Is Trigger is ticked on the coin. The player walks into it. What prints?','// on the coin\nvoid OnTriggerEnter2D(Collider2D other) { Debug.Log("Coin!"); }\nvoid OnCollisionEnter2D(Collision2D c) { Debug.Log("Bump!"); }',['Coin!','Bump!','Both','Nothing'],0,'Trigger colliders call the OnTrigger methods, not OnCollision.'],
+ ['An enemy with the tag Enemy walks into this trigger. What prints?','void OnTriggerEnter2D(Collider2D other)\n{\n    if (other.CompareTag("Player")) Debug.Log("Picked up");\n}',['Picked up','Nothing','An error','Enemy'],1,'The tag is not Player, so the if is false.']],
+ b:[['void OnTriggerEnter2D(___ other)',['Collider2D','Collision2D','Rigidbody2D','GameObject'],0,'Trigger methods get a Collider2D. Collision methods get a Collision2D.'],['if (other.___("Player"))',['CompareTag','HasTag','IsTag','Tag'],0,'CompareTag checks the tag, and it is faster than tag == "Player".']],
+ o:{goal:'Coin script: when the player touches it, add 1 to score and remove the coin.',lines:['void OnTriggerEnter2D(Collider2D other)','{','    if (other.CompareTag("Player"))','    {','        score += 1;','        Destroy(gameObject);','    }','}']}},
+corou:{p:[['What order do the letters print in?','IEnumerator Blink()\n{\n    Debug.Log("A");\n    yield return new WaitForSeconds(2f);\n    Debug.Log("B");\n}\n\nStartCoroutine(Blink());\nDebug.Log("C");',['A B C','A C B','C A B','A B'],1,'The coroutine runs until its first yield (A), the rest of your code carries on (C), and 2 seconds later it finishes (B).'],
+ ['How long does this wait?','yield return null;',['One frame','One second','Forever','No time at all'],0,'yield return null waits until the next frame.']],
+ b:[['___ return new WaitForSeconds(1f);',['yield','wait','pause','await'],0,'Coroutines pause with yield return.'],['IEnumerator Fade() { ... }\n\nStartCoroutine(___);',['Fade()','Fade','Fade[]','wait(Fade)'],0,'You call the method with () and hand the result to StartCoroutine.']],
+ o:{goal:'Hit flash: turn red, wait 0.1 seconds, then go back to white.',lines:['IEnumerator HitFlash()','{','    sprite.color = Color.red;','    yield return new WaitForSeconds(0.1f);','    sprite.color = Color.white;','}']}},
+inherit:{p:[['What does this print?','class Enemy { public virtual string Sound() { return "..."; } }\nclass Rat : Enemy { public override string Sound() { return "Squeak"; } }\n\nEnemy e = new Rat();\nDebug.Log(e.Sound());',['...','Squeak','An error','Nothing'],1,'It is really a Rat, so the Rat version (override) runs.'],
+ ['What does this print?','class Enemy { public int hp = 10; }\nclass BossRat : Enemy { }\n\nBossRat b = new BossRat();\nDebug.Log(b.hp);',['0','10','An error','null'],1,'BossRat gets everything Enemy has, including hp = 10.']],
+ b:[['public class Rat ___ Enemy',[':','extends','inherits','->'],0,'In C# a colon means "is a kind of".'],['public ___ void Attack() // child classes may change this',['virtual','override','static','sealed'],0,'virtual in the parent lets children override it.']],
+ o:{goal:'A Rat that is an Enemy and uses its own Attack.',lines:['public class Rat : Enemy','{','    public override void Attack()','    {','        Debug.Log("Rat bites!");','    }','}']}},
+enums:{p:[['What does this print?','enum State { Idle, Patrol, Chase }\n\nState s = State.Patrol;\nDebug.Log((int)s);',['0','1','2','Patrol'],1,'Enums count from 0: Idle is 0, Patrol is 1, Chase is 2.'],
+ ['What does this print?','State s = State.Chase;\nswitch (s)\n{\n    case State.Idle: Debug.Log("Zzz"); break;\n    case State.Chase: Debug.Log("Run!"); break;\n    default: Debug.Log("Walk"); break;\n}',['Zzz','Run!','Walk','Run! and Walk'],1,'It jumps to the matching case, and break stops it there.']],
+ b:[['___ State { Idle, Patrol, Chase }',['enum','class','list','switch'],0,'enum makes a list of named options.'],['case State.Idle:\n    Rest();\n    ___;',['break','stop','end','next'],0,'Each case ends with break.']],
+ o:{goal:'Switch on the state: Patrol first, then Chase.',lines:['switch (state)','{','    case State.Patrol:','        Patrol();','        break;','    case State.Chase:','        Chase();','        break;','}']}},
+events:{p:[['What prints?','public static event Action OnDied;\n\nOnDied += () => Debug.Log("Show game over");\nOnDied += () => Debug.Log("Play sad music");\nOnDied?.Invoke();',['Only Show game over','Both lines','Nothing','An error'],1,'Everyone who subscribed gets called when the event fires.'],
+ ['Nobody has subscribed yet. What happens?','public static event Action OnDied;\n\nOnDied?.Invoke();',['Nothing happens','An error','It prints null','The game crashes'],0,'The ?. checks for nobody listening, so nothing happens and nothing breaks.']],
+ b:[['Player.OnDied ___ ShowGameOver; // start listening',['+=','-=','=','=='],0,'+= subscribes. -= unsubscribes.'],['OnDied___Invoke(); // safe if nobody is listening',['?.','.','!.','->'],0,'?. only calls it if someone is listening.']],
+ o:{goal:'Start listening when enabled, stop listening when disabled.',lines:['void OnEnable()','{','    Player.OnDied += ShowGameOver;','}','void OnDisable()','{','    Player.OnDied -= ShowGameOver;','}']}},
+debug:{p:[['What happens?','int[] ammo = new int[3];\nDebug.Log(ammo[3]);',['It prints 0','It prints 3','IndexOutOfRangeException error','It prints null'],2,'The slots are 0, 1 and 2. There is no slot 3.'],
+ ['What happens?','Rigidbody2D rb; // never set\n\nvoid Start()\n{\n    rb.gravityScale = 0f;\n}',['Nothing','NullReferenceException error','gravityScale becomes 0','IndexOutOfRangeException error'],1,'rb is empty (null). You must set it with GetComponent first.']],
+ b:[['___.Log("Health is " + health);',['Debug','Console','Print','Unity'],0,'Debug.Log prints to Unity\'s Console window.'],['Debug.___("Something is wrong!"); // a red error',['LogError','LogRed','Error','Warn'],0,'LogError shows red. LogWarning shows yellow.']],
+ o:{goal:'Grab the Rigidbody2D. If it is missing, print a red error and stop. Otherwise turn gravity off.',lines:['rb = GetComponent<Rigidbody2D>();','if (rb == null)','{','    Debug.LogError("No Rigidbody2D on " + name);','    return;','}','rb.gravityScale = 0f;']}}
+};
+const PRED=CS.flatMap(t=>(CS_MORE[t.id]?CS_MORE[t.id].p:[]).map((q,i)=>({id:t.id+'.p'+i,topic:t.id,q:q[0],code:q[1],o:q[2],c:q[3],e:q[4]})));
+const BLNK=CS.flatMap(t=>(CS_MORE[t.id]?CS_MORE[t.id].b:[]).map((q,i)=>({id:t.id+'.b'+i,topic:t.id,code:q[0],o:q[1],c:q[2],e:q[3]})));
+const ORDS=CS.filter(t=>CS_MORE[t.id]).map(t=>({id:t.id,topic:t.id,...CS_MORE[t.id].o}));
+const PRX={pick:{},ord:{}};
+const topicSelAll=id=>`<select class="fld tsel" id="${id}"><option value="all" ${AC.topic==='all'?'selected':''}>All topics</option>${CS.map(t=>`<option value="${t.id}" ${AC.topic===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`;
+const inTopic=x=>AC.topic==='all'||x.topic===AC.topic;
+function mcItem(x,kind,label){
+ const a=A(),done=!!a[kind][x.id],pk=PRX.pick[x.id];
+ const code=kind==='blank'?x.code.replace('___','███'):x.code;
+ return `<article class="lesson ${done?'done':''}"><header><div><h3>${esc(label)}</h3><p class="meta" style="margin:2px 0 0">${esc(CS.find(t=>t.id===x.topic).name)}${done?' · solved':''}</p></div></header>
+ <pre class="code"><code>${esc(code)}</code></pre>
+ <div class="opts">${x.o.map((o,i)=>{let cls='';if(pk!=null){if(i===x.c&&pk===i)cls='right';else if(i===pk)cls='wrong'}return`<button class="opt ${cls}" data-mc="${kind}|${x.id}|${i}" ${pk===x.c?'disabled':''}><code>${esc(o)}</code></button>`}).join('')}</div>
+ ${pk!=null?`<p class="explain"><b>${pk===x.c?'Correct!':'Not quite, try again.'}</b> ${pk===x.c?esc(x.e):''}</p>`:''}</article>`}
+function predictTab(){const L=PRED.filter(inTopic);return `<p class="lead">Read the code and pick what happens. Each one you get right gives 5 XP.</p><div class="bar2">${topicSelAll('ptopic')}<span class="meta">${L.filter(x=>A().pred[x.id]).length} of ${L.length} solved</span></div>`+L.map(x=>mcItem(x,'pred',x.q)).join('')}
+function blanksTab(){const L=BLNK.filter(inTopic);return `<p class="lead">Pick the missing piece of code. Each one you get right gives 5 XP.</p><div class="bar2">${topicSelAll('btopic')}<span class="meta">${L.filter(x=>A().blank[x.id]).length} of ${L.length} solved</span></div>`+L.map(x=>mcItem(x,'blank','Fill the blank')).join('')}
+function ordState(o){if(!PRX.ord[o.id]){const idx=o.lines.map((_,i)=>i);let sh=shuffle(idx);if(idx.length>1)while(sh.every((v,i)=>v===i))sh=shuffle(idx);PRX.ord[o.id]={pool:sh,ans:[],res:null}}return PRX.ord[o.id]}
+function orderTab(){
+ const a=A(),L=ORDS.filter(inTopic);
+ return `<p class="lead">Put the lines in the right order. Tap a line to move it into your answer. Tap it again to send it back. Each puzzle solved gives 10 XP.</p><div class="bar2">${topicSelAll('otopic')}<span class="meta">${L.filter(x=>a.ord[x.id]).length} of ${L.length} solved</span></div>`+L.map(o=>{const s=ordState(o),done=!!a.ord[o.id];
+  return `<article class="lesson ${done?'done':''}"><header><div><h3>${esc(CS.find(t=>t.id===o.topic).name)}</h3><p class="meta" style="margin:2px 0 0"><b>Goal:</b> ${esc(o.goal)}${done?' · solved':''}</p></div></header>
+  <div class="parsons"><div><small>LINES</small>${s.pool.map(i=>`<button class="pline" data-pl="${o.id}|p|${i}"><code>${esc(o.lines[i])}</code></button>`).join('')||'<p class="meta">All lines used.</p>'}</div>
+  <div class="pans ${s.res===true?'ok':s.res===false?'bad':''}"><small>YOUR ANSWER</small>${s.ans.map((i,k)=>`<button class="pline ${s.res===false&&k===s.bad?'wrongl':''}" data-pl="${o.id}|a|${i}"><code>${esc(o.lines[i])}</code></button>`).join('')||'<p class="meta">Tap lines on the left to build it here.</p>'}</div></div>
+  <div class="row2"><button class="go" data-ochk="${o.id}" ${s.pool.length?'disabled':''}>Check</button><button class="mini" data-orst="${o.id}">Start again</button></div>
+  ${s.res===true?'<p class="explain"><b>Correct!</b> That is the right order.</p>':s.res===false?`<p class="explain"><b>Not quite.</b> Line ${s.bad+1} is in the wrong spot. Tap lines to fix it, then check again.</p>`:''}</article>`}).join('')}
+function glossTab(){return `<p class="lead">Every C# word from the flashcards, A to Z.</p><input class="fld" id="gq" placeholder="Filter, like float or event" style="max-width:420px" value="${esc(AC.gq||'')}"><div class="gloss" id="glist">${glossList()}</div>`}
+function glossList(){const q=(AC.gq||'').toLowerCase();return CARDS.filter(c=>!q||(c.f+' '+c.b).toLowerCase().includes(q)).sort((x,y)=>x.f.replace(/[^a-z]/gi,'').localeCompare(y.f.replace(/[^a-z]/gi,''))).map(c=>`<div><b><code>${esc(c.f)}</code></b><span>${esc(c.b)}</span><small>${esc(CS.find(t=>t.id===c.topic).name)}</small></div>`).join('')||'<p class="meta">No matches.</p>'}
+// spaced repetition for flashcards (Leitner boxes: 1, 2, 4, 8, 16 days)
+const SRS_DAYS=[1,2,4,8,16];
+const srs=()=>{const a=A();a.srs=a.srs||{};return a.srs};
+const isDue=c=>{const r=srs()[c.id];return !r||r.due<=dayKey()};
+const dueCount=()=>CARDS.filter(isDue).length;
+function srsMark(id,ok){const s=srs(),r=s[id]||{b:0};if(ok){r.b=Math.min(5,(r.b||0)+1);r.due=addDays(dayKey(),SRS_DAYS[r.b-1])}else{r.b=0;r.due=dayKey()}s[id]=r}
+document.addEventListener('click',e=>{
+ if($('acad').hidden)return;let t;
+ if(t=e.target.closest('[data-mc]')){const[kind,id,i]=t.dataset.mc.split('|'),x=(kind==='pred'?PRED:BLNK).find(q=>q.id===id),n=Number(i);PRX.pick[id]=n;
+  if(n===x.c){const a=A();if(!a[kind][id]){a[kind][id]=1;play('right');acadChange('+5 XP','Correct!','right')}else{play('right');renderAcad()}}else{play('wrong');keepY(renderAcad)}}
+ else if(t=e.target.closest('[data-pl]')){const[id,side,i]=t.dataset.pl.split('|'),s=PRX.ord[id],n=Number(i);s.res=null;
+  if(side==='p'){s.pool=s.pool.filter(v=>v!==n);s.ans.push(n)}else{s.ans=s.ans.filter(v=>v!==n);s.pool.push(n)}play('flip');keepY(renderAcad)}
+ else if(t=e.target.closest('[data-ochk]')){const o=ORDS.find(x=>x.id===t.dataset.ochk),s=PRX.ord[o.id];
+  const got=s.ans.map(i=>o.lines[i]),bad=got.findIndex((l,k)=>l!==o.lines[k]);
+  if(bad<0){s.res=true;const a=A();if(!a.ord[o.id]){a.ord[o.id]=1;keepY(()=>acadChange('Puzzle solved! +10 XP',o.goal,'match'))}else{play('match');keepY(renderAcad)}}
+  else{s.res=false;s.bad=bad;play('wrong');keepY(renderAcad)}}
+ else if(t=e.target.closest('[data-orst]')){delete PRX.ord[t.dataset.orst];keepY(renderAcad)}
+});
+document.addEventListener('change',e=>{if(['ptopic','btopic','otopic'].includes(e.target.id)){AC.topic=e.target.value;renderAcad()}});
+document.addEventListener('input',e=>{if(e.target.id==='gq'){AC.gq=e.target.value;$('glist').innerHTML=glossList()}});
+
 // ================= MENU + VIEWS =================
 const VIEWS=['menu','questv','acad','statsv'];let VCUR=null;
 function showView(v){if(VCUR&&VCUR!==v)play('whoosh');VCUR=v;for(const id of VIEWS){const el=$(id);if(el)el.hidden=id!==v}$('topnav').hidden=v==='menu';$('navtitle').textContent={acad:'C# for Gaming',questv:'Learner Space',statsv:'My Stats'}[v]||'';music(v==='menu'?'menu':'study');scrollTo(0,0)}
@@ -1510,21 +1641,21 @@ function renderMenu(){
  setPath();const x=xp(),lv=1+Math.floor(x/PER),n=P?nextUp():null;
  $('mlv').textContent=lv;$('mrank').textContent=rank(x);$('mxp').textContent=x.toLocaleString()+' XP';
  $('mquest').textContent=P?(n?`Next up: ${n.w.name}, ${n.it.t}`:'Your path is complete!'):'Pick your path to start';
- const s=acadStats();$('mcs').textContent=`${s.seen}/${CS.length} lessons · ${s.passed}/${CS.length} quizzes passed · ${s.known} cards known`;
+ const s=acadStats();$('mcs').textContent=`${s.seen}/${CS.length} lessons · ${s.passed}/${CS.length} quizzes passed · ${s.known} cards known · ${dueCount()} cards due today`;
  renderHome();
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.dataset.go)}});
 addEventListener('hashchange',route);
 
 // ================= ACADEMY STATE =================
-const ACTABS=[['lessons','Lessons'],['examples','Examples'],['cards','Flashcards'],['quiz','Quizzes'],['memory','Memory game'],['challenges','Challenges'],['projects','Projects'],['cheat','Cheat sheet']];
+const ACTABS=[['lessons','Lessons'],['examples','Examples'],['cards','Flashcards'],['quiz','Quizzes'],['predict','Predict output'],['blanks','Fill the blank'],['order','Order the code'],['memory','Memory game'],['challenges','Challenges'],['projects','Projects'],['glossary','Glossary'],['cheat','Cheat sheet']];
 const AC={tab:'lessons',topic:'vars',card:{deck:[],i:0,flip:false},quiz:null,mem:null};
-const A=()=>{S.acad=S.acad||{};for(const k of ['seen','quiz','known','chal','proj'])S.acad[k]=S.acad[k]||{};S.acad.mem=S.acad.mem||{wins:0,best:{}};return S.acad};
+const A=()=>{S.acad=S.acad||{};for(const k of ['seen','quiz','known','chal','proj','pred','blank','ord'])S.acad[k]=S.acad[k]||{};S.acad.mem=S.acad.mem||{wins:0,best:{}};return S.acad};
 const CARDS=CS.flatMap(t=>t.cards.map((c,i)=>({id:t.id+'.'+i,topic:t.id,f:c[0],b:c[1]})));
 const PSTEPS=CS_PROJECTS.reduce((a,p)=>a+p.steps.length,0);
-const ACAD_MAX=CS.length*10+CS.length*30+50+CS.length*25+PSTEPS*15+CARDS.length*2+10*20;
-function acadStats(){const a=A();return{seen:Object.keys(a.seen).length,passed:CS.filter(t=>(a.quiz[t.id]||0)>=80).length,known:Object.keys(a.known).length,chal:Object.keys(a.chal).length,proj:Object.keys(a.proj).length,final:(a.quiz.final||0)>=80,wins:Math.min(10,a.mem.wins||0)}}
-function acadXP(){const s=acadStats();return s.seen*10+s.passed*30+(s.final?50:0)+s.chal*25+s.proj*15+s.known*2+s.wins*20}
+const ACAD_MAX=CS.length*10+CS.length*30+50+CS.length*25+PSTEPS*15+CARDS.length*2+10*20+PRED.length*5+BLNK.length*5+ORDS.length*10;
+function acadStats(){const a=A();return{seen:Object.keys(a.seen).length,passed:CS.filter(t=>(a.quiz[t.id]||0)>=80).length,known:Object.keys(a.known).length,chal:Object.keys(a.chal).length,proj:Object.keys(a.proj).length,final:(a.quiz.final||0)>=80,wins:Math.min(10,a.mem.wins||0),pred:Object.keys(a.pred).length,blank:Object.keys(a.blank).length,ord:Object.keys(a.ord).length}}
+function acadXP(){const s=acadStats();return s.seen*10+s.passed*30+(s.final?50:0)+s.chal*25+s.proj*15+s.known*2+s.wins*20+s.pred*5+s.blank*5+s.ord*10}
 function acadChange(msg,sub,snd){const lv0=1+Math.floor(xp()/PER);save();const lv=1+Math.floor(xp()/PER);if(lv>lv0){play('level');toast(`Level up! You're level ${lv}`,`Rank: ${rank(xp())}`,false);celebrate('LEVEL UP!',`You're level ${lv} · ${rank(xp())}`)}else if(msg){play(snd||'tick');toast(msg,sub||'',false)}renderPlayer();renderAcad()}
 const topicSel=(id)=>`<select class="fld tsel" id="${id}">${CS.map(t=>`<option value="${t.id}" ${AC.topic===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`;
 const codeBlock=c=>`<div class="codewrap"><button class="mini copy" data-copy>Copy</button><pre class="code"><code>${esc(c)}</code></pre></div>`;
@@ -1534,9 +1665,9 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 function renderAcad(){
  if($('acad').hidden)return;
  const s=acadStats();
- $('acstats').innerHTML=[[s.seen,CS.length,'lessons watched'],[s.passed,CS.length,'quizzes passed'],[s.known,CARDS.length,'cards known'],[s.chal,CS.length,'challenges done'],[s.proj,PSTEPS,'project steps']].map(([a,b,l])=>`<div class="stat"><b>${a}<small>/${b}</small></b><span>${l}</span></div>`).join('');
+ $('acstats').innerHTML=[[s.seen,CS.length,'lessons watched'],[s.passed,CS.length,'quizzes passed'],[s.known,CARDS.length,'cards known'],[s.chal,CS.length,'challenges done'],[s.proj,PSTEPS,'project steps'],[s.pred+s.blank+s.ord,PRED.length+BLNK.length+ORDS.length,'practice solved'],[dueCount(),CARDS.length,'cards due']].map(([a,b,l])=>`<div class="stat"><b>${a}<small>/${b}</small></b><span>${l}</span></div>`).join('');
  $('actabs').innerHTML=ACTABS.map(([k,n])=>`<a href="#cs-${k}" class="${AC.tab===k?'on':''}">${n}</a>`).join('');
- const f={lessons,examples,cards:cardsTab,quiz:quizTab,memory:memTab,challenges:chalTab,projects:projTab,cheat:cheatTab}[AC.tab];
+ const f={lessons,examples,cards:cardsTab,quiz:quizTab,memory:memTab,challenges:chalTab,projects:projTab,cheat:cheatTab,predict:predictTab,blanks:blanksTab,order:orderTab,glossary:glossTab}[AC.tab];
  $('acbody').innerHTML=f();
  const ts=$('acbody').querySelector('.tsel');if(ts)ts.onchange=()=>{AC.topic=ts.value;if(AC.tab==='cards')AC.card.deck=[];renderAcad()};
 }
@@ -1554,10 +1685,13 @@ function lessons(){
 function examples(){const t=CS.find(x=>x.id===AC.topic)||CS[0];return `<div class="bar2">${topicSel('extopic')}</div><h3 class="h3">${esc(t.name)}</h3>${codeBlock(t.ex.code)}<ul class="notes2">${t.ex.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p class="meta">Tip: type it out yourself instead of copying. You remember far more that way.</p>`}
 function cardsTab(){
  const a=A(),C=AC.card;
- if(!C.deck.length){C.deck=shuffle(AC.topic==='all'?CARDS:CARDS.filter(c=>c.topic===AC.topic));C.i=0;C.flip=false}
+ if(!C.deck.length){C.deck=AC.topic==='due'?shuffle(CARDS.filter(isDue)).slice(0,20):shuffle(AC.topic==='all'?CARDS:CARDS.filter(c=>c.topic===AC.topic));C.i=0;C.flip=false}
+ const csel=`<select class="fld tsel" id="cardtopic"><option value="due" ${AC.topic==='due'?'selected':''}>Due for review (${dueCount()})</option><option value="all" ${AC.topic==='all'?'selected':''}>All topics</option>${CS.map(t=>`<option value="${t.id}" ${AC.topic===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`;
+ if(!C.deck.length)return `<div class="bar2">${csel}</div><div class="qres"><h3 class="h3">All caught up!</h3><p>No cards are due for review today. Come back tomorrow, or pick a topic to practise.</p></div>`;
  const c=C.deck[C.i%C.deck.length],kn=C.deck.filter(x=>a.known[x.id]).length;
- return `<div class="bar2"><select class="fld tsel" id="cardtopic"><option value="all" ${AC.topic==='all'?'selected':''}>All topics</option>${CS.map(t=>`<option value="${t.id}" ${AC.topic===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select><span class="meta">${kn} of ${C.deck.length} known · each new card you know +2 XP</span></div>
- <button class="flash ${C.flip?'flip':''}" data-flip><span class="side">${C.flip?'Answer':'Tap to flip'}</span><b>${esc(C.flip?c.b:c.f)}</b>${a.known[c.id]?'<span class="tag ok">Known</span>':''}</button>
+ return `<div class="bar2">${csel}<span class="meta">${kn} of ${C.deck.length} known · each new card you know +2 XP</span></div>
+ <button class="flash ${C.flip?'flip':''}" data-flip><span class="side">${C.flip?'Answer':'Tap to flip'}</span><b>${esc(C.flip?c.b:c.f)}</b>${a.known[c.id]?'<span class="tag ok">Known</span>':''}<span class="meta">${srs()[c.id]?`Memory box ${srs()[c.id].b} of 5`:'New card'}</span></button>
+ <p class="meta">Got it moves a card up a box, so you see it less often (1, 2, 4, 8, then 16 days). Again sends it back to box 0. Pick Due for review each day.</p>
  <div class="row2"><button data-card="again">Again</button><button class="go" data-card="got">Got it</button><button class="mini" data-card="shuffle">Shuffle</button></div>`;
 }
 function quizTab(){
@@ -1627,8 +1761,8 @@ document.addEventListener('click',e=>{
  if(t=g('[data-jump]')){const[tab,tp]=t.dataset.jump.split('|');AC.topic=tp;AC.card.deck=[];if(tab==='quiz'){startQuiz(tp);go('#cs-quiz');return}go('#cs-'+tab);if(tab==='challenges')setTimeout(()=>{const el=$('ch-'+tp);el&&el.scrollIntoView({behavior:'smooth'})},50)}
  else if(t=g('[data-flip]')){AC.card.flip=!AC.card.flip;play('flip');renderAcad()}
  else if(t=g('[data-card]')){const C=AC.card,c=C.deck[C.i%C.deck.length],k=t.dataset.card;
-  if(k==='got'){const a=A();const isNew=!a.known[c.id];a.known[c.id]=1;C.i++;C.flip=false;if(isNew)acadChange('+2 XP','Card known: '+c.f);else renderAcad()}
-  else if(k==='again'){C.deck.push(C.deck.splice(C.i%C.deck.length,1)[0]);C.flip=false;renderAcad()}
+  if(k==='got'){const a=A();srsMark(c.id,true);if(AC.topic==='due'){C.deck.splice(C.i%C.deck.length,1);C.i--}const isNew=!a.known[c.id];a.known[c.id]=1;C.i++;C.flip=false;if(isNew)acadChange('+2 XP','Card known: '+c.f);else renderAcad()}
+  else if(k==='again'){srsMark(c.id,false);save();C.deck.push(C.deck.splice(C.i%C.deck.length,1)[0]);C.flip=false;renderAcad()}
   else{C.deck=shuffle(C.deck);C.i=0;C.flip=false;renderAcad()}}
  else if(t=g('[data-q]')){if(t.dataset.q)startQuiz(t.dataset.q);else{AC.quiz=null;renderAcad()}}
  else if(t=g('[data-ans]')){const Q=AC.quiz;if(!Q||Q.ans!=null)return;Q.ans=Number(t.dataset.ans);const ok=Q.ans===Q.qs[Q.i].c;if(ok)Q.score++;play(ok?'right':'wrong');renderAcad()}
@@ -1714,6 +1848,8 @@ const BADGES=[
  ['cards25','Card shark','Know 25 flashcards','🃏',()=>acadStats().known>=25],
  ['mem1','Sharp memory','Win the memory game','🧩',()=>acadStats().wins>=1],
  ['proj1','Project starter','Finish a project step','🛠️',()=>acadStats().proj>=1],
+ ['ord5','Puzzle master','Solve 5 order-the-code puzzles','🧱',()=>acadStats().ord>=5],
+ ['pred10','Mind reader','Solve 10 predict-the-output questions','🔮',()=>acadStats().pred>=10],
  ['notes','Note taker','Write notes on a level','📝',()=>Object.keys(S.notes||{}).length>=1],
  ['legend','Legend','Finish your whole path','💎',()=>!!P&&!nextUp()]
 ];
