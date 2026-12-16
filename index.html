@@ -250,7 +250,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 </div></div>
 <section id="notes" hidden>
  <div class="achead"><div class="wrap"><h1>My Notes</h1><p>Everything you've written in Dev Quest: story outlines, plans, character sheets and more.</p><div class="stats" id="nstats"></div></div></div>
- <div class="wrap acbody"><div class="tyrow"><input class="fld" id="nq" placeholder="Search your notes"><button class="go" id="nnew">+ New note</button></div><div class="nlist" id="nlist"></div></div>
+ <div class="wrap acbody"><div class="tyrow"><input class="fld" id="nq" placeholder="Search your notes"><select class="fld" id="ntpl" style="width:auto;margin:0"><option value="">+ From a template…</option><option value="gdd">Game design document</option><option value="char">Character sheet</option><option value="level">Level plan</option><option value="pitch">Pitch outline</option><option value="play">Playtest report</option><option value="meet">Team meeting</option><option value="bug">Bug report</option><option value="post">Post-mortem</option></select><button class="go" id="nnew">+ New note</button></div><div class="nlist" id="nlist"></div></div>
 </section>
 <div class="dlg" id="cardlg"><div class="obox"><div id="cardbody"></div><div class="row"><button class="mini danger" id="cdelete">Delete card</button><button class="go" id="cclose2">Done</button></div></div></div>
 <div class="dlg" id="lbdlg"><div class="obox"><img id="lbimg" alt="Full size picture"><div class="row"><a class="go btnlink" id="lbdl" download>Download</a></div></div></div>
@@ -705,6 +705,14 @@ kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-ra
 .chatn{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--hot);color:#fff;font-size:12px;font-weight:800;margin-left:6px;vertical-align:middle}
 #lbdlg>div{max-width:96vw;max-height:94vh;text-align:center}#lbimg{max-width:100%;max-height:78vh;border-radius:10px;display:block;margin:0 auto 10px}
 </style>
+<style>
+.jambox{background:var(--panel);border:3px solid var(--gold);border-radius:16px;padding:18px 20px}
+.jamtheme{font-size:clamp(26px,4vw,40px);color:var(--hot-ink);margin:6px 0}
+.jamclock{font:700 clamp(28px,5vw,46px) ui-monospace,Consolas,monospace;margin:2px 0 12px;letter-spacing:.02em}
+.btnlink2{text-decoration:none;display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink);font-weight:700;font-size:13px;background:var(--panel)}
+.btnlink2:hover,.btnlink2:focus-visible{border-color:var(--gold)}
+.fgame>p{margin:6px 0}
+</style>
 <script type="module">
 {
 const C={code:'#2a9d8f',art:'#ff6b4a',design:'#e8b23a',sound:'#8e6bd8',ship:'#3d7bd9',story:'#c0577e'};
@@ -856,6 +864,11 @@ const RAW=[
 ['dsummit','Director Summit','ship','The final boss: direct a whole game from pitch to release.',['ship'],[
  ['Direct a whole game','Everything comes together: vision, story, team and shipping.',['Pitch, plan and lead a small game with your team','Keep the pillars through the whole project','Run playtests and polish','Release it and write a post-mortem: what went right and what went wrong'],'Release a small game your team made under your direction','Your team and everything you learned']
 ]],
+['teamproj','Team Project Setup','code','Everyone works in one shared Unity project without breaking each other\'s work: GitHub, Git LFS, and simple team rules.',['setup'],[
+ ['One shared project','The whole team works in the same Unity project, kept safe on GitHub.',['The coder makes one GitHub repository for the game in GitHub Desktop, using the Unity .gitignore','Turn on Git LFS so big art, sound and model files are stored properly','Invite your teammates to the repository on GitHub','Everyone clones it and opens it in the same Unity version'],'All teammates open the same project and see the same test scene','GitHub Desktop, and the Unity version in ProjectSettings/ProjectVersion.txt'],
+ ['Daily teamwork','A few simple habits stop lost work and arguments.',['Always Fetch and Pull before you start working','Commit small changes often, with a clear message','Push when a piece of work is done, then tell the team in Chat','Only one person edits a scene at a time. Build things as prefabs instead'],'Each teammate adds one thing (a sprite, a sound, a script) and everyone pulls it in','GitHub Desktop docs'],
+ ['Fixing problems','Things will clash sometimes. Knowing what to do keeps it calm.',['Learn what a merge conflict is, and why scenes cause most of them','If two people changed the same scene, keep one version and redo the other change','Use a branch for big experiments, and merge it when it works','Write your team rules in a note: folders (Assets/Art, Assets/Audio), naming, who owns which scene'],'Work together for a week with no lost work, using the Team Board for who does what','Search "Unity git team workflow"']
+]],
 // ---- Artist and Composer worlds ----
 ['abase','Artist Base Camp','art','Set up your tools and learn how to hand your work over so it drops straight into the game.',[],[
  ['Install your tools','Get everything ready on your PC.',['Install Blender','Install Aseprite (or LibreSprite) and Krita','Set up your music program and test recording and exporting a song','Make one main folder for the game\'s art and sound'],'Export one sprite, one 3D model and one sound, each in the right format (PNG, FBX, WAV)','Each program\'s own getting started page'],
@@ -973,7 +986,10 @@ const BUILD={
 };
 
 const EXTRA={
- setup_0:["In Unity 6: Edit > Project Settings > Player > Active Input Handling, choose Both (so older tutorial code like Input.GetKey works)"]
+ setup_0:["In Unity 6: Edit > Project Settings > Player > Active Input Handling, choose Both (so older tutorial code like Input.GetKey works)"],
+ release1_0:["Make a Web build so people can play in their browser: File > Build Profiles > Web, then Build","Zip the Web build folder and upload it to itch.io as an HTML game, ticking \"This file will be played in the browser\""],
+ unity3d_4:["Open Window > Analysis > Profiler, press Play, and find what takes the most time each frame","Turn on Stats in the Game view and keep an eye on FPS","Reuse bullets and enemies with object pooling instead of creating and destroying them all the time"],
+ music_0:["Pick a music program to write in. Free picks: BandLab (works in the browser), LMMS (Windows), or MuseScore if you like writing sheet music"]
 };
 const WATCH2={artdesign_0:[["Jan Willem Nijman: The art of screenshake",'AJdEqssNZ-U',0],["Game feel: why your death animation sucks",'pmSAG51BybY',0]]};
 Object.assign(WATCH,WATCH2);
@@ -992,11 +1008,12 @@ const WATCH3={
  produce_1:[["Indie Game Clinic: The ultimate playtest guide",'zXNRJuc48Ek',0]]
 };
 Object.assign(WATCH,WATCH3);
+for(const[k,v]of Object.entries({teamproj_0:[["Night City: Creating a Unity project with GitHub and Git LFS",'7lRChSX_yl4',0]],teamproj_1:[["Pongo: Unity GitHub workflow for teams",'Jbghf9WkEwg',0]],release1_0:[["Max O'Didily: Build and upload a Unity 6 web game to itch.io",'8iApGVX--B0',0]],unity3d_4:[["LlamAcademy: Use the Profiler to boost your game's FPS",'D9keKt-CbTc',0]]}))WATCH[k]=[...(WATCH[k]||[]),...v];
 
 const PATHS={
- dev:{name:'Game Developer',worlds:['setup','csharp','unity','plan1','game2d','release1','art2d','audio','design','blender','texture','rig','anim','code2','unity3d','polish','ship','summit'],req:{game2d:['plan1'],unity3d:['code2','blender']}},
- dir:{name:'Game Director',worlds:['dbase','plan1','design','vision','story','worldb','writing','style','lead','produce','polish','ship','dsummit'],req:{plan1:['dbase'],design:['plan1'],vision:['design'],style:['writing'],lead:['style'],produce:['lead'],polish:['produce'],ship:['polish'],dsummit:['ship']}},
- art:{name:'Artist and Composer',worlds:['abase','concept','artdesign','art2d','music','sfx','style','blender','texture','rigready','asummit'],req:{art2d:['abase'],blender:['art2d'],texture:['blender'],sfx:['abase']}}
+ dev:{name:'Game Developer',worlds:['setup','csharp','unity','teamproj','plan1','game2d','release1','art2d','audio','design','blender','texture','rig','anim','code2','unity3d','polish','ship','summit'],req:{plan1:['teamproj'],game2d:['plan1'],unity3d:['code2','blender']}},
+ dir:{name:'Game Director',worlds:['dbase','plan1','teamproj','design','vision','story','worldb','writing','style','lead','produce','polish','ship','dsummit'],req:{plan1:['dbase'],teamproj:['plan1'],design:['plan1'],vision:['design'],style:['writing'],lead:['style'],produce:['lead'],polish:['produce'],ship:['polish'],dsummit:['ship']}},
+ art:{name:'Artist and Composer',worlds:['abase','teamproj','concept','artdesign','art2d','music','sfx','style','blender','texture','rigready','asummit'],req:{teamproj:['abase'],art2d:['abase'],blender:['art2d'],texture:['blender'],sfx:['abase']}}
 };
 
 const ALLW=RAW.map(([k,name,track,about,req,L])=>{const w={k,name,track,about,req,c:C[track]};w.levels=L.map(([n,why,ts,ch,res],li)=>{const boss=li===L.length-1;return{w,li,name:n,why,res,boss,tasks:ts.map((t,ti)=>({id:k+'.'+li+'.'+ti,t,xp:10})),ch:{id:k+'.'+li+'.c',t:ch,xp:boss?100:40,ch:1},watch:(WATCH[k+'_'+li]||[]).map(([t,v,st,en],i)=>({id:k+'.'+li+'.w'+i,t:'Watch: '+t,xp:10,v,st:st||0,en:en||vEnd(v,st||0)})),build:(BUILD[k+'_'+li]||[]).map((t,i)=>({id:k+'.'+li+'.b'+i,t:'Build: '+t,xp:15})),extra:(EXTRA[k+'_'+li]||[]).map((t,i)=>({id:k+'.'+li+'.x'+i,t,xp:10}))}});return w});
@@ -1014,7 +1031,7 @@ try{const s=JSON.parse(localStorage.getItem('devquest')||'null');if(s&&s.done)S=
 let pendingPick=false;
 const pathKey=()=>pendingPick?null:S.path||(Object.keys(S.done).some(k=>BY[k.split('.')[0]]&&PATHS.dev.worlds.includes(k.split('.')[0]))?'dev':null);
 let P=null,PW=[],ITEMS=[],TOTAL=1;
-function setPath(){const k=pathKey();P=k?PATHS[k]:null;PW=P?P.worlds.map(x=>BY[x]):[];ITEMS=PW.flatMap(w=>w.levels.flatMap(all));let gm=0;try{gm=gameMax()}catch(e){}TOTAL=ITEMS.reduce((a,b)=>a+b.xp,0)+ACAD_MAX+gm||1}
+function setPath(){const k=pathKey();P=k?PATHS[k]:null;PW=P?P.worlds.map(x=>BY[x]):[];ITEMS=PW.flatMap(w=>w.levels.flatMap(all));let gm=0;try{gm=gameMax()+FORGE_MAX}catch(e){}TOTAL=ITEMS.reduce((a,b)=>a+b.xp,0)+ACAD_MAX+gm||1}
 const reqOf=w=>((P&&P.req&&P.req[w.k])||w.req).filter(k=>P.worlds.includes(k));
 const num=w=>PW.indexOf(w)+1;
 
@@ -2405,7 +2422,7 @@ function route(){
  if(h.startsWith('#world-')||h==='#quest'){showView('questv');const k=h.replace('#world-','');if(BY[k]&&cur!==BY[k])openWorld(k,false);else render()}
  else if(h.startsWith('#cs')){showView('acad');AC.tab=h.slice(4)||'lessons';if(!ACTABS.some(t=>t[0]===AC.tab))AC.tab='lessons';renderAcad()}
  else if(h==='#stats'){showView('statsv');renderStats()}
- else if(h.startsWith('#studio')){GTAB=(h==='#studio-jobs'||h==='#studio-board')?'board':h==='#studio-team'?'team':h==='#studio-chat'?'chat':'game';showView('studio');renderStudio()}
+ else if(h.startsWith('#studio')){GTAB=(h==='#studio-jobs'||h==='#studio-board')?'board':h==='#studio-team'?'team':h==='#studio-chat'?'chat':h==='#studio-forge'?'forge':'game';showView('studio');renderStudio()}
  else if(h==='#notes'){showView('notes');renderNotes()}
  else if(h==='#review'){showView('review');renderReview()}
  else if(h==='#hub'){showView('hub');renderMenu()}
@@ -2435,7 +2452,7 @@ const CARDS=CS.flatMap(t=>t.cards.map((c,i)=>({id:t.id+'.'+i,topic:t.id,f:c[0],b
 const PSTEPS=CS_PROJECTS.reduce((a,p)=>a+p.steps.length,0);
 const ACAD_MAX=CS.length*10+CS.length*30+50+CS.length*25+PSTEPS*15+CARDS.length*2+10*20+PRED.length*5+BLNK.length*5+ORDS.length*10+X_MAX+TYPED.length*10;
 function acadStats(){const a=A();return{seen:Object.keys(a.seen).length,passed:CS.filter(t=>(a.quiz[t.id]||0)>=80).length,known:Object.keys(a.known).length,chal:Object.keys(a.chal).length,proj:Object.keys(a.proj).length,final:(a.quiz.final||0)>=80,wins:Math.min(10,a.mem.wins||0),pred:Object.keys(a.pred).length,blank:Object.keys(a.blank).length,ord:Object.keys(a.ord).length}}
-function acadXP(){const s=acadStats();return s.seen*10+s.passed*30+(s.final?50:0)+s.chal*25+s.proj*15+s.known*2+s.wins*20+s.pred*5+s.blank*5+s.ord*10+xacadXP()+Object.keys(A().typed).length*10+gameDone()*20+reviewWeeks()*30}
+function acadXP(){const s=acadStats();return s.seen*10+s.passed*30+(s.final?50:0)+s.chal*25+s.proj*15+s.known*2+s.wins*20+s.pred*5+s.blank*5+s.ord*10+xacadXP()+Object.keys(A().typed).length*10+gameDone()*20+reviewWeeks()*30+(typeof forgeXP==='function'?forgeXP():0)}
 function acadChange(msg,sub,snd){const lv0=1+Math.floor(xp()/PER);save();const lv=1+Math.floor(xp()/PER);if(lv>lv0){play('level');toast(`Level up! You're level ${lv}`,`Rank: ${rank(xp())}`,false);celebrate('LEVEL UP!',`You're level ${lv} · ${rank(xp())}`)}else if(msg){play(snd||'tick');toast(msg,sub||'',false)}renderPlayer();renderAcad();renderStudio();renderReview()}
 const topicSel=(id)=>`<select class="fld tsel" id="${id}">${CS.map(t=>`<option value="${t.id}" ${AC.topic===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`;
 const codeBlock=c=>`<div class="codewrap"><button class="mini copy" data-copy>Copy</button><pre class="code"><code>${esc(c)}</code></pre></div>`;
@@ -2637,6 +2654,9 @@ const BADGES=[
  ['job1','Team player','Finish a job for your teammate','🤝',()=>myClaims().some(c=>c.st==='done')],
  ['review1','Sharp mind','Pass a weekly review','🔁',()=>reviewWeeks()>=1],
  ['type10','Typist','Type 10 lines of C# correctly','⌨️',()=>Object.keys(A().typed).length>=10],
+ ['forge1','Game finished','Finish your first Game Forge game','🎮',()=>FORGE.some(forgeDone)],
+ ['forge4','Game factory','Finish 4 Game Forge games','🏭',()=>FORGE.filter(forgeDone).length>=4],
+ ['jam1','Jammer','Finish a game jam','⏱️',()=>Object.keys(FX().jams).length>=1],
  ['notes','Note taker','Write notes on a level','📝',()=>Object.keys(S.notes||{}).length>=1],
  ['legend','Legend','Finish your whole path','💎',()=>!!P&&!nextUp()]
 ];
@@ -2795,10 +2815,16 @@ const CREATORS={
  'Think Story':{ids:['Zci-54NbeMo']},
  'Alex Renard':{ids:['FY7JSgmGGeY']},
  'Final Parsec':{ids:['trOLfL1Z2v0']},
- 'Shaped by Rain Studios':{ids:['KSRpcftVyKg']}
+ 'Shaped by Rain Studios':{ids:['KSRpcftVyKg']},
+ 'Night City':{ids:['7lRChSX_yl4']},
+ 'Pongo':{ids:['Jbghf9WkEwg']},
+ "Max O'Didily":{ids:['8iApGVX--B0']},
+ 'LlamAcademy':{ids:['D9keKt-CbTc']}
 };
 const SITES=[
  ['Tools used in the lessons',[['Unity','https://unity.com','Game engine'],['Visual Studio','https://visualstudio.microsoft.com','Code editor for C#'],['GitHub Desktop','https://desktop.github.com','Saving and backing up your projects'],['Blender','https://www.blender.org','Free 3D modeling and animation'],['Mixamo','https://www.mixamo.com','Free character animations'],['Aseprite','https://www.aseprite.org','Pixel art and animation'],['LibreSprite','https://libresprite.github.io','Free pixel art program'],['Krita','https://krita.org','Free painting and drawing'],['Lospec','https://lospec.com','Pixel art palettes and tutorials'],['Audacity','https://www.audacityteam.org','Free audio editing'],['REAPER','https://www.reaper.fm','Music and sound editing'],['jsfxr','https://sfxr.me','Quick retro sound effects'],['Freesound','https://freesound.org','Free sound library'],['Ink by inkle','https://www.inklestudios.com/ink/','Branching dialogue writing'],['World Anvil','https://www.worldanvil.com','Worldbuilding notes'],['PureRef','https://www.pureref.com','Reference and mood boards'],['Pinterest','https://www.pinterest.com','Mood board pictures'],['Trello','https://trello.com','Task boards']]],
+ ['Free game assets',[['Kenney','https://kenney.nl/assets','Free 2D and 3D game assets (CC0)'],['OpenGameArt','https://opengameart.org','Free art, music and sounds'],['itch.io free assets','https://itch.io/game-assets/free','Free sprites, tilesets and fonts'],['Poly Haven','https://polyhaven.com','Free textures, models and skies (CC0)']]],
+ ['Music programs',[['BandLab','https://www.bandlab.com','Free music making in the browser'],['LMMS','https://lmms.io','Free music program for Windows'],['MuseScore','https://musescore.org','Free sheet music writing']]],
  ['Where to share your games',[['itch.io','https://itch.io','Upload and share indie games'],['Steamworks','https://partner.steamgames.com','Releasing on Steam']]],
  ['What this app is made with',[['ElevenLabs','https://elevenlabs.io','Sound effects and music'],['Lexend font (Google Fonts)','https://fonts.google.com/specimen/Lexend','The easy-to-read font'],['Firebase','https://firebase.google.com','Sign in and saving progress'],['GitHub Pages','https://pages.github.com','Hosting the app'],['YouTube','https://www.youtube.com','All the lesson videos']]]
 ];
@@ -2883,8 +2909,9 @@ function logFeed(t){if(!teamRef||!ME)return;const f=[...((TEAM[ME]||{}).feed||[]
 function renderStudio(){
  if($('studio').hidden)return;const g=G(),C=Object.values(BOARD);
  $('gstats').innerHTML=[[gameDone(),g.ms.length,'milestones done'],[C.filter(c=>c.st==='doing').length,'','cards in progress'],[C.filter(c=>c.who===ME&&c.st!=='done').length,'','cards for you'],[Object.keys(TEAM).length,'','on the team']].map(([a,b,l])=>`<div class="stat"><b>${a}${b!==''?`<small>/${b}</small>`:''}</b><span>${l}</span></div>`).join('');
- $('gtabs').innerHTML=[['game','My Game'],['board','Team Board'],['chat','Chat <span class="chatn" data-chatn hidden></span>'],['team','Team']].map(([t,n])=>`<a href="#studio-${t}" class="${GTAB===t?'on':''}">${n}</a>`).join('');
- $('gbody').innerHTML=GTAB==='board'?boardTab():GTAB==='team'?teamTab():GTAB==='chat'?chatTab():gameTab();
+ $('gtabs').innerHTML=[['game','My Game'],['forge','Game Forge'],['board','Team Board'],['chat','Chat <span class="chatn" data-chatn hidden></span>'],['team','Team']].map(([t,n])=>`<a href="#studio-${t}" class="${GTAB===t?'on':''}">${n}</a>`).join('');
+ $('gbody').innerHTML=GTAB==='board'?boardTab():GTAB==='team'?teamTab():GTAB==='chat'?chatTab():GTAB==='forge'?forgeTab():gameTab();
+ if(GTAB==='forge')jamClock();
  if(GTAB==='chat'){renderChatList();showPend();markSeen()}chatBadge()}
 const RULES_SNIP=`    // Team Board: everyone on the team can add and move cards
     match /board/{card} {
@@ -3050,6 +3077,73 @@ document.addEventListener('paste',e=>{if(!e.target.closest||!e.target.closest('#
 document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('.chatwrap')){e.preventDefault();e.target.closest('.chatwrap').classList.add('cdrop')}});
 document.addEventListener('dragleave',e=>{const w=e.target.closest&&e.target.closest('.chatwrap');if(w&&!w.contains(e.relatedTarget))w.classList.remove('cdrop')});
 document.addEventListener('drop',e=>{const w=e.target.closest&&e.target.closest('.chatwrap');if(!w||!e.dataTransfer.files.length)return;e.preventDefault();w.classList.remove('cdrop');attach(e.dataTransfer.files[0])});
+
+// ================= GAME FORGE: PRACTICE GAMES + GAME JAMS =================
+const FORGE=[
+ {id:'pong',name:'Paddle Pong',size:'Tiny',time:'1 weekend',why:'Your first finished game. Small enough to finish, big enough to learn input, physics and score.',learn:[['C# lessons','#cs-lessons'],['Unity Workshop','#world-unity']],
+  f:['Two paddles move up and down (W/S and the arrow keys)','The ball bounces off paddles and walls','The score goes up when the ball gets past a paddle','First to 5 wins, then a win screen with Play again','Sounds for hits and scores','The ball speeds up a little on every hit']},
+ {id:'flappy',name:'Flappy Mouse',size:'Tiny',time:'1 weekend',why:'The Game Maker\'s Toolkit Unity video builds a game just like this, so follow along, then make it yours.',learn:[['Unity Workshop (GMTK video)','#world-unity']],
+  f:['The player flaps up when you press Space and falls with gravity','Pipes spawn on a timer and move left','The score goes up for every pipe you pass','Hitting a pipe ends the game, with a restart button','Save the best score with PlayerPrefs','A flap sound and a little screenshake on death']},
+ {id:'breakout',name:'Brick Breaker',size:'Small',time:'1 week',why:'Levels, lives and power-ups: the building blocks of almost every arcade game.',learn:[['C# lists and loops','#cs-lessons'],['Juice it up','#ac-design-lessons']],
+  f:['The paddle follows the mouse or the keys','The ball breaks bricks and bounces at an angle based on where it hits the paddle','3 lives and a game over screen','A power-up drops from some bricks (wide paddle or extra ball)','3 levels with different brick layouts','Particles and a sound when a brick breaks']},
+ {id:'arena',name:'Arena Shooter',size:'Small',time:'1 to 2 weeks',why:'Enemies, waves and game feel. This is where your games start to feel like real games.',learn:[['Game feel','#ac-design-lessons'],['Advanced Code Vault','#world-code2']],
+  f:['8-way movement with the Input System','Aim at the mouse and shoot','Enemies spawn and chase the player','Waves that get harder','A player health bar and game over','Juice: hit flash, knockback and screenshake','Object pooling for bullets']},
+ {id:'musket1',name:'Mouse Musketeer: Level 1',size:'Medium',time:'2 to 3 weeks',why:'Your real game starts here: one great level with your own art.',learn:[['First 2D Game','#world-game2d'],['Pixel Art Academy','#ac-pixel-lessons'],['My Game plan','#studio-game']],
+  f:['Run and jump that feels good (coyote time and jump buffering)','A tilemap level made from your own tileset','An animated player: idle, run, jump and shoot','The musket shoots with a reload time','Rat enemies that patrol and hurt you','Checkpoints and respawning','The camera follows smoothly with Cinemachine']},
+ {id:'musket2',name:'Mouse Musketeer: Full game',size:'Medium',time:'1 to 2 months',why:'Turn the level into a full small game and release it.',learn:[['Juice Factory','#world-polish'],['First Release','#world-release1'],['Team Board','#studio-board']],
+  f:['3 levels with a difficulty curve','A boss with clearly telegraphed attacks','Main menu, pause menu and settings','Music and sound effects from your team','Progress saves between levels','Playtest with 3 people and fix the top problems','Release on itch.io with a browser build']},
+ {id:'adv3d',name:'Tiny 3D Adventure',size:'Medium',time:'3 to 4 weeks',why:'Your first 3D game: small island, simple goal, your own Blender models.',learn:[['3D World','#world-unity3d'],['Blender Academy','#ac-blender-lessons']],
+  f:['Third-person movement with a Cinemachine camera','A small island built from your Blender models','Collectibles and a counter on screen','An enemy that chases you using NavMesh','A door or puzzle that opens when you collect enough','Lighting, sky and post-processing to set the mood','Check FPS with the Profiler and fix anything slow']},
+ {id:'jam',name:'Team Jam Game',size:'Any size',time:'1 weekend',why:'Make a whole game together in one weekend. Start a jam below.',learn:[['Game jam timer','#studio-forge'],['Team Board','#studio-board']],
+  f:['Start a game jam below and agree on the theme together','Plan it in 1 hour: the core loop and 3 features at most','Split the jobs on the Team Board','Build, test and fix together','Upload a playable build before the timer ends','Each person writes 3 things they learned in a note']}
+];
+const FREEASSETS=[['Kenney','https://kenney.nl/assets','Thousands of free 2D and 3D game assets (CC0, free for anything)'],['OpenGameArt','https://opengameart.org','Free art, music and sounds (check each license)'],['itch.io free assets','https://itch.io/game-assets/free','Free sprites, tilesets, fonts and more'],['Poly Haven','https://polyhaven.com','Free textures, 3D models and skies (CC0)'],['Freesound','https://freesound.org','Free sound effects (check each license)'],['Mixamo','https://www.mixamo.com','Free character animations for 3D']];
+const JAMTHEMES=['Tiny but mighty','Only one button','Out of control','It is spreading','Built to break','Running out of time','Light in the dark','Two worlds','Small world','Roles reversed','Under pressure','Everything is connected','The floor is lava','You are the monster','Growing stronger','Stuck in a loop','Hidden in plain sight','Keep it alive','One room','Opposites attract','Stolen','Chain reaction','Bigger is not better','Lost and found','Unstable','Delivery','The last one','Build it up, knock it down','Sacrifice','Out of ammo','Scaling','Gravity is optional','Rats!','Every second counts','Home sweet home'];
+const FX=()=>{const a=A();a.forge=a.forge||{};a.jams=a.jams||{};return a};
+const forgeDone=g=>g.f.every((_,i)=>FX().forge[g.id+'.'+i]);
+function forgeXP(){const a=FX();return Object.keys(a.forge).length*10+FORGE.filter(forgeDone).length*100+Object.keys(a.jams).length*50}
+const FORGE_MAX=FORGE.reduce((s,g)=>s+g.f.length*10+100,0);
+let JAMPICK=JAMTHEMES[Math.floor(Math.random()*JAMTHEMES.length)],jamTick=null;
+function activeJam(){let best=null;for(const id of Object.keys(TEAM)){const j=TEAM[id].jam;if(j&&j.start&&!j.cancel&&(!best||j.start>best.start))best={...j,owner:id}}return best}
+function left(ms){if(ms<=0)return 'Time is up!';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return (d?d+'d ':'')+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(s).padStart(2,'0')+'s'}
+function forgeTab(){const a=FX(),J=activeJam();
+ return `<p class="lead">Finish small games, in this order. Finishing games is how you get good. Each feature is 10 XP, and each finished game gives a 100 XP bonus.</p>
+ <div class="forge">${FORGE.map((g,gi)=>{const n=g.f.filter((_,i)=>a.forge[g.id+'.'+i]).length,done=n===g.f.length;return`<article class="lesson fgame ${done?'done':''}"><header><span class="num">${gi+1}</span><div><h3>${esc(g.name)}${done?' ✅':''}</h3><p class="meta" style="margin:2px 0 0">${esc(g.size)} · about ${esc(g.time)} · ${n}/${g.f.length} features</p></div></header>
+  <p>${esc(g.why)}</p><div class="bar"><i style="width:${n/g.f.length*100}%"></i></div>
+  ${g.f.map((t,i)=>`<label class="task ${a.forge[g.id+'.'+i]?'d':''}"><input type="checkbox" data-forge="${g.id}.${i}" ${a.forge[g.id+'.'+i]?'checked':''}><span>${esc(t)}</span><em>+10</em></label>`).join('')}
+  <div class="vrow">${g.learn.map(([l,h])=>`<a class="mini btnlink2" href="${h}">Learn: ${esc(l)}</a>`).join('')}<button class="mini" data-forgecard="${g.id}">Add to Team Board</button></div></article>`}).join('')}</div>
+ <h3 class="h3" id="jamsec">⏱️ Game jam</h3>
+ <div class="jambox">${J?`<p class="meta" style="margin:0">Started by ${esc(nameOf(J.owner))} · ${esc(J.len)}</p><h3 class="jamtheme">“${esc(J.theme)}”</h3><div class="jamclock" id="jamclock">${left(J.end-Date.now())}</div>
+   <div class="row2">${a.jams[J.start]?'<span class="tag ok">You finished this jam</span>':`<button class="go" id="jamdone">We finished our game!</button>`}${J.owner===ME?'<button class="mini" id="jamstop">Cancel jam</button>':''}</div>`
+  :`<p style="margin-top:0">Make a whole game together against the clock. Everyone on the team sees the same theme and timer.</p><h3 class="jamtheme">“${esc(JAMPICK)}”</h3><div class="row2"><button class="mini" id="jamroll">🎲 New theme</button><select class="fld" id="jamlen" style="width:auto;margin:0"><option value="48">48 hours</option><option value="72">72 hours</option><option value="168">1 week</option></select><button class="go" id="jamgo">Start the jam</button></div>`}
+  <p class="meta">Jams finished: ${Object.keys(a.jams).length} · 50 XP each</p></div>
+ <h3 class="h3">🎁 Free assets for placeholders</h3><p class="meta">Use these while your own art and sounds are being made. Always check the license.</p>
+ <div class="sgrid">${FREEASSETS.map(([n,u,d])=>`<a class="site" href="${u}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(d)}</span></a>`).join('')}</div>`}
+function jamClock(){clearInterval(jamTick);jamTick=setInterval(()=>{const el=$('jamclock'),J=activeJam();if(!el||!J){clearInterval(jamTick);return}el.textContent=left(J.end-Date.now())},1000)}
+document.addEventListener('change',e=>{const c=e.target;if(!c.dataset.forge)return;const a=FX(),id=c.dataset.forge,g=FORGE.find(x=>x.id===id.split('.')[0]),was=forgeDone(g);
+ if(c.checked)a.forge[id]=1;else delete a.forge[id];
+ if(c.checked&&!was&&forgeDone(g)){logFeed(`finished the practice game ${g.name}`);celebrate('GAME FINISHED!',g.name)}
+ keepY(()=>acadChange(c.checked?'+10 XP':'',c.checked?g.name:'',c.checked?'tick':''));renderStudio()});
+document.addEventListener('click',e=>{const id=e.target.id;let b;
+ if($('studio').hidden||GTAB!=='forge')return;
+ if(id==='jamroll'){JAMPICK=JAMTHEMES[Math.floor(Math.random()*JAMTHEMES.length)];play('flip');renderStudio()}
+ else if(id==='jamgo'){const hrs=Number($('jamlen').value),start=Date.now();writeMine('jam',{theme:JAMPICK,start,end:start+hrs*36e5,len:hrs===168?'1 week':hrs+' hours'});logFeed(`started a ${hrs===168?'1 week':hrs+' hour'} game jam: "${JAMPICK}"`);play('chal')}
+ else if(id==='jamstop'){if(confirm('Cancel this game jam for everyone?'))writeMine('jam',{...(TEAM[ME].jam||{}),cancel:true})}
+ else if(id==='jamdone'){const J=activeJam();if(!J)return;FX().jams[J.start]=1;logFeed(`finished the game jam "${J.theme}"`);celebrate('JAM COMPLETE!',J.theme);acadChange('+50 XP','Game jam finished','world');renderStudio()}
+ else if(b=e.target.closest('[data-forgecard]')){const g=FORGE.find(x=>x.id===b.dataset.forgecard);if(!BOARDOK){toast('Team Board not ready','Open the Team Board tab first.',false);return}g.f.forEach(t=>cardNew(`${g.name}: ${t}`,'todo'));toast('Added to the Team Board',`${g.f.length} cards in To do`,false)}});
+
+// ---------- notepad templates ----------
+const TPL={
+ gdd:['Game design document','<h2>Game name</h2><p>One sentence: what is the game?</p><h3>Pillars (3 things it must always be)</h3><ul><li></li><li></li><li></li></ul><h3>Core loop</h3><p>What does the player do over and over?</p><h3>Controls</h3><ul><li></li></ul><h3>Features (must have)</h3><ul><li></li></ul><h3>Features (not yet)</h3><ul><li></li></ul><h3>Art style and references</h3><p></p><h3>Music and sound</h3><p></p><h3>Milestones</h3><ol><li>Prototype:</li><li>Vertical slice:</li><li>Content complete:</li><li>Release:</li></ol>'],
+ char:['Character sheet','<h2>Name</h2><h3>Role in the story</h3><p></p><h3>Wants (outside goal)</h3><p></p><h3>Needs (inside lesson)</h3><p></p><h3>Traits</h3><ul><li></li><li></li><li></li></ul><h3>Flaw</h3><p></p><h3>Looks</h3><p></p><h3>How they talk</h3><p></p><h3>In gameplay</h3><p>Abilities, attacks, what the player does with or against them.</p>'],
+ level:['Level plan','<h2>Level name</h2><h3>Goal</h3><p>What does the player need to do?</p><h3>New thing this level teaches</h3><p></p><h3>Teach, test, twist</h3><ol><li>Teach (safe):</li><li>Test (some risk):</li><li>Twist (mix it up):</li></ol><h3>Enemies and pickups</h3><ul><li></li></ul><h3>Landmarks</h3><p></p><h3>Mood: lighting and music</h3><p></p>'],
+ play:['Playtest report','<h2>Playtest</h2><p>Date: · Tester: · Build:</p><h3>Questions we wanted answered</h3><ol><li></li><li></li><li></li></ol><h3>Where they got stuck</h3><ul><li></li></ul><h3>Where they got bored</h3><ul><li></li></ul><h3>What they loved</h3><ul><li></li></ul><h3>Top 3 fixes</h3><ol><li></li><li></li><li></li></ol>'],
+ pitch:['Pitch outline','<h2>Hook (one line)</h2><p></p><h3>The game in 3 sentences</h3><p></p><h3>Why it is different</h3><ul><li></li></ul><h3>Look and feel (references)</h3><p></p><h3>The plan and the team</h3><p></p>'],
+ meet:['Team meeting','<h2>Team meeting</h2><p>Date:</p><h3>Done since last time</h3><ul><li></li></ul><h3>Doing next</h3><ul><li></li></ul><h3>Stuck on</h3><ul><li></li></ul><h3>Decisions</h3><ul><li></li></ul>'],
+ bug:['Bug report','<h2>Bug</h2><h3>What happened</h3><p></p><h3>What should happen</h3><p></p><h3>Steps to make it happen</h3><ol><li></li><li></li></ol><h3>How bad is it?</h3><p>Crash / breaks the game / annoying / tiny</p>'],
+ post:['Post-mortem','<h2>Post-mortem: game name</h2><h3>What went right</h3><ul><li></li><li></li><li></li></ul><h3>What went wrong</h3><ul><li></li><li></li><li></li></ul><h3>What we will do differently next time</h3><ul><li></li></ul>']};
+function newFromTpl(k){const t=TPL[k];if(!t)return;const id='free:'+Date.now();docs()[id]={title:t[0],html:t[1],prompt:'',src:'Template: '+t[0],at:Date.now()};save();openNote(id,'','Template: '+t[0])}
+document.addEventListener('change',e=>{if(e.target.id==='ntpl'&&e.target.value){newFromTpl(e.target.value);e.target.value=''}});
 
 // ---------- every pop-up gets an X; Back button returns to where you were ----------
 function closeDlg(d){if(!d)return;if(d.id==='pdlg'){closeVideo();return}if(d.id==='npdlg'){npClose();return}if(d.id==='cardlg'){try{cardField()}catch(e){}closeCard();return}d.classList.remove('show')}
