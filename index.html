@@ -143,7 +143,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 </style>
 <nav class="topnav" id="topnav" hidden><button data-go="#menu">Menu</button><button data-go="#hub" id="hubbtn" hidden>Study Hub</button><b id="navtitle"></b><button id="srch2">Search</button><button id="opt2" class="cog" aria-label="Options" title="Options" style="order:9"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button><button class="avbtn" style="order:10" data-prof aria-label="Profile" title="Profile"><span class="av"></span></button></nav>
 <section id="menu" hidden>
- <div class="mhero"><div class="scene" aria-hidden="true">
+ <div class="mhero"><div class="streakc" id="streakbox"></div><div class="scene" aria-hidden="true">
  <div class="moon"></div>
  <div class="cloud c1"></div><div class="cloud c2"></div>
  <svg class="land" viewBox="0 0 1440 300" preserveAspectRatio="none">
@@ -187,48 +187,6 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
  </svg>
 </div><div class="stars" id="stars" aria-hidden="true"></div><div class="corner"><button class="avbtn" data-prof aria-label="Profile" title="Profile"><span class="av"></span></button><button id="opt3" class="cog" aria-label="Options" title="Options"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button></div><div class="wrap">
   <div><h1 class="logo" id="logo">Dev Quest</h1><p>Everything you need to make your own 2D and 3D games, one level at a time.</p><button class="msearch" id="msearch"><span>Search everything…</span><kbd>/</kbd></button></div>
-  <div class="mascot" id="mascot" role="button" tabindex="0" aria-label="Sir Codelot, your quest buddy"><div class="kbub" id="kbub" aria-live="polite"></div><svg viewBox="0 -4 240 284" class="knight" aria-hidden="true">
- <ellipse cx="120" cy="268" rx="62" ry="8" fill="#000" opacity=".22"/>
- <g class="k-body">
-  <path d="M110 38 C98 4 150 -16 206 18 C214 24 210 34 200 30 C188 26 180 28 176 36 C168 24 152 22 140 38 Z" fill="#ff6b4a" stroke="#1b2a29" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M122 28 C128 10 162 2 192 16" fill="none" stroke="#ffb199" stroke-width="5" stroke-linecap="round"/>
-  <rect x="92" y="216" width="22" height="40" rx="8" fill="#9aa7b0" stroke="#1b2a29" stroke-width="5"/>
-  <rect x="126" y="216" width="22" height="40" rx="8" fill="#9aa7b0" stroke="#1b2a29" stroke-width="5"/>
-  <rect x="86" y="246" width="32" height="16" rx="7" fill="#3a4a54" stroke="#1b2a29" stroke-width="5"/>
-  <rect x="122" y="246" width="32" height="16" rx="7" fill="#3a4a54" stroke="#1b2a29" stroke-width="5"/>
-  <rect x="76" y="144" width="88" height="86" rx="30" fill="#cfd8dc" stroke="#1b2a29" stroke-width="5"/>
-  <path d="M98 150 H142 V214 Q120 226 98 214 Z" fill="#1f7a74" stroke="#1b2a29" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M120 168 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1 Z" fill="#e8b23a"/>
-  <rect x="78" y="204" width="84" height="11" rx="4" fill="#e8b23a" stroke="#1b2a29" stroke-width="4"/>
-  <g class="k-sword">
-   <g transform="rotate(18 180 170)">
-    <path d="M174 60 L180 46 L186 60 V160 H174 Z" fill="#eef3f5" stroke="#1b2a29" stroke-width="4" stroke-linejoin="round"/>
-    <line x1="180" y1="64" x2="180" y2="152" stroke="#b9c5cb" stroke-width="3"/>
-    <rect x="160" y="158" width="40" height="9" rx="4" fill="#e8b23a" stroke="#1b2a29" stroke-width="4"/>
-    <rect x="175" y="166" width="10" height="20" rx="3" fill="#7a4a2a" stroke="#1b2a29" stroke-width="3"/>
-    <circle cx="180" cy="190" r="6" fill="#e8b23a" stroke="#1b2a29" stroke-width="3"/>
-   </g>
-   <circle cx="176" cy="174" r="13" fill="#cfd8dc" stroke="#1b2a29" stroke-width="5"/>
-  </g>
-  <rect x="58" y="28" width="124" height="120" rx="58" fill="#dfe7ea" stroke="#1b2a29" stroke-width="5"/>
-  <path d="M120 31 V68" stroke="#b9c5cb" stroke-width="6" stroke-linecap="round"/>
-  <path d="M76 58 Q86 40 104 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
-  <rect x="74" y="70" width="92" height="44" rx="20" fill="#1b2a29"/>
-  <g class="k-eyes">
-   <circle cx="102" cy="92" r="12" fill="#fff"/><circle cx="138" cy="92" r="12" fill="#fff"/>
-   <circle cx="105" cy="91" r="6" fill="#1b2a29"/><circle cx="141" cy="91" r="6" fill="#1b2a29"/>
-   <circle cx="107" cy="88" r="2.2" fill="#fff"/><circle cx="143" cy="88" r="2.2" fill="#fff"/>
-  </g>
-  <ellipse cx="84" cy="124" rx="8" ry="5" fill="#ff9b85" opacity=".75"/>
-  <ellipse cx="156" cy="124" rx="8" ry="5" fill="#ff9b85" opacity=".75"/>
-  <path d="M108 124 Q120 134 132 124" fill="none" stroke="#1b2a29" stroke-width="4.5" stroke-linecap="round"/>
-  <g class="k-shield">
-   <path d="M38 150 H98 V184 C98 210 82 226 68 232 C54 226 38 210 38 184 Z" fill="#e8b23a" stroke="#1b2a29" stroke-width="5" stroke-linejoin="round"/>
-   <path d="M47 158 H89 V184 C89 203 78 215 68 220 C58 215 47 203 47 184 Z" fill="#1f7a74"/>
-   <path d="M60 178 L53 187 L60 196 M76 178 L83 187 L76 196 M71 175 L65 199" fill="none" stroke="#e8b23a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
- </g>
-</svg><small class="kname">Sir Codelot</small></div>
   <div class="mme"><div class="badge"><div><small>LEVEL</small><b id="mlv">1</b></div></div><div><div class="rank" id="mrank">Rookie</div><div class="meta" id="mxp"></div></div></div>
  </div></div>
  <div class="wrap mcont" id="mcont"></div>
@@ -252,7 +210,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
  <h4>Name your teammate sees</h4>
  <div class="tyrow"><input class="fld" id="pnick" maxlength="30" placeholder="Your name"><button class="go" id="pnsave">Save</button></div>
  <h4>Profile</h4>
- <div class="plist"><button data-pgo="#stats">My stats and badges</button><button data-pgo="#quest" id="pchg">Change my learning path</button><button id="popts">Options</button></div>
+ <div class="plist"><button data-pgo="#stats">My stats and badges</button><button data-pgo="#quest" id="pchg">Change my learning path</button><button id="popts">Options</button><button id="pcred">Sources and credits</button></div>
  <h4>Account</h4>
  <div class="plist"><button id="pswitch">Switch to another Google account</button><button id="pout" class="danger">Sign out</button></div>
  <p class="meta" style="margin:10px 0 0">Your progress is saved online to your Google account, so signing out won't lose anything.</p>
@@ -276,6 +234,8 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
   </div>
  </div>
 </section>
+<button class="credbtn" id="credbtn">📜 Sources &amp; Credits</button>
+<div class="dlg" id="cdlg"><div class="obox"><h3>Sources and credits</h3><div id="credbody"></div><div class="row"><button id="cclose">Close</button></div></div></div>
 <section id="studio" hidden>
  <div class="achead"><div class="wrap"><h1>Game Studio</h1><p>Build your real game step by step, and trade jobs with your teammate.</p><div class="stats" id="gstats"></div><nav class="actabs" id="gtabs"></nav></div></div>
  <div class="wrap acbody" id="gbody"></div>
@@ -524,7 +484,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .msearch{margin-top:16px;display:flex;gap:10px;align-items:center;justify-content:space-between;min-width:min(360px,100%);background:color-mix(in srgb,var(--hero-ink) 10%,transparent);color:var(--hero-ink);border:2px solid color-mix(in srgb,var(--hero-ink) 40%,transparent);font-weight:600}
 kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-radius:6px;padding:1px 7px;opacity:.8}
-.mcont{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-top:-26px;position:relative;z-index:2}
+.mcont{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:-26px;position:relative;z-index:2}
 @media(max-width:760px){.mcont{grid-template-columns:minmax(0,1fr)}}
 .streak,.cont{background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .cont{border-color:var(--gold)}
@@ -572,7 +532,7 @@ kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-ra
   <h3 class="h3">Worlds on your path</h3><div class="wl" id="stworlds"></div>
  </div>
 </section>
-<div class="cele" id="cele" role="dialog" aria-live="assertive"><canvas id="ccv"></canvas><div class="cbox"><div class="cknight" id="cknight"></div><h2 id="celeT"></h2><p id="celeS"></p><small>Click anywhere to keep going</small></div></div>
+<div class="cele" id="cele" role="dialog" aria-live="assertive"><canvas id="ccv"></canvas><div class="cbox"><h2 id="celeT"></h2><p id="celeS"></p><small>Click anywhere to keep going</small></div></div>
 <div class="bpop" id="bpop" role="status"><div class="bicon" id="bpi"></div><div><small>BADGE UNLOCKED</small><b id="bpn"></b><span id="bpd"></span></div></div>
 <div class="dlg" id="sdlg"><div class="wide obox"><h3>Search</h3><input class="fld" id="sq" placeholder="Search tasks, worlds, C# topics, flashcards…" autocomplete="off"><div class="sres" id="sres"></div><div class="row"><button id="sclose">Close</button></div></div></div>
 
@@ -634,6 +594,24 @@ kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-ra
 @keyframes drift{to{transform:translateX(calc(100vw + 280px))}}
 @media(max-width:760px){.mhero{padding-bottom:120px}.scene .castle{right:-24px;width:220px}.moon{left:auto;right:90px;top:66px;width:44px;height:44px}.scene .land{height:30%}}
 @media(prefers-reduced-motion:reduce){.cloud,.flag path,.s-win{animation:none}}
+</style>
+<style>
+.streakc{position:absolute;top:12px;left:clamp(16px,4vw,32px);z-index:3;width:min(290px,calc(100vw - 120px))}
+.streakc .streak{color:var(--ink);padding:10px 14px;gap:10px;border-radius:16px;box-shadow:0 6px 18px rgb(0 0 0/.25);flex-wrap:nowrap}
+.streakc .flame{font-size:32px}.streakc .streak b.big2{font-size:24px}.streakc .streak span{font-size:14px}
+.streakc .bar{margin:4px 0}.streakc .meta{font-size:12px;margin:0}.streakc .nudge{font-size:12px;margin:2px 0 0}
+.mhero{padding-top:130px}
+.credbtn{position:fixed;right:16px;bottom:16px;z-index:20;border-radius:999px;padding:10px 18px;background:var(--panel);color:var(--ink);border:2px solid var(--gold);box-shadow:0 6px 18px rgb(0 0 0/.25);font-weight:800}
+.credbtn:hover{background:color-mix(in srgb,var(--gold) 18%,var(--panel))}
+#cdlg>div{max-width:min(900px,96vw);max-height:88vh;overflow:auto}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.crow{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.crow ul{margin:6px 0 0;padding-left:18px;font-size:14px}.crow li{margin:2px 0}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.site{display:block;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.site:hover{border-color:var(--gold)}.site b{display:block}.site span{font-size:13px;color:var(--mute)}
+#cdlg h4{margin:18px 0 8px}
+@media(max-width:700px){.credbtn{padding:8px 14px;font-size:14px}}
 </style>
 <script type="module">
 {
@@ -2332,7 +2310,7 @@ document.addEventListener('click',e=>{if($('review').hidden)return;const id=e.ta
 
 // ================= MENU + VIEWS =================
 const VIEWS=['menu','questv','acad','statsv','xacad','studio','review','hub'];let VCUR=null;
-function showView(v){if(VCUR&&VCUR!==v)play('whoosh');VCUR=v;for(const id of VIEWS){const el=$(id);if(el)el.hidden=id!==v}$('topnav').hidden=v==='menu';$('navtitle').textContent={acad:'C# for Gaming',questv:'Learner Path',statsv:'My Stats',studio:'Game Studio',review:'Weekly Review',hub:'Study Hub'}[v]||'';$('hubbtn').hidden=!['acad','xacad','review','statsv'].includes(v);music(v==='menu'?'menu':'study');scrollTo(0,0)}
+function showView(v){if(VCUR&&VCUR!==v)play('whoosh');VCUR=v;for(const id of VIEWS){const el=$(id);if(el)el.hidden=id!==v}$('topnav').hidden=v==='menu';$('navtitle').textContent={acad:'C# for Gaming',questv:'Learner Path',statsv:'My Stats',studio:'Game Studio',review:'Weekly Review',hub:'Study Hub'}[v]||'';$('hubbtn').hidden=!['acad','xacad','review','statsv'].includes(v);$('credbtn').hidden=v!=='menu';music(v==='menu'?'menu':'study');scrollTo(0,0)}
 function route(){
  const h=location.hash||'#menu';
  if(h.startsWith('#world-')||h==='#quest'){showView('questv');const k=h.replace('#world-','');if(BY[k]&&cur!==BY[k])openWorld(k,false);else render()}
@@ -2582,7 +2560,6 @@ function nextBadge(){const B=BQ.shift();if(!B){bshow=false;return}bshow=true;$('
 
 // celebration overlay with pixel confetti (no voices)
 function celebrate(big,sub){
- const ck=$('cknight');ck.innerHTML='';const ks=document.querySelector('#mascot svg');if(ks)ck.appendChild(ks.cloneNode(true));
  $('celeT').textContent=big;$('celeS').textContent=sub;const o=$('cele');o.classList.add('show');
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)confetti();
  clearTimeout(o._t);o._t=setTimeout(()=>o.classList.remove('show'),3600);
@@ -2602,11 +2579,10 @@ function floatXP(n){if(!FPT||!n)return;const d=document.createElement('div');d.c
 
 // home: streak + continue card
 function renderHome(){
- try{if(!KB.busy)$('kbub').textContent=knightLine()}catch(e){}
  if(!S.badges&&P)try{checkBadges()}catch(e){}
  const st=streak(),td=todayXP(),g=goal(),n=P?nextUp():null;
- $('mcont').innerHTML=`<div class="streak ${st?'':'cold'}"><span class="flame" aria-hidden="true">🔥</span><div style="flex:1 1 160px"><b class="big2">${st}</b> <span>day streak${st?'':' (do one task to start it)'}</span><div class="bar"><i style="width:${Math.min(100,td/g*100)}%"></i></div><div class="meta">Today: ${td} / ${g} XP${td>=g?' · Goal hit!':''}</div>${st&&!td?`<p class="nudge">Do one task today to keep your ${st} day streak!</p>`:''}</div></div>
- <div class="cont"><div style="flex:1 1 240px"><small>CONTINUE WHERE YOU LEFT OFF</small><h3>${n?esc(n.w.name)+', level '+(n.l.li+1):P?'Your path is complete!':'Pick your path to start'}</h3><p class="meta" style="margin:4px 0 0">${n?esc(n.it.t):''}</p></div><button class="go" data-cont>${n?'Continue':'Open Learner Path'}</button></div>`;
+ $('streakbox').innerHTML=`<div class="streak ${st?'':'cold'}"><span class="flame" aria-hidden="true">🔥</span><div style="flex:1 1 160px"><b class="big2">${st}</b> <span>day streak${st?'':' (do one task to start it)'}</span><div class="bar"><i style="width:${Math.min(100,td/g*100)}%"></i></div><div class="meta">Today: ${td} / ${g} XP${td>=g?' · Goal hit!':''}</div>${st&&!td?`<p class="nudge">Do one task today to keep your ${st} day streak!</p>`:''}</div></div>`;
+ $('mcont').innerHTML=`<div class="cont"><div style="flex:1 1 240px"><small>CONTINUE WHERE YOU LEFT OFF</small><h3>${n?esc(n.w.name)+', level '+(n.l.li+1):P?'Your path is complete!':'Pick your path to start'}</h3><p class="meta" style="margin:4px 0 0">${n?esc(n.it.t):''}</p></div><button class="go" data-cont>${n?'Continue':'Open Learner Path'}</button></div>`;
  const b=S.badges||{};$('mst').textContent=`${BADGES.filter(B=>b[B[0]]).length}/${BADGES.length} badges · best streak ${bestStreak()} days`;
 }
 document.addEventListener('click',e=>{if(!e.target.closest('[data-cont]'))return;const n=P?nextUp():null;if(!n){go('#quest');return}go('#world-'+n.w.k);setTimeout(()=>{const el=$(`lv-${n.w.k}-${n.l.li}`);el&&el.scrollIntoView({behavior:'smooth',block:'start'})},120)});
@@ -2689,13 +2665,69 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProf()});
 $('popts').onclick=()=>{closeProf();$('opt').click()};
 $('pnsave').onclick=()=>{const v=$('pnick').value.trim().slice(0,30);S.nick=v||undefined;MYNAME=v||(GUSER?GUSER.name:'Teammate');save();try{pushTeam()}catch(e){}if(teamRef)FB.setDoc(teamRef,{name:MYNAME},{merge:true}).catch(()=>{});renderProfile();renderTeam();toast('Name saved',`Your teammate now sees you as ${MYNAME}.`,false)};
 $('pnick').onkeydown=e=>{if(e.key==='Enter')$('pnsave').click()};
-// ---------- mascot: Sir Codelot ----------
-const KB={busy:false,t:0};
-const KCHEER=['For the code!','Huzzah!','Onward, squire!','Every bug we slay makes us stronger!','One more task? I believe in you!','Bugs fear us!','A true knight finishes their game!','To the next level!'];
-function knightLine(){if(!P)return 'Hail, squire! Pick a path and we ride!';const st=streak(),td=todayXP(),g=goal(),n=nextUp();
- if(!n)return 'You finished the whole quest. Legend!';if(td>=g)return `Goal smashed! ${td} XP today. Huzzah!`;if(st&&!td)return `Our ${st} day streak needs you today! 🔥`;if(td)return `${g-td} more XP to hit today's goal!`;return "Ready for today's quest?"}
-function knightPoke(){const m=$('mascot');m.classList.remove('hop');void m.offsetWidth;m.classList.add('hop');play('whoosh');KB.busy=true;$('kbub').textContent=KCHEER[Math.floor(Math.random()*KCHEER.length)];clearTimeout(KB.t);KB.t=setTimeout(()=>{KB.busy=false;m.classList.remove('hop');$('kbub').textContent=knightLine()},3000)}
-$('mascot').onclick=knightPoke;$('mascot').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();knightPoke()}};
+// ---------- sources and credits ----------
+const CREATORS={
+ "Game Maker's Toolkit":{ids:['XtQMytORBmM','dBmIkEvEBtA']},
+ 'Code Monkey':{ids:['pReR6Z9rK-o','AmGSEH7QcDg']},
+ 'Brackeys':{ids:['aPXvoWVabPY','XOjd_qU2Ido']},
+ 'Blender Guru':{url:'https://www.youtube.com/@blenderguru',ids:['-tbSCMbJA6o','tBpnKTAc5Eo','fsLO1F5x7yM','_LeTDpNrdbg','uHCJoNEWjXo']},
+ 'CG Fast Track':{url:'https://www.youtube.com/@CGFastTrack',ids:['98qKfdJRzr0','xr1lgLAragg','M3UKL-wLYgk']},
+ 'Ryan King Art':{url:'https://www.youtube.com/@RyanKingArt',ids:['sgMfEq3pDE0','CBJp82tlR3M']},
+ 'CrossMind Studio':{ids:['At9qW8ivJ4Q','qsXlL1WXEQA']},
+ 'Polygon Runway':{url:'https://www.youtube.com/@polygonrunway',ids:['K7__BjW4UWE']},
+ 'CG Cookie':{url:'https://www.youtube.com/@cg_cookie',ids:['8qv6DbWr6zw']},
+ 'PitiIT':{url:'https://www.youtube.com/@PitiITNet',ids:['oBhCxC1hUg4']},
+ 'MortMort':{ids:['RQVAUaSUP-k']},
+ 'AdamCYounis':{ids:['59Y6OTzNrhk']},
+ 'Pixel Pete (Sad Slime Games)':{url:'https://www.youtube.com/@PeterMilko',ids:['7caBf4iwNSQ']},
+ 'Dani Krossing':{ids:['1E0w-YKQnd8']},
+ 'tekkmood':{ids:['5ivZksOX45g']},
+ 'Alan Becker':{ids:['uDqjIdI4bF4']},
+ 'Woochia':{ids:['_VvKeiwddPI']},
+ 'Ryan Leach':{ids:['ucNWbawSiZM']},
+ '8-bit Music Theory':{ids:['5IZ6ObjdkPA']},
+ 'ToffeeBun':{url:'https://www.youtube.com/@ToffeeBun',ids:['LPCBm59yFfI']},
+ 'Nich Mebane':{ids:['EJFbBq-9AuM']},
+ 'Waveform':{ids:['vGM7dFFfmJ4']},
+ 'Jan Willem Nijman (Vlambeer)':{ids:['AJdEqssNZ-U']},
+ 'grapefrukt (Juice it or lose it)':{url:'https://www.youtube.com/@grapefrukt',ids:['Fy0aCDmgnxg']},
+ 'GDC':{url:'https://www.youtube.com/@GDCFestivalofGaming',ids:['pmSAG51BybY','oXZTz3oR30A']},
+ 'Timothy Cain':{ids:['joN36JIsz8o','aDE69s3pp7M','8QmRDRbcLkg']},
+ 'Tim Ruswick':{ids:['kEgjLUTEiMc']},
+ 'Overload':{ids:['yZZ_0h1J0Sc']},
+ 'Mode 7':{ids:['h69s5xpZk3M']},
+ 'Gamer2Maker Nation':{ids:['Of5WsUd87wI']},
+ 'Jonas Tyroller':{ids:['vx4PATD81cQ']},
+ 'Indie Game Clinic':{ids:['zXNRJuc48Ek']},
+ 'Los Muertos Games':{ids:['uUoOIHMw5zw']},
+ 'Think Story':{ids:['Zci-54NbeMo']},
+ 'Alex Renard':{ids:['FY7JSgmGGeY']},
+ 'Final Parsec':{ids:['trOLfL1Z2v0']},
+ 'Shaped by Rain Studios':{ids:['KSRpcftVyKg']}
+};
+const SITES=[
+ ['Tools used in the lessons',[['Unity','https://unity.com','Game engine'],['Visual Studio','https://visualstudio.microsoft.com','Code editor for C#'],['GitHub Desktop','https://desktop.github.com','Saving and backing up your projects'],['Blender','https://www.blender.org','Free 3D modeling and animation'],['Mixamo','https://www.mixamo.com','Free character animations'],['Aseprite','https://www.aseprite.org','Pixel art and animation'],['LibreSprite','https://libresprite.github.io','Free pixel art program'],['Krita','https://krita.org','Free painting and drawing'],['Lospec','https://lospec.com','Pixel art palettes and tutorials'],['Audacity','https://www.audacityteam.org','Free audio editing'],['REAPER','https://www.reaper.fm','Music and sound editing'],['jsfxr','https://sfxr.me','Quick retro sound effects'],['Freesound','https://freesound.org','Free sound library'],['Ink by inkle','https://www.inklestudios.com/ink/','Branching dialogue writing'],['World Anvil','https://www.worldanvil.com','Worldbuilding notes'],['PureRef','https://www.pureref.com','Reference and mood boards'],['Pinterest','https://www.pinterest.com','Mood board pictures'],['Trello','https://trello.com','Task boards']]],
+ ['Where to share your games',[['itch.io','https://itch.io','Upload and share indie games'],['Steamworks','https://partner.steamgames.com','Releasing on Steam']]],
+ ['What this app is made with',[['ElevenLabs','https://elevenlabs.io','Sound effects and music'],['Lexend font (Google Fonts)','https://fonts.google.com/specimen/Lexend','The easy-to-read font'],['Firebase','https://firebase.google.com','Sign in and saving progress'],['GitHub Pages','https://pages.github.com','Hosting the app'],['YouTube','https://www.youtube.com','All the lesson videos']]]
+];
+function allVideos(){const m={};const PFX=['Code Monkey Unity course','Code Monkey',"Game Maker's Toolkit",'Brackeys','Blender Guru','Ryan King Art','CrossMind Studio','Dani Krossing','AdamCYounis','MortMort','Alan Becker','Woochia','Ryan Leach','8-bit Music Theory','Nich Mebane','Waveform','Jan Willem Nijman','Timothy Cain (Fallout)','Tim Cain (co-creator of Fallout)','Timothy Cain','Tim Ruswick','Overload','Mode 7','Gamer2Maker','Jonas Tyroller','Indie Game Clinic','Los Muertos Games','Think Story','Alex Renard','GDC','Final Parsec','PitiIT','tekkmood'];
+ const clean=t=>{t=String(t);if(t.startsWith('Code Monkey Unity course:'))return 'Unity course: '+t.slice(25).trim();for(const p of PFX)if(t.startsWith(p+':'))return t.slice(p.length+1).trim();return t};
+ const add=(t,id)=>{if(id&&!m[id])m[id]=clean(t)};
+ for(const L of Object.values(WATCH))for(const v of L)add(v[0],v[1]);
+ for(const t of CS)for(const v of t.videos)add(v[0],v[1]);
+ for(const k of XA_IDS)for(const t of ACADS[k].topics)for(const v of t.videos)add(v[0],v[1]);
+ return m}
+function renderCredits(){const V=allVideos(),used=new Set();
+ const cr=Object.entries(CREATORS).map(([n,c])=>{const vids=c.ids.filter(id=>V[id]);vids.forEach(id=>used.add(id));if(!vids.length)return'';
+  return `<div class="crow"><b>${c.url?`<a href="${c.url}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)}</b><ul>${vids.map(id=>`<li><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${esc(V[id])}</a></li>`).join('')}</ul></div>`}).join('');
+ const left=Object.keys(V).filter(id=>!used.has(id));
+ $('credbody').innerHTML=`<p class="meta" style="margin-top:0">Dev Quest is built on the work of these creators. Every video plays from their own YouTube channel. If one helps you, give it a like and subscribe to support them.</p>
+ <h4>YouTube creators (${Object.values(CREATORS).filter(c=>c.ids.some(id=>V[id])).length})</h4><div class="cgrid">${cr}${left.length?`<div class="crow"><b>More videos</b><ul>${left.map(id=>`<li><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${esc(V[id])}</a></li>`).join('')}</ul></div>`:''}</div>
+ ${SITES.map(([h,L])=>`<h4>${esc(h)}</h4><div class="sgrid">${L.map(([n,u,d])=>`<a class="site" href="${u}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(d)}</span></a>`).join('')}</div>`).join('')}
+ <p class="meta">Team-added videos on the Learner Path belong to their own creators too.</p>`}
+function openCredits(){renderCredits();$('cdlg').classList.add('show')}
+$('credbtn').onclick=openCredits;$('pcred').onclick=()=>{closeProf();openCredits()};$('cclose').onclick=()=>$('cdlg').classList.remove('show');
+
 renderProfile();
 setPath();
 $('opt3').onclick=()=>$('opt').click();$('opt2').onclick=()=>$('opt').click();
