@@ -1250,7 +1250,7 @@ const VEND={'_VvKeiwddPI':{867:1165,1165:1445,1843:2222,2494:2869},'uDqjIdI4bF4'
 function vEnd(id,st){const e=VEND[id]&&VEND[id][st];if(e)return e;const c=VCH[id];if(c){const i=c.indexOf(st);if(i>=0&&i<c.length-1)return c[i+1]}return 0}
 function vLabel(id,st,en,res){en=en||vEnd(id,st);const mins=en?Math.max(1,Math.round((en-st)/60)):0;
  if(res)return ` <small>(you stopped at ${fmtT(res)}${en?`, this part ends at ${fmtT(en)}`:''})</small>`;
- if(en)return ` <small>(${st?fmtT(st):'start'} to ${fmtT(en)}, about ${mins} min. It stops by itself)</small>`;
+ if(en)return ` <small>(${st?fmtT(st):'start'} to ${fmtT(en)}, about ${mins} min)</small>`;
  return st?` <small>(starts at ${fmtT(st)}, watch to the end)</small>`:'';}
 const CM_CS='pReR6Z9rK-o',GMTK_U='XtQMytORBmM',CM_U='AmGSEH7QcDg';
 const WATCH={
@@ -1653,7 +1653,7 @@ async function openVideo(id,st,title,task,en){
  const url='https://www.youtube.com/watch?v='+id;
  en=en||vEnd(id,st);let from=resumeAt(id,st)||st;if(en&&from>=en-5)from=st;
  if(OPT.video==='youtube'){window.open(url+(from?'&t='+from+'s':''),'_blank','noopener');return}
- cur_v={id,st,task,en};$('pt').textContent=title;$('prange').textContent=en?`This part: ${st?fmtT(st):'0:00'} to ${fmtT(en)} (about ${Math.max(1,Math.round((en-st)/60))} min). The video stops by itself when this part is done.`:(st?`Starts at ${fmtT(st)}. Watch to the end of the video.`:'Watch the whole video.');$('pyt').href=url+(from?'&t='+from+'s':'');
+ cur_v={id,st,task,en};$('pt').textContent=title;$('prange').textContent=en?`This part: ${st?fmtT(st):'0:00'} to ${fmtT(en)} (about ${Math.max(1,Math.round((en-st)/60))} min).`:(st?`Starts at ${fmtT(st)}. Watch to the end of the video.`:'Watch the whole video.');$('pyt').href=url+(from?'&t='+from+'s':'');
  $('pyt').onclick=()=>{rememberSpot(true)};
  $('pdlg').classList.add('show');
  const ok=await loadYT();
