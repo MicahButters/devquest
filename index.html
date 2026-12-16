@@ -76,6 +76,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .mt{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:3px solid var(--line);border-top:10px solid var(--c);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;min-height:170px;transition:transform .15s}
 .mt:hover,.mt:focus-visible{transform:translateY(-3px);border-color:var(--ink);border-top-color:var(--c);outline:none}
 .mt h2{font-size:30px}.mt p{margin:0}.mt .meta{margin-top:auto}
+.doors{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mt.door{min-height:250px;padding:24px}
+.mt.door h2{font-size:clamp(30px,3.4vw,40px)}
+.dico{font-size:48px;line-height:1}
+.hubtiles{padding:8px 0 24px}
 .mt.big{grid-column:1/-1;min-height:200px;background:color-mix(in srgb,var(--gold) 14%,var(--panel))}
 .mt.big h2{font-size:clamp(34px,5vw,48px)}
 .mt.soon{cursor:default;opacity:.6}.mt.soon:hover{transform:none;border-color:var(--line)}
@@ -136,7 +141,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 .cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .cheat>div{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px}
 </style>
-<nav class="topnav" id="topnav" hidden><button data-go="#menu">Menu</button><b id="navtitle"></b><button id="srch2">Search</button><button id="opt2" class="cog" aria-label="Options" title="Options" style="order:9"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button><button class="avbtn" style="order:10" data-prof aria-label="Profile" title="Profile"><span class="av"></span></button></nav>
+<nav class="topnav" id="topnav" hidden><button data-go="#menu">Menu</button><button data-go="#hub" id="hubbtn" hidden>Study Hub</button><b id="navtitle"></b><button id="srch2">Search</button><button id="opt2" class="cog" aria-label="Options" title="Options" style="order:9"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button><button class="avbtn" style="order:10" data-prof aria-label="Profile" title="Profile"><span class="av"></span></button></nav>
 <section id="menu" hidden>
  <div class="mhero"><div class="scene" aria-hidden="true">
  <div class="moon"></div>
@@ -227,17 +232,10 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
   <div class="mme"><div class="badge"><div><small>LEVEL</small><b id="mlv">1</b></div></div><div><div class="rank" id="mrank">Rookie</div><div class="meta" id="mxp"></div></div></div>
  </div></div>
  <div class="wrap mcont" id="mcont"></div>
- <div class="wrap mtiles">
-  <button class="mt big" style="--c:var(--gold)" data-go="#quest"><h2>Enter Learner Space</h2><p>Your quest: worlds, levels, videos, team board.</p><span class="meta" id="mquest"></span></button>
-  <button class="mt" style="--c:#2a9d8f" data-go="#cs-lessons"><h2>C# for Gaming</h2><p>Lessons, examples, flashcards, quizzes, memory game, challenges and projects.</p><span class="meta" id="mcs"></span></button>
-  <button class="mt" style="--c:#ff6b4a" data-go="#ac-blender-lessons"><h2>Blender Academy</h2><p>3D modeling, UVs, texturing, animation and getting models into Unity.</p><span class="meta" id="mx-blender"></span></button>
-  <button class="mt" style="--c:#e8b23a" data-go="#ac-pixel-lessons"><h2>Pixel Art Academy</h2><p>Aseprite, sprites, animation, tiles and crisp pixels in Unity.</p><span class="meta" id="mx-pixel"></span></button>
-  <button class="mt" style="--c:#8e6bd8" data-go="#ac-music-lessons"><h2>Game Music Academy</h2><p>Theory, chords, melodies, themes, loops and sound effects.</p><span class="meta" id="mx-music"></span></button>
-  <button class="mt" style="--c:#3d7bd9" data-go="#ac-design-lessons"><h2>Game Design Academy</h2><p>Core loops, game feel, level design, scope and tuning.</p><span class="meta" id="mx-design"></span></button>
-  <button class="mt" style="--c:#c0577e" data-go="#ac-story-lessons"><h2>Story Academy</h2><p>Story structure, characters, worldbuilding, dialogue and branching choices.</p><span class="meta" id="mx-story"></span></button>
-  <button class="mt" style="--c:#ff6b4a" data-go="#studio-game"><h2>Game Studio</h2><p>Build your real game step by step, and trade jobs with your teammate.</p><span class="meta" id="mgame"></span></button>
-  <button class="mt" style="--c:#2ec4b6" data-go="#review"><h2>Weekly Review</h2><p>10 mixed questions so you never forget what you learned.</p><span class="meta" id="mrev"></span></button>
-  <button class="mt" style="--c:#5fd49a" data-go="#stats"><h2>My Stats</h2><p>Badges, streaks, your XP chart and world progress.</p><span class="meta" id="mst"></span></button>
+ <div class="wrap mtiles doors">
+  <button class="mt door" style="--c:var(--gold)" data-go="#quest"><span class="dico" aria-hidden="true">🗺️</span><h2>Learner Path</h2><p>Your quest: worlds, levels, videos and the team board, in the best order.</p><span class="meta" id="mquest"></span></button>
+  <button class="mt door" style="--c:#2a9d8f" data-go="#hub"><span class="dico" aria-hidden="true">📚</span><h2>Study Hub</h2><p>C# for Gaming, all the academies, the weekly review and your stats.</p><span class="meta" id="mhub"></span></button>
+  <button class="mt door" style="--c:#ff6b4a" data-go="#studio-game"><span class="dico" aria-hidden="true">🏰</span><h2>Game Studio</h2><p>Build your real game step by step, and trade jobs with your teammate.</p><span class="meta" id="mgame"></span></button>
  </div>
 </section>
 <section id="acad" hidden>
@@ -259,6 +257,25 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
  <div class="plist"><button id="pswitch">Switch to another Google account</button><button id="pout" class="danger">Sign out</button></div>
  <p class="meta" style="margin:10px 0 0">Your progress is saved online to your Google account, so signing out won't lose anything.</p>
 </div>
+<section id="hub" hidden>
+ <div class="achead"><div class="wrap"><h1>Study Hub</h1><p>Every academy and practice tool in one place. Pick what you want to study.</p><div class="stats" id="hubstats"></div></div></div>
+ <div class="wrap acbody">
+  <h3 class="h3">Academies</h3>
+  <div class="mtiles hubtiles">
+  <button class="mt" style="--c:#2a9d8f" data-go="#cs-lessons"><h2>C# for Gaming</h2><p>Lessons, examples, flashcards, quizzes, memory game, challenges and projects.</p><span class="meta" id="mcs"></span></button>
+  <button class="mt" style="--c:#ff6b4a" data-go="#ac-blender-lessons"><h2>Blender Academy</h2><p>3D modeling, UVs, texturing, animation and getting models into Unity.</p><span class="meta" id="mx-blender"></span></button>
+  <button class="mt" style="--c:#e8b23a" data-go="#ac-pixel-lessons"><h2>Pixel Art Academy</h2><p>Aseprite, sprites, animation, tiles and crisp pixels in Unity.</p><span class="meta" id="mx-pixel"></span></button>
+  <button class="mt" style="--c:#8e6bd8" data-go="#ac-music-lessons"><h2>Game Music Academy</h2><p>Theory, chords, melodies, themes, loops and sound effects.</p><span class="meta" id="mx-music"></span></button>
+  <button class="mt" style="--c:#3d7bd9" data-go="#ac-design-lessons"><h2>Game Design Academy</h2><p>Core loops, game feel, level design, scope and tuning.</p><span class="meta" id="mx-design"></span></button>
+  <button class="mt" style="--c:#c0577e" data-go="#ac-story-lessons"><h2>Story Academy</h2><p>Story structure, characters, worldbuilding, dialogue and branching choices.</p><span class="meta" id="mx-story"></span></button>
+  </div>
+  <h3 class="h3">Practice and progress</h3>
+  <div class="mtiles hubtiles">
+  <button class="mt" style="--c:#2ec4b6" data-go="#review"><h2>Weekly Review</h2><p>10 mixed questions so you never forget what you learned.</p><span class="meta" id="mrev"></span></button>
+  <button class="mt" style="--c:#5fd49a" data-go="#stats"><h2>My Stats</h2><p>Badges, streaks, your XP chart and world progress.</p><span class="meta" id="mst"></span></button>
+  </div>
+ </div>
+</section>
 <section id="studio" hidden>
  <div class="achead"><div class="wrap"><h1>Game Studio</h1><p>Build your real game step by step, and trade jobs with your teammate.</p><div class="stats" id="gstats"></div><nav class="actabs" id="gtabs"></nav></div></div>
  <div class="wrap acbody" id="gbody"></div>
@@ -2314,8 +2331,8 @@ document.addEventListener('click',e=>{if($('review').hidden)return;const id=e.ta
  else if(id==='rnext'){RV.i++;RV.ans=null;if(RV.i>=RV.qs.length){const pct=Math.round(RV.score/RV.qs.length*100),r=A().review,w=weekId(),was=r[w]||0;r[w]=Math.max(was,pct);if(pct>=70&&was<70){acadChange('Weekly review passed! +30 XP',`${pct}%`,'world')}else save()}renderReview()}});
 
 // ================= MENU + VIEWS =================
-const VIEWS=['menu','questv','acad','statsv','xacad','studio','review'];let VCUR=null;
-function showView(v){if(VCUR&&VCUR!==v)play('whoosh');VCUR=v;for(const id of VIEWS){const el=$(id);if(el)el.hidden=id!==v}$('topnav').hidden=v==='menu';$('navtitle').textContent={acad:'C# for Gaming',questv:'Learner Space',statsv:'My Stats',studio:'Game Studio',review:'Weekly Review'}[v]||'';music(v==='menu'?'menu':'study');scrollTo(0,0)}
+const VIEWS=['menu','questv','acad','statsv','xacad','studio','review','hub'];let VCUR=null;
+function showView(v){if(VCUR&&VCUR!==v)play('whoosh');VCUR=v;for(const id of VIEWS){const el=$(id);if(el)el.hidden=id!==v}$('topnav').hidden=v==='menu';$('navtitle').textContent={acad:'C# for Gaming',questv:'Learner Path',statsv:'My Stats',studio:'Game Studio',review:'Weekly Review',hub:'Study Hub'}[v]||'';$('hubbtn').hidden=!['acad','xacad','review','statsv'].includes(v);music(v==='menu'?'menu':'study');scrollTo(0,0)}
 function route(){
  const h=location.hash||'#menu';
  if(h.startsWith('#world-')||h==='#quest'){showView('questv');const k=h.replace('#world-','');if(BY[k]&&cur!==BY[k])openWorld(k,false);else render()}
@@ -2323,6 +2340,7 @@ function route(){
  else if(h==='#stats'){showView('statsv');renderStats()}
  else if(h.startsWith('#studio')){GTAB=h==='#studio-jobs'?'jobs':'game';showView('studio');renderStudio()}
  else if(h==='#review'){showView('review');renderReview()}
+ else if(h==='#hub'){showView('hub');renderMenu()}
  else if(h.startsWith('#ac-')){const m=h.match(/^#ac-([a-z]+)-?([a-z]*)/)||[],k=m[1],tab=m[2];if(!ACADS[k]){go('#menu');return}if(XA.aid!==k){XA.aid=k;XA.topic='all';XA.card.deck=[];XA.quiz=null;XA.mem=null;XA.gq=''}XA.tab=XTABS.some(t=>t[0]===tab)?tab:'lessons';showView('xacad');$('navtitle').textContent=ACADS[k].name;renderX()}
  else{showView('menu');renderMenu()}
 }
@@ -2334,6 +2352,7 @@ function renderMenu(){
  const s=acadStats();$('mcs').textContent=`${s.seen}/${CS.length} lessons · ${s.passed}/${CS.length} quizzes passed · ${s.known} cards known · ${dueCount()} cards due today`;
  renderHome();
  try{const g=G(),J=allJobs(),forMe=J.filter(j=>j.st==='open'&&j.by!==ME).length,check=J.filter(j=>j.st==='done'&&j.by===ME).length;$('mgame').textContent=`${g.name||'My Game'}: ${gameDone()}/${g.ms.length} milestones`+(forMe?` · ${forMe} job${forMe>1?'s':''} for you`:'')+(check?` · ${check} to check`:'');const b=A().review[weekId()]||0;$('mrev').textContent=b>=70?`Passed this week (${b}%)`:b?`Best this week: ${b}% (need 70%)`:'Not done this week yet'}catch(e){}
+ try{const due=dueCount()+XA_IDS.reduce((a,k)=>a+xDue(k).length,0),rv=A().review[weekId()]||0,lessons=acadStats().seen+XA_IDS.reduce((a,k)=>a+xStats(k).seen,0),total=CS.length+XA_IDS.reduce((a,k)=>a+ACADS[k].topics.length,0);$('mhub').textContent=`${lessons}/${total} lessons · ${due} cards due · weekly review ${rv>=70?'passed':'not done yet'}`;$('hubstats').innerHTML=[[lessons,total,'lessons done'],[due,'','cards due today'],[rv?rv+'%':'-','','review this week'],[streak(),'','day streak']].map(([a,b,l])=>`<div class="stat"><b>${a}${b!==''?`<small>/${b}</small>`:''}</b><span>${l}</span></div>`).join('')}catch(e){}
  for(const k of XA_IDS){const x=xStats(k),n=ACADS[k].topics.length;$('mx-'+k).textContent=`${x.seen}/${n} lessons · ${x.passed}/${n} quizzes passed · ${xDue(k).length} cards due`}
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.dataset.go)}});
@@ -2587,7 +2606,7 @@ function renderHome(){
  if(!S.badges&&P)try{checkBadges()}catch(e){}
  const st=streak(),td=todayXP(),g=goal(),n=P?nextUp():null;
  $('mcont').innerHTML=`<div class="streak ${st?'':'cold'}"><span class="flame" aria-hidden="true">🔥</span><div style="flex:1 1 160px"><b class="big2">${st}</b> <span>day streak${st?'':' (do one task to start it)'}</span><div class="bar"><i style="width:${Math.min(100,td/g*100)}%"></i></div><div class="meta">Today: ${td} / ${g} XP${td>=g?' · Goal hit!':''}</div>${st&&!td?`<p class="nudge">Do one task today to keep your ${st} day streak!</p>`:''}</div></div>
- <div class="cont"><div style="flex:1 1 240px"><small>CONTINUE WHERE YOU LEFT OFF</small><h3>${n?esc(n.w.name)+', level '+(n.l.li+1):P?'Your path is complete!':'Pick your path to start'}</h3><p class="meta" style="margin:4px 0 0">${n?esc(n.it.t):''}</p></div><button class="go" data-cont>${n?'Continue':'Open Learner Space'}</button></div>`;
+ <div class="cont"><div style="flex:1 1 240px"><small>CONTINUE WHERE YOU LEFT OFF</small><h3>${n?esc(n.w.name)+', level '+(n.l.li+1):P?'Your path is complete!':'Pick your path to start'}</h3><p class="meta" style="margin:4px 0 0">${n?esc(n.it.t):''}</p></div><button class="go" data-cont>${n?'Continue':'Open Learner Path'}</button></div>`;
  const b=S.badges||{};$('mst').textContent=`${BADGES.filter(B=>b[B[0]]).length}/${BADGES.length} badges · best streak ${bestStreak()} days`;
 }
 document.addEventListener('click',e=>{if(!e.target.closest('[data-cont]'))return;const n=P?nextUp():null;if(!n){go('#quest');return}go('#world-'+n.w.k);setTimeout(()=>{const el=$(`lv-${n.w.k}-${n.l.li}`);el&&el.scrollIntoView({behavior:'smooth',block:'start'})},120)});
@@ -2601,7 +2620,7 @@ function renderStats(){
  $('stchart').innerHTML=ks.map((k,i)=>`<div class="${i===13?'today':''}" style="height:${vals[i]/mx*100}%" title="${k}: ${vals[i]} XP">${vals[i]?`<em>${vals[i]}</em>`:''}<span>${i===13?'Today':new Date(k+'T12:00:00').toLocaleDateString(undefined,{weekday:'short'})}</span></div>`).join('');
  $('sthb').textContent=`Badges (${got} of ${BADGES.length})`;
  $('stbadges').innerHTML=BADGES.map(B=>`<div class="bdg ${b[B[0]]?'got':''}"><div class="bicon">${B[3]}</div><div><b>${esc(B[1])}</b><span>${esc(B[2])}</span></div></div>`).join('');
- $('stworlds').innerHTML=P?PW.map(w=>{const[d,t]=wCount(w);return`<div style="--c:${w.c}"><span>${esc(w.name)}</span><div class="bar"><i style="width:${d/t*100}%"></i></div><span class="meta" style="margin:0">${d}/${t}</span></div>`}).join(''):'<p>Pick a path in Learner Space first.</p>';
+ $('stworlds').innerHTML=P?PW.map(w=>{const[d,t]=wCount(w);return`<div style="--c:${w.c}"><span>${esc(w.name)}</span><div class="bar"><i style="width:${d/t*100}%"></i></div><span class="meta" style="margin:0">${d}/${t}</span></div>`}).join(''):'<p>Pick a path in Learner Path first.</p>';
 }
 
 // search
