@@ -1,5 +1,5 @@
 // Keeps Dev Quest opening even with no internet. Always tries for the newest version first.
-const CACHE='devquest-v19';
+const CACHE='devquest-v20';
 const FILES=['./','index.html','firebase-config.js','manifest.webmanifest','knight-192.png','knight-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))));self.clients.claim()});

@@ -1169,7 +1169,7 @@ function push(){if(!ready||!ref||!dirty)return;if(busy){st=setTimeout(push,500);
   const denied=e=>{if(e&&e.code==='permission-denied')gate(`${user.email} isn't on the team list. Ask the owner to add it in the Firebase rules.`,false);else status('Saved on this device for now')};
   unsub.push(FS.onSnapshot(FS.collection(db,'team'),q=>{const t={};q.forEach(d=>{t[d.id]=d.data()});TEAM=t;renderTeam();if(!document.activeElement.matches('textarea,input'))keepY(()=>renderWorld())},denied));
   unsub.push(FS.onSnapshot(FS.collection(db,'board'),onBoard,onBoardErr));
-  unsub.push(FS.onSnapshot(FS.query(FS.collection(db,'chat'),FS.orderBy('at','desc'),FS.limit(150)),onChat,onChatErr));
+  try{unsub.push(FS.onSnapshot(FS.query(FS.collection(db,'chat'),FS.orderBy('at','desc'),FS.limit(150)),onChat,onChatErr))}catch(e){onChatErr(e)}
   unsub.push(FS.onSnapshot(ref,s=>{
    if(!ready){ready=true;
     if(s.exists()){const loc=S;S=norm(s.data());if(S.nick)MYNAME=S.nick;renderProfile();if(dirty){Object.assign(S.done,loc.done);if(loc.path)S.path=loc.path;push()}else pushTeam()}
