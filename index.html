@@ -237,7 +237,9 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
   </div>
  </div>
 </section>
-<button class="credbtn" id="credbtn">📜 Sources &amp; Credits</button>
+<div class="menufoot" id="menufoot"><div class="cornerl" id="cornerl"><a class="logobtn dc" id="dcbtn" href="https://discord.gg/Th96PqGZ3" target="_blank" rel="noopener" title="Open the dev team Discord" aria-label="Open the dev team Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a><button class="logobtn" data-drive title="Open Google Drive to share big files" aria-label="Open Google Drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0f9d58" d="M8 2.5 12 9.4 4.4 22.5 0.5 15.8z"/><path fill="#f4b400" d="M8 2.5h8l7.5 13.3h-8z"/><path fill="#4285f4" d="M4.4 22.5 8.3 15.8h15.2l-3.9 6.7z"/></svg></button></div>
+<div class="madeby" id="madeby">Made by<b>NeverEnd Studios</b></div>
+<button class="credbtn" id="credbtn">📜 <span class="crl">Sources &amp; </span>Credits</button></div>
 <div class="dlg" id="cdlg"><div class="obox"><h3>Sources and credits</h3><div id="credbody"></div><div class="row"><button id="cclose">Close</button></div></div></div>
 <div class="dlg" id="npdlg"><div class="npbox">
  <div class="nphead"><div style="flex:1;min-width:0"><p class="meta" id="npsrc" style="margin:0"></p><b id="npprompt"></b></div><span class="meta" id="npsaved"></span></div>
@@ -738,6 +740,21 @@ kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-ra
 .tqlist{display:grid;gap:6px}.tqrow{display:flex;gap:10px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 12px;opacity:.7}
 .tqrow.got{opacity:1;border-color:var(--done)}.tqrow.next{opacity:1;border-color:var(--gold)}.tqrow>div{flex:1;min-width:0}.tqrow b{display:block}.tqrow .meta{margin:0;font-size:13px}.tqst{font-weight:800;font-size:13px;white-space:nowrap}
 #sw button.locked{opacity:.55;cursor:not-allowed}
+</style>
+<style>
+.menufoot{position:fixed;left:0;right:0;bottom:0;z-index:20;height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:0 16px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(6px);border-top:2px solid var(--gold);box-shadow:0 -6px 18px rgb(0 0 0/.12)}
+.menufoot[hidden]{display:none}.menufoot .credbtn{position:static;justify-self:end;box-shadow:none}
+.cornerl{display:flex;gap:10px}
+.logobtn{width:52px;height:52px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--panel);border:2px solid var(--gold);box-shadow:0 6px 18px rgb(0 0 0/.25)}
+.logobtn svg{width:28px;height:28px}.logobtn.dc{background:#5865f2;border-color:#5865f2;color:#fff}
+.logobtn:hover{transform:translateY(-2px)}
+.madeby{text-align:center;font-size:12px;color:var(--mute);line-height:1.2}
+.madeby b{display:block;font:700 16px var(--hfont);color:var(--ink);letter-spacing:.04em}
+body.onmenu{padding-bottom:96px}
+@media(min-width:761px){.trbar{height:min(430px,max(160px,calc(100vh - 420px)))}}
+.chatbox .drvbtn{display:inline-flex;align-items:center;gap:6px}.chatbox .drvbtn svg{width:20px;height:20px}
+.chatnote{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.chatnote .meta{margin:0}
+@media(max-width:700px){.menufoot{height:64px;padding:0 10px;gap:6px}.logobtn{width:42px;height:42px}.logobtn svg{width:22px;height:22px}.madeby b{font-size:14px}.crl{display:none}.cornerl{gap:6px}body.onmenu{padding-bottom:84px}}
 </style>
 <script type="module">
 {
@@ -2443,7 +2460,7 @@ document.addEventListener('click',e=>{if($('review').hidden)return;const id=e.ta
 
 // ================= MENU + VIEWS =================
 const VIEWS=['menu','questv','acad','statsv','xacad','studio','review','hub','notes'];let VCUR=null;
-function showView(v){if(VCUR&&VCUR!==v)play('whoosh');VCUR=v;for(const id of VIEWS){const el=$(id);if(el)el.hidden=id!==v}$('topnav').hidden=v==='menu';$('navtitle').textContent={acad:'C# for Gaming',questv:'Learner Path',statsv:'My Stats',studio:'Game Studio',review:'Weekly Review',hub:'Study Hub',notes:'My Notes'}[v]||'';$('hubbtn').hidden=!['acad','xacad','review','statsv','notes'].includes(v);$('credbtn').hidden=v!=='menu';music(v==='menu'?'menu':'study');scrollTo(0,0)}
+function showView(v){if(VCUR&&VCUR!==v)play('whoosh');VCUR=v;for(const id of VIEWS){const el=$(id);if(el)el.hidden=id!==v}$('topnav').hidden=v==='menu';$('navtitle').textContent={acad:'C# for Gaming',questv:'Learner Path',statsv:'My Stats',studio:'Game Studio',review:'Weekly Review',hub:'Study Hub',notes:'My Notes'}[v]||'';$('hubbtn').hidden=!['acad','xacad','review','statsv','notes'].includes(v);$('credbtn').hidden=v!=='menu';$('menufoot').hidden=v!=='menu';document.body.classList.toggle('onmenu',v==='menu');music(v==='menu'?'menu':'study');scrollTo(0,0)}
 function route(){
  const h=location.hash||'#menu';
  if(h.startsWith('#world-')||h==='#quest'){showView('questv');const k=h.replace('#world-','');if(BY[k]&&cur!==BY[k])openWorld(k,false);else render()}
@@ -3059,9 +3076,9 @@ function chatTab(){
  if(CHATERR==='permission-denied')return `<div class="setupbox"><h3>One-time setup: turn on team chat</h3><p>The chat needs one more small change to your Firebase rules, like the Team Board did.</p><ol><li>Go to <b>console.firebase.google.com</b>, open Dev Quest, click <b>Firestore Database</b>, then <b>Rules</b>.</li><li>Paste this just above the last two <code>}</code> brackets:</li></ol><pre class="code"><code>${esc(CHAT_RULES)}</code></pre><button class="mini" id="cpchat">Copy this</button><ol start="3"><li>Click <b>Publish</b>, then press <b>Ctrl + Shift + R</b> here.</li></ol></div>`;
  return `<div class="chatwrap"><div class="chatlist" id="chatlist">${CHATOK?'':'<p class="meta">Loading messages…</p>'}</div>
  <div class="chatpend" id="chatpend" hidden></div>
- <div class="chatbox" id="chatbox"><button class="mini" id="chatatt" title="Attach a picture or file">📎</button><input type="file" id="chatfile" hidden>
+ <div class="chatbox" id="chatbox"><button class="mini" id="chatatt" title="Attach a picture or file">📎</button><button class="mini drvbtn" data-drive title="Big file? Open Google Drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0f9d58" d="M8 2.5 12 9.4 4.4 22.5 0.5 15.8z"/><path fill="#f4b400" d="M8 2.5h8l7.5 13.3h-8z"/><path fill="#4285f4" d="M4.4 22.5 8.3 15.8h15.2l-3.9 6.7z"/></svg></button><input type="file" id="chatfile" hidden>
  <textarea class="fld" id="chatin" rows="1" maxlength="2000" placeholder="Message your team… (Enter to send, Shift+Enter for a new line, paste or drop pictures)"></textarea><button class="go" id="chatsend">Send</button></div>
- <p class="meta">Pictures and files up to 700 KB upload straight into the chat. For bigger files, paste a Google Drive or Discord link.</p></div>`}
+ <div class="chatnote"><p class="meta">Files up to 700 KB go straight in with 📎. <b>Bigger file?</b> Press the Drive button, upload it, click <b>Share</b> then <b>Copy link</b>, and paste the link here.</p><button class="mini" data-setdrive>${driveURL()?'Change team Drive folder':'Set a team Drive folder'}</button></div></div>`}
 function renderChatList(){const el=$('chatlist');if(!el)return;const atBottom=el.scrollHeight-el.scrollTop-el.clientHeight<80;let day='';
  el.innerHTML=CHAT.length?CHAT.map(m=>{const d=new Date(m.at).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});const sep=d!==day?`<div class="cday">${esc(d)}</div>`:'';day=d;const mine=m.by===ME;
   const att=m.att?(m.att.kind==='image'?`<button class="cimg" data-cimg="${esc(m.att.id)}" title="Open full size"><img src="${esc(m.att.thumb||'')}" alt="${esc(m.att.name||'picture')}"></button>`:`<div class="cfile"><span>📄 ${esc(m.att.name)}</span><span class="meta">${fmtSize(m.att.size||0)}</span><button class="mini" data-cdl="${esc(m.att.id)}">Download</button></div>`):'';
@@ -3211,6 +3228,12 @@ Object.assign(THEMES,{
  dragon:{name:'Dragon Fire',s:'dark',team:5000,v:['#1f0f10','#2b1516','#fbe9e4','#c9a19b','#4a2224','#ffb02e','#ff4d2e','#ff8a70','#6fd39a','#140909','#fbe9e4']},
  royal:{name:'Royal Castle',s:'dark',team:12000,v:['#1d1530','#271d40','#f1ebff','#b9aedb','#3d2f66','#f2c14e','#b46cff','#d3a6ff','#6fe0b0','#130d22','#f1ebff']},
  starlight:{name:'Starlight',s:'dark',team:18000,v:['#0d1630','#142046','#eaf2ff','#a3b5dd','#24345f','#ffd86b','#5ec8ff','#9fdcff','#7ee0a8','#080e22','#eaf2ff']}});
+
+// ---------- Google Drive: team shared folder for big files ----------
+function driveURL(){const mine=TEAM[ME]&&TEAM[ME].drive;if(mine)return mine;for(const id of Object.keys(TEAM)){if(TEAM[id].drive)return TEAM[id].drive}return ''}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-drive]')){window.open(driveURL()||'https://drive.google.com/drive/my-drive','_blank','noopener');return}
+ if(e.target.closest('[data-setdrive]')){const u=prompt('Paste the link to your team\'s shared Google Drive folder.\n(In Drive: right-click the folder, Share, give your brothers access, then Copy link.)\nLeave empty to clear it.',driveURL());if(u===null)return;const v=u.trim();if(v&&!/^https:\/\/(drive|docs)\.google\.com\//.test(v)){toast('That is not a Drive link','It should start with https://drive.google.com/',false);return}writeMine('drive',v);toast(v?'Team Drive folder saved':'Team Drive folder cleared',v?'The Drive buttons now open it for everyone.':'',false)}});
 
 document.addEventListener('click',e=>{if(e.target.closest('[data-tq]'))openTeamQuest()});
 applyOpts();
