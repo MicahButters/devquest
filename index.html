@@ -2788,8 +2788,17 @@ $('msearch').onclick=openSearch;$('srch2').onclick=openSearch;
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.matches('input,textarea,select')&&!document.querySelector('.dlg.show')){e.preventDefault();openSearch()}});
 
 // background music (two calm loops, no singing intended)
-const MUS={menu:new Audio('sounds/music_menu.mp3'),study:new Audio('sounds/music_study.mp3'),want:'menu',blocked:false,video:false};
-for(const k of ['menu','study']){MUS[k].loop=true;MUS[k].preload='none'}
+// gap-free looping music player (Web Audio), same controls as an <audio> element
+function Looper(urls){let ctx=null,gain=null,src=null,buf=null,loading=null,vol=1,old=[];const o={paused:true};
+ const load=()=>loading||(loading=(async()=>{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=vol;gain.connect(ctx.destination);
+  for(const u of urls){try{const r=await fetch(u);buf=await ctx.decodeAudioData(await r.arrayBuffer());return}catch(e){}}throw new Error('no music')})());
+ Object.defineProperty(o,'volume',{get:()=>vol,set:v=>{vol=v;if(gain)gain.gain.setTargetAtTime(v,ctx.currentTime,.05)}});
+ o.play=async()=>{o.paused=false;await load();if(o.paused)return;if(ctx.state!=='running'){await Promise.race([ctx.resume(),new Promise(r=>setTimeout(r,400))]);if(ctx.state!=='running'){o.paused=true;throw new Error('blocked')}}
+  if(!src){old.forEach(x=>{try{x.stop()}catch(e){}});old=[];src=ctx.createBufferSource();src.buffer=buf;src.loop=true;src.connect(gain);gain.gain.cancelScheduledValues(ctx.currentTime);gain.gain.setValueAtTime(0,ctx.currentTime);gain.gain.linearRampToValueAtTime(vol,ctx.currentTime+1.2);src.start()}};
+ o.pause=()=>{o.paused=true;if(src&&ctx){const s=src;src=null;old.push(s);gain.gain.setTargetAtTime(0,ctx.currentTime,.15);setTimeout(()=>{try{s.stop()}catch(e){}old=old.filter(x=>x!==s)},500)}};
+ return o}
+const MUS={menu:Looper(['sounds/music_menu.ogg','sounds/music_menu.mp3']),study:new Audio('sounds/music_study.mp3'),want:'menu',blocked:false,video:false};
+MUS.study.loop=true;MUS.study.preload='none';
 function applyMusic(){const on=!!OPT.music&&!MUS.video,v=Math.max(0,Math.min(100,Number(OPT.mvol??35)))/100*.5,tgt=on?MUS[MUS.want]:null;
  for(const k of ['menu','study']){const a=MUS[k];if(a===tgt){a.volume=v;if(a.paused)a.play().catch(()=>{MUS.blocked=true})}else if(!a.paused)a.pause()}}
 function music(w){MUS.want=w;applyMusic()}
