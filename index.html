@@ -411,7 +411,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 </div></div>
 <div class="dlg" id="pdlg"><div class="wide">
  <div class="pframe" id="pbox"><iframe id="pif" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
- <p style="margin:10px 0 0"><b id="pt"></b></p>
+ <p style="margin:10px 0 0"><b id="pt"></b></p><p class="meta" id="prange" style="margin:4px 0 0"></p>
  <p class="meta">If it says the video can't play here, press Open on YouTube.</p>
  <div class="row"><a id="pyt" class="vbtn" target="_blank" rel="noopener">Open on YouTube</a><button id="pclose">Close</button></div>
 </div></div>
@@ -697,6 +697,14 @@ const RAW=[
 ];
 // ---- Watch-then-build: real YouTube videos (some start at a chapter) ----
 // [title, videoId, startSeconds]
+// where each video part ends: the start of the next chapter (from the videos' own chapter lists)
+const VCH={'pReR6Z9rK-o':[1100,1516,2560,3260,3715,5430,6455,7358,7570,8499,9063,9735,10620,11482,11973,12594,13372],'XtQMytORBmM':[146,222,431,969,1712,2280,2611]};
+const VEND={'_VvKeiwddPI':{867:1165,1165:1445,1843:2222,2494:2869},'uDqjIdI4bF4':{127:254},'CBJp82tlR3M':{0:1179,1179:1680},'fsLO1F5x7yM':{0:896,896:1023,1023:1171},'1E0w-YKQnd8':{49:351}};
+function vEnd(id,st){const e=VEND[id]&&VEND[id][st];if(e)return e;const c=VCH[id];if(c){const i=c.indexOf(st);if(i>=0&&i<c.length-1)return c[i+1]}return 0}
+function vLabel(id,st,en,res){en=en||vEnd(id,st);const mins=en?Math.max(1,Math.round((en-st)/60)):0;
+ if(res)return ` <small>(you stopped at ${fmtT(res)}${en?`, this part ends at ${fmtT(en)}`:''})</small>`;
+ if(en)return ` <small>(${st?fmtT(st):'start'} to ${fmtT(en)}, about ${mins} min. It stops by itself)</small>`;
+ return st?` <small>(starts at ${fmtT(st)}, watch to the end)</small>`:'';}
 const CM_CS='pReR6Z9rK-o',GMTK_U='XtQMytORBmM',CM_U='AmGSEH7QcDg';
 const WATCH={
  setup_0:[["Game Maker's Toolkit: Installing Unity",GMTK_U,146],["Code Monkey: Getting started with Visual Studio",CM_CS,1100],["Code Monkey: Unity install and basics",CM_CS,1516]],
@@ -708,7 +716,7 @@ const WATCH={
  csharp_4:[["Code Monkey: Classes",CM_CS,10620],["Code Monkey: Static",CM_CS,11482],["Code Monkey: Access modifiers",CM_CS,11973]],
  csharp_5:[["Code Monkey: Common errors",CM_CS,2560],["Code Monkey: Clean code guidelines",CM_CS,12594],["Code Monkey: Beginner project",CM_CS,13372]],
  unity_0:[["Game Maker's Toolkit: Step 2, physics and programming",GMTK_U,431]],
- unity_1:[["Code Monkey: Complete Unity course (player, input, animation chapters)",CM_U,0]],
+ unity_1:[["Code Monkey Unity course: character controller, animations and input",CM_U,3347,7448]],
  unity_2:[["Game Maker's Toolkit: Step 3, spawning objects",GMTK_U,969]],
  unity_3:[["Game Maker's Toolkit: Step 4, logic and UI",GMTK_U,1712],["Game Maker's Toolkit: Step 5, game over",GMTK_U,2280]],
  unity_4:[["Brackeys: ScriptableObjects in Unity",'aPXvoWVabPY',0]],
@@ -726,8 +734,8 @@ const WATCH={
  texture_1:[["Blender Guru: Donut part 5, texture painting",'fsLO1F5x7yM',896],["Blender Guru: Texture painting (Blender 3 donut, part 8)",'_LeTDpNrdbg',0]],
  anim_0:[["Alan Becker: The 12 principles of animation",'uDqjIdI4bF4',0],["Animation for beginners in Blender: keyframes",'CBJp82tlR3M',0],["Animation for beginners: the Graph Editor",'CBJp82tlR3M',1179]],
  anim_2:[["Alan Becker: Anticipation",'uDqjIdI4bF4',127]],
- anim_3:[["Code Monkey: Complete Unity course (Animator chapters)",CM_U,0]],
- code2_0:[["Code Monkey: Complete Unity course (state machine, events, singletons)",CM_U,0]],
+ anim_3:[["Code Monkey Unity course: animations (Animator)",CM_U,4979,6162]],
+ code2_0:[["Code Monkey Unity course: C# events and the singleton pattern",CM_U,9498,11478],["Code Monkey Unity course: state machine (stove counter)",CM_U,19173,21364]],
  code2_1:[["Brackeys: Save and load system in Unity",'XOjd_qU2Ido',0]],
  polish_0:[["Jan Willem Nijman: The art of screenshake",'AJdEqssNZ-U',0],["Juice it or lose it (talk)",'Fy0aCDmgnxg',0],["Game feel: why your death animation sucks",'pmSAG51BybY',0]],
  music_0:[["How Toby Fox composed the music of Undertale",'LPCBm59yFfI',0]],
@@ -776,7 +784,7 @@ const PATHS={
  art:{name:'Artist and Composer',worlds:['abase','concept','artdesign','art2d','music','sfx','style','blender','texture','rigready','asummit'],req:{art2d:['abase'],blender:['art2d'],texture:['blender'],sfx:['abase']}}
 };
 
-const ALLW=RAW.map(([k,name,track,about,req,L])=>{const w={k,name,track,about,req,c:C[track]};w.levels=L.map(([n,why,ts,ch,res],li)=>{const boss=li===L.length-1;return{w,li,name:n,why,res,boss,tasks:ts.map((t,ti)=>({id:k+'.'+li+'.'+ti,t,xp:10})),ch:{id:k+'.'+li+'.c',t:ch,xp:boss?100:40,ch:1},watch:(WATCH[k+'_'+li]||[]).map(([t,v,st],i)=>({id:k+'.'+li+'.w'+i,t:'Watch: '+t,xp:10,v,st:st||0})),build:(BUILD[k+'_'+li]||[]).map((t,i)=>({id:k+'.'+li+'.b'+i,t:'Build: '+t,xp:15})),extra:(EXTRA[k+'_'+li]||[]).map((t,i)=>({id:k+'.'+li+'.x'+i,t,xp:10}))}});return w});
+const ALLW=RAW.map(([k,name,track,about,req,L])=>{const w={k,name,track,about,req,c:C[track]};w.levels=L.map(([n,why,ts,ch,res],li)=>{const boss=li===L.length-1;return{w,li,name:n,why,res,boss,tasks:ts.map((t,ti)=>({id:k+'.'+li+'.'+ti,t,xp:10})),ch:{id:k+'.'+li+'.c',t:ch,xp:boss?100:40,ch:1},watch:(WATCH[k+'_'+li]||[]).map(([t,v,st,en],i)=>({id:k+'.'+li+'.w'+i,t:'Watch: '+t,xp:10,v,st:st||0,en:en||vEnd(v,st||0)})),build:(BUILD[k+'_'+li]||[]).map((t,i)=>({id:k+'.'+li+'.b'+i,t:'Build: '+t,xp:15})),extra:(EXTRA[k+'_'+li]||[]).map((t,i)=>({id:k+'.'+li+'.x'+i,t,xp:10}))}});return w});
 const BY=Object.fromEntries(ALLW.map(w=>[w.k,w]));
 const all=l=>[...l.watch,...l.tasks,...l.extra,...l.build,l.ch];
 const RANKS=[[0,'Rookie'],[.04,'Apprentice'],[.12,'Tinkerer'],[.25,'Builder'],[.42,'Craftsman'],[.6,'Indie dev'],[.8,'Pro'],[1,'Legend']];
@@ -830,7 +838,7 @@ function practiceRow(l){const tp=PRACTICE[l.w.k+'_'+l.li];if(!tp)return'';return
 document.addEventListener('click',e=>{const b=e.target.closest('[data-csgo]');if(!b)return;const[tab,tp]=b.dataset.csgo.split('|');AC.topic=tp;AC.card.deck=[];if(tab==='quiz'){location.hash='#cs-quiz';setTimeout(()=>startQuiz(tp),0)}else{location.hash='#cs-'+tab;if(tab==='challenges')setTimeout(()=>{const el=document.getElementById('ch-'+tp);el&&el.scrollIntoView({behavior:'smooth'})},80)}});
 const fmtT=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
 function itemRow(it){
- if(it.v)return`<div class="task wrow ${isD(it.id)?'d':''}"><label class="tl"><input type="checkbox" data-id="${it.id}" ${isD(it.id)?'checked':''}><span>${esc(it.t)}${resumeAt(it.v,it.st)?` <small>(you stopped at ${fmtT(resumeAt(it.v,it.st))})</small>`:it.st?` <small>(starts at ${fmtT(it.st)})</small>`:''}</span></label><button class="vplay" data-play="${it.v}" data-s="${it.st}" data-task="${it.id}" data-t="${esc(it.t.replace(/^Watch: /,''))}">${resumeAt(it.v,it.st)?'Resume':'Play'}</button><em>+${it.xp}</em></div>`;
+ if(it.v)return`<div class="task wrow ${isD(it.id)?'d':''}"><label class="tl"><input type="checkbox" data-id="${it.id}" ${isD(it.id)?'checked':''}><span>${esc(it.t)}${vLabel(it.v,it.st,it.en,resumeAt(it.v,it.st))}</span></label><button class="vplay" data-play="${it.v}" data-s="${it.st}" data-e="${it.en||0}" data-task="${it.id}" data-t="${esc(it.t.replace(/^Watch: /,''))}">${resumeAt(it.v,it.st)?'Resume':'Play'}</button><em>+${it.xp}</em></div>`;
  return`<label class="task ${isD(it.id)?'d':''} ${String(it.t).startsWith('Build:')?'brow':''}"><input type="checkbox" data-id="${it.id}" ${isD(it.id)?'checked':''}><span>${esc(it.t)}</span><em>+${it.xp}</em></label>`}
 function renderWorld(){
  const w=cur;if(!w||!P){$('world').innerHTML='';return}
@@ -1035,7 +1043,7 @@ function vidsBlock(l){
 let addFor=null;
 document.addEventListener('click',e=>{
  const p=e.target.closest('[data-play]'),a=e.target.closest('[data-addv]'),d=e.target.closest('[data-delv]');
- if(p){openVideo(p.dataset.play,Number(p.dataset.s)||0,p.dataset.t||'',p.dataset.task||'')}
+ if(p){openVideo(p.dataset.play,Number(p.dataset.s)||0,p.dataset.t||'',p.dataset.task||'',Number(p.dataset.e)||0)}
  else if(a){addFor=a.dataset.addv;$('vurl').value='';$('vtitle').value='';$('vmsg').textContent='';$('vdlg').classList.add('show');$('vurl').focus()}
  else if(d){const[lk,id]=d.dataset.delv.split('|');const mine=((TEAM[ME]||{}).vids||{})[lk]||[];writeVids(lk,mine.filter(v=>v.id!==id))}
 });
@@ -1063,20 +1071,20 @@ function rememberSpot(final){
  S.vpos=S.vpos||{};const k=vkey(cur_v.id,cur_v.st);
  if(d&&t>=d-15)delete S.vpos[k];else if(t>cur_v.st+10)S.vpos[k]=t;else return;
  save(final?300:4000)}
-async function openVideo(id,st,title,task){
+async function openVideo(id,st,title,task,en){
  const url='https://www.youtube.com/watch?v='+id;
- const from=resumeAt(id,st)||st;
+ en=en||vEnd(id,st);let from=resumeAt(id,st)||st;if(en&&from>=en-5)from=st;
  if(OPT.video==='youtube'){window.open(url+(from?'&t='+from+'s':''),'_blank','noopener');return}
- cur_v={id,st,task};$('pt').textContent=title;$('pyt').href=url+(from?'&t='+from+'s':'');
+ cur_v={id,st,task,en};$('pt').textContent=title;$('prange').textContent=en?`This part: ${st?fmtT(st):'0:00'} to ${fmtT(en)} (about ${Math.max(1,Math.round((en-st)/60))} min). The video stops by itself when this part is done.`:(st?`Starts at ${fmtT(st)}. Watch to the end of the video.`:'Watch the whole video.');$('pyt').href=url+(from?'&t='+from+'s':'');
  $('pyt').onclick=()=>{rememberSpot(true)};
  $('pdlg').classList.add('show');
  const ok=await loadYT();
  $('pbox').innerHTML='<div id="ytp"></div>';
- if(!ok){$('pbox').innerHTML=`<iframe title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${from?'&start='+from:''}"></iframe>`;return}
- YTP=new YT.Player('ytp',{videoId:id,host:'https://www.youtube-nocookie.com',playerVars:{autoplay:1,rel:0,start:from,playsinline:1},events:{
+ if(!ok){$('pbox').innerHTML=`<iframe title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${from?'&start='+from:''}${en?'&end='+en:''}"></iframe>`;return}
+ YTP=new YT.Player('ytp',{videoId:id,host:'https://www.youtube-nocookie.com',playerVars:Object.assign({autoplay:1,rel:0,start:from,playsinline:1},en?{end:en}:{}),events:{
   onStateChange:e=>{
    if(e.data===YT.PlayerState.PAUSED)rememberSpot(false);
-   if(e.data===YT.PlayerState.ENDED){S.vpos&&delete S.vpos[vkey(id,st)];save(300);if(task&&task.startsWith('x:'))xSeenFromVideo(task);else if(task&&task.startsWith('cs:')){const a=A();if(!a.seen[task.slice(3)]){a.seen[task.slice(3)]=1;acadChange('Lesson video finished!','+10 XP')}}else if(task&&!isD(task)){toggle(task,true);toast('Video finished','Ticked off for you. Now try the Build task!',true)}}
+   if(e.data===YT.PlayerState.ENDED){if(en)toast('This part is done!','Nice. Close the video and do the next task.',false);S.vpos&&delete S.vpos[vkey(id,st)];save(300);if(task&&task.startsWith('x:'))xSeenFromVideo(task);else if(task&&task.startsWith('cs:')){const a=A();if(!a.seen[task.slice(3)]){a.seen[task.slice(3)]=1;acadChange('Lesson video finished!','+10 XP')}}else if(task&&!isD(task)){toggle(task,true);toast('Video finished','Ticked off for you. Now try the Build task!',true)}}
   }}});
  clearInterval(vtimer);vtimer=setInterval(()=>rememberSpot(false),15000);
 }
@@ -1483,7 +1491,7 @@ private void OnCollisionEnter2D(Collision2D hit)
     Destroy(gameObject);
 }`}},
 {id:'enums',name:'Enums and state machines',learn:'Clean enemy brains: patrol, chase, attack.',
- videos:[['Code Monkey: Complete Unity course (state machine chapter)',CMU,0]],
+ videos:[['Code Monkey Unity course: state machine (stove counter)',CMU,19173,21364]],
  cards:[['enum','A list of named options: enum State { Idle, Patrol, Chase }.'],['State machine','The character is in one state at a time and switches by rules.'],['switch on an enum','switch (state) { case State.Idle: ... } runs the code for the current state.'],['Why enums?','They stop typos you get with strings, like "chase" vs "Chase".']],
  quiz:[['With enum State { Idle, Chase }, how do you use Chase?',['State.Chase','"Chase"','Chase()','State[1]'],0,'Write the enum name, a dot, then the value.'],
   ['A state machine means...',['One state at a time, with rules to switch','Many states at once','A random choice','A physics setting'],0,'Patrol OR chase OR attack, never two at once.'],
@@ -1532,7 +1540,7 @@ void Update()
     }
 }`}},
 {id:'events',name:'Events and ScriptableObjects',learn:'Scripts talking without knowing each other, and shared data assets.',
- videos:[['Brackeys: ScriptableObjects in Unity','aPXvoWVabPY',0],['Code Monkey: Complete Unity course (events chapter)',CMU,0]],
+ videos:[['Brackeys: ScriptableObjects in Unity','aPXvoWVabPY',0],['Code Monkey Unity course: C# events',CMU,9498,10062]],
  cards:[['event / Action','Lets one script shout "this happened!" while others listen, without knowing each other.'],['Subscribe','OnDied += ShowGameOver; means "call ShowGameOver when OnDied fires".'],['Unsubscribe','OnDied -= ShowGameOver; do this in OnDisable to avoid errors.'],['?.Invoke()','Fires the event only if someone is listening: OnDied?.Invoke();'],['ScriptableObject','A data asset, like WeaponData, that many objects can share.']],
  quiz:[['What does OnDied += ShowGameOver; do?',['Subscribes ShowGameOver to OnDied','Calls it right now','Deletes it','Compares them'],0,'Now ShowGameOver runs whenever OnDied fires.'],
   ['When should you unsubscribe?',['In OnDisable or OnDestroy','Never','In Update','Before subscribing'],0,'Otherwise a destroyed object may still get called.'],
@@ -1833,7 +1841,7 @@ pixel:{name:'Pixel Art Academy',c:'#e8b23a',intro:'Sprites, tiles and animation 
 ]},
 music:{name:'Game Music Academy',c:'#8e6bd8',intro:'Music theory, melodies, themes, loops and sound effects for games.',topics:[
  {id:'theory',name:'Music theory basics',learn:'Notes, scales, keys and chords: the building blocks.',
-  videos:[['Woochia: Music theory complete course','_VvKeiwddPI',0],['Woochia: Scales','_VvKeiwddPI',867],['Woochia: Chords','_VvKeiwddPI',1165]],
+  videos:[['Woochia: Consonance and dissonance (what sounds good together)','_VvKeiwddPI',4,298],['Woochia: Scales','_VvKeiwddPI',867],['Woochia: Chords','_VvKeiwddPI',1165]],
   steps:['Play a C major scale','Play a A minor scale and hear how it feels sadder','Build a major and a minor chord (triad)','Write down the notes of 3 chords in one key'],
   cards:[['Scale','A set of notes in order that sound good together.'],['Key','The scale a song mainly uses, like C major or A minor.'],['Major vs minor','Major usually sounds bright and happy. Minor usually sounds sad or tense.'],['Triad','A chord made of 3 notes: the root, the third and the fifth.'],['BPM','Beats per minute: how fast the music is.']],
   quiz:[['A chord made of 3 notes is a:',['Scale','Triad','Key','Beat'],1,'Root, third and fifth.'],['Which usually sounds sadder?',['Major','Minor','Both the same','Neither'],1,'Minor keys tend to feel darker.'],['BPM tells you:',['How loud it is','How fast it is','What key it is in','How long the song is'],1,'Beats per minute.']],
@@ -1932,7 +1940,7 @@ function renderX(){
 }
 function xLessons(){const k=XA.aid,o=XS(k);
  return `<p class="lead">Go in order. Watch, do the practice steps, then tick the lesson off.</p>`+ACADS[k].topics.map((t,i)=>{const q=o.quiz[t.id]||0,done=!!o.seen[t.id];
-  const vids=t.videos.length?t.videos.map(([tt,id,st])=>`<div class="vid"><button class="vplay" data-play="${id}" data-s="${st}" data-task="x:${k}:${t.id}" data-t="${esc(tt)}">${resumeAt(id,st)?'Resume':'Play'}</button><span>${esc(tt)}${st?` <small>(starts at ${fmtT(st)})</small>`:''}</span></div>`).join(''):'<p class="meta" style="margin:0">No video picked for this one yet. The steps below are enough to start, or use Find more on YouTube.</p>';
+  const vids=t.videos.length?t.videos.map(([tt,id,st,en])=>`<div class="vid"><button class="vplay" data-play="${id}" data-s="${st}" data-e="${en||vEnd(id,st)}" data-task="x:${k}:${t.id}" data-t="${esc(tt)}">${resumeAt(id,st)?'Resume':'Play'}</button><span>${esc(tt)}${vLabel(id,st,en,resumeAt(id,st))}</span></div>`).join(''):'<p class="meta" style="margin:0">No video picked for this one yet. The steps below are enough to start, or use Find more on YouTube.</p>';
   return `<article class="lesson ${done?'done':''}" id="xl-${t.id}"><header><span class="num">${i+1}</span><div><h3>${esc(t.name)}</h3><p class="meta" style="margin:2px 0 0">${esc(t.learn)}</p></div>${q?`<span class="tag ${q>=80?'ok':''}">Quiz best ${q}%</span>`:''}</header>
   ${t.tip?`<p class="tipbox">${esc(t.tip)}</p>`:''}${vids}
   <div style="margin-top:8px"><b>Practice steps</b> <span class="meta">(+5 XP each)</span>${t.steps.map((st,j)=>`<label class="task ${o.steps[t.id+'.'+j]?'d':''}"><input type="checkbox" data-xstep="${t.id}.${j}" ${o.steps[t.id+'.'+j]?'checked':''}><span>${esc(st)}</span><em>+5</em></label>`).join('')}</div>
@@ -2193,7 +2201,7 @@ function lessons(){
  const a=A();
  return `<p class="lead">Go in order. Watch the videos, then use the buttons to practise that topic.</p>`+CS.map((t,i)=>{
   const q=a.quiz[t.id]||0,done=!!a.seen[t.id];
-  const vids=t.videos.length?t.videos.map(([tt,id,st])=>`<div class="vid"><button class="vplay" data-play="${id}" data-s="${st}" data-task="cs:${t.id}" data-t="${esc(tt)}">${resumeAt(id,st)?'Resume':'Play'}</button><span>${esc(tt)}${st?` <small>(starts at ${fmtT(st)})</small>`:''}</span></div>`).join(''):'<p class="meta" style="margin:0">No video picked yet for this one. Use Find more on YouTube.</p>';
+  const vids=t.videos.length?t.videos.map(([tt,id,st,en])=>`<div class="vid"><button class="vplay" data-play="${id}" data-s="${st}" data-e="${en||vEnd(id,st)}" data-task="cs:${t.id}" data-t="${esc(tt)}">${resumeAt(id,st)?'Resume':'Play'}</button><span>${esc(tt)}${vLabel(id,st,en,resumeAt(id,st))}</span></div>`).join(''):'<p class="meta" style="margin:0">No video picked yet for this one. Use Find more on YouTube.</p>';
   return `<article class="lesson ${done?'done':''}" id="les-${t.id}"><header><span class="num">${i+1}</span><div><h3>${esc(t.name)}</h3><p class="meta" style="margin:2px 0 0">${esc(t.learn)}</p></div>${q?`<span class="tag ${q>=80?'ok':''}">Quiz best ${q}%</span>`:''}</header>
   ${t.tip?`<p class="tipbox">${esc(t.tip)}</p>`:''}${vids}
   <div class="vrow"><label class="trow" style="min-height:40px"><input type="checkbox" data-seen="${t.id}" ${done?'checked':''}> I watched and understood this (+10 XP)</label></div>
