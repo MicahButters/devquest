@@ -10,13 +10,18 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--hero:light-dark(#1b2a29,#071b1a);--hero-ink:#f4ecdc;--bg:light-dark(#f4ecdc,#0e2b2a);--panel:light-dark(#fffaf0,#143836);--ink:light-dark(#1b2a29,#f4ecdc);--mute:light-dark(#5a6563,#a8bcb8);--line:light-dark(#dccfb6,#24504d);--gold:#e8b23a;--hot:#ff6b4a;--hot-ink:light-dark(#c9411f,#ff8a6e);--done:light-dark(#2f8f5b,#5fd49a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.px{font-family:"Pixelify Sans",Nunito,sans-serif;line-height:1.05;margin:0}
+:root{--hfont:Lexend,system-ui,sans-serif;--bfont:Lexend,system-ui,sans-serif}
+html.f-classic{--hfont:Nunito,system-ui,sans-serif;--bfont:Nunito,system-ui,sans-serif}
+html.f-pixel{--hfont:"Pixelify Sans",Nunito,sans-serif;--bfont:Nunito,system-ui,sans-serif}
+html.f-big body{font-size:19px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--bfont);overflow-x:clip}
+h1,h2,h3{letter-spacing:-.01em}
+h1,h2,h3,.px{font-family:var(--hfont);line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);padding:8px 16px;font-weight:800}
 button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
@@ -34,8 +39,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .card{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;border:3px solid var(--gold)}
 .lvl{display:flex;gap:16px;align-items:center}
 .badge{flex:none;width:84px;height:84px;border-radius:16px;background:var(--gold);color:#1b2a29;display:grid;place-items:center;text-align:center}
-.badge b{font:700 40px/1 "Pixelify Sans",sans-serif;display:block}.badge small{font-size:12px;font-weight:800}
-.rank{font:700 26px/1.1 "Pixelify Sans",sans-serif}
+.badge b{font:700 40px/1 var(--hfont);display:block}.badge small{font-size:12px;font-weight:800}
+.rank{font:700 26px/1.1 var(--hfont)}
 .bar{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .5s}
 .meta{font-size:14px;color:var(--mute);margin-top:4px}
@@ -59,7 +64,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 <div class="dlg" id="impdlg"><div><h3>Import progress</h3><p>In the Claude version of Dev Quest, press "Copy my progress", then paste the code here.</p><textarea id="impcode" style="width:100%;min-height:90px;font:14px monospace;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px"></textarea><p id="impmsg" class="meta"></p><div class="row"><button class="go" id="impgo">Import</button><button id="impno">Cancel</button></div></div></div>
 <style>
 .topnav{position:sticky;top:0;z-index:6;background:var(--hero);color:var(--hero-ink);display:flex;align-items:center;gap:12px;padding:8px clamp(16px,4vw,32px);border-bottom:2px solid var(--gold)}
-.topnav b{flex:1;font:700 20px "Pixelify Sans",sans-serif}
+.topnav b{flex:1;font:700 20px var(--hfont)}
 .topnav button{background:transparent;color:var(--hero-ink);border-color:var(--hero-ink);min-height:40px;padding:6px 14px;font-size:14px}
 .mhero{background:var(--hero);color:var(--hero-ink);padding:40px 0 48px}
 .mhero .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -79,7 +84,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .achead p{margin:6px 0 16px;opacity:.9;max-width:60ch}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .stat{background:color-mix(in srgb,var(--hero-ink) 10%,transparent);border-radius:12px;padding:8px 14px;display:flex;flex-direction:column}
-.stat b{font:700 24px "Pixelify Sans",sans-serif;color:var(--gold)}.stat b small{font-size:14px;opacity:.7}.stat span{font-size:13px;opacity:.85}
+.stat b{font:700 24px var(--hfont);color:var(--gold)}.stat b small{font-size:14px;opacity:.7}.stat span{font-size:13px;opacity:.85}
 .actabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
 .actabs a{flex:none;color:var(--hero-ink);text-decoration:none;font-weight:800;padding:12px 16px;border-radius:12px 12px 0 0;min-height:44px}
 .actabs a.on{background:var(--bg);color:var(--ink)}
@@ -90,7 +95,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .lesson.done{border-color:var(--done)}
 .lesson>header{display:flex;gap:12px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
 .lesson>header>div{flex:1 1 220px}
-.lesson .num{flex:none;min-width:44px;height:44px;padding:0 6px;border-radius:10px;display:grid;place-items:center;font:700 18px "Pixelify Sans",sans-serif;background:var(--hot);color:#fff}
+.lesson .num{flex:none;min-width:44px;height:44px;padding:0 6px;border-radius:10px;display:grid;place-items:center;font:700 18px var(--hfont);background:var(--hot);color:#fff}
 .lesson.done .num{background:var(--done)}
 .lesson h3{font-size:22px}
 .lesson details{margin:8px 0}.lesson summary{cursor:pointer;font-weight:800;min-height:36px}
@@ -103,7 +108,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 .bar2 .fld{width:auto;min-width:240px;margin:0}
 .row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .flash{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;width:100%;min-height:260px;padding:28px;border-radius:20px;background:var(--panel);border:3px solid var(--line);border-bottom:8px solid var(--gold)}
-.flash b{font:700 clamp(24px,4vw,36px)/1.2 "Pixelify Sans",sans-serif}
+.flash b{font:700 clamp(24px,4vw,36px)/1.2 var(--hfont)}
 .flash.flip{background:color-mix(in srgb,var(--hot) 10%,var(--panel))}
 .flash.flip b{font:600 20px/1.5 Nunito,sans-serif;max-width:52ch}
 .flash .side{font-size:13px;font-weight:800;color:var(--mute)}
@@ -120,14 +125,14 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 .opt.wrong{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 20%,var(--panel))}
 .explain{margin:14px 0}
 .qres{text-align:center;background:var(--panel);border-radius:16px;padding:24px;margin-bottom:16px}
-.bigscore{font:700 40px "Pixelify Sans",sans-serif;color:var(--gold);margin:6px 0}
+.bigscore{font:700 40px var(--hfont);color:var(--gold);margin:6px 0}
 [hidden]{display:none!important}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .mtile{min-height:120px;border-width:2px;border-color:var(--line);font-weight:700;font-size:14px;line-height:1.3;padding:10px;display:grid;place-items:center;text-align:center}
-.mtile .q{font:700 36px "Pixelify Sans",sans-serif;color:var(--gold)}
+.mtile .q{font:700 36px var(--hfont);color:var(--gold)}
 .mtile.up{background:color-mix(in srgb,var(--gold) 16%,var(--panel))}
 .mtile.got{background:color-mix(in srgb,var(--done) 22%,var(--panel));border-color:var(--done)}
-.mtile .term{font:700 18px "Pixelify Sans",sans-serif}
+.mtile .term{font:700 18px var(--hfont)}
 .cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .cheat>div{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px}
 </style>
@@ -240,7 +245,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 .tile:hover{transform:translateY(-3px)}
 .tile:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .tile.on{border-color:var(--ink);border-top-color:var(--c);box-shadow:0 6px 0 var(--ink)}
-.tile .n{font:700 14px "Pixelify Sans",sans-serif;color:var(--mute)}
+.tile .n{font:700 14px var(--hfont);color:var(--mute)}
 .tile h3{font-size:22px}
 .tile .st{margin-top:auto;font-size:13px;font-weight:800;display:flex;justify-content:space-between}
 .tile.lock{opacity:.6}.tile.clear .st b{color:var(--done)}
@@ -261,7 +266,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 .whead .bar i{background:var(--c)}
 .lv{background:var(--panel);border:2px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
 .lv>header{display:flex;gap:12px;align-items:center;padding:14px 16px;flex-wrap:wrap}
-.lv .num{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font:700 20px "Pixelify Sans",sans-serif;background:var(--c);color:#fff}
+.lv .num{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font:700 20px var(--hfont);background:var(--c);color:#fff}
 .lv.done .num{background:var(--done)}
 .lv h3{font-size:22px;flex:1 1 200px}
 .tag{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--line)}
@@ -296,7 +301,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 <style>
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 14px 12px 18px;border-radius:14px;display:flex;gap:14px;align-items:center;box-shadow:0 8px 0 var(--gold);transition:transform .3s;z-index:9;max-width:calc(100% - 24px)}
 .toast.show{transform:translate(-50%,0)}
-.toast b{font:700 20px "Pixelify Sans",sans-serif;color:var(--gold);display:block}
+.toast b{font:700 20px var(--hfont);color:var(--gold);display:block}
 .toast button{background:transparent;color:var(--bg);border-color:var(--bg);font-size:14px;min-height:40px}
 .dlg{position:fixed;inset:0;background:rgb(0 0 0/.5);display:none;place-items:center;z-index:10;padding:16px}
 .dlg.show{display:grid}
@@ -317,7 +322,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 .pframe{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
 .pframe iframe,.pframe>div{position:absolute;inset:0;width:100%;height:100%;border:0}
 .obox{max-height:90vh;overflow:auto}
-.obox h4{margin:16px 0 8px;font:700 18px "Pixelify Sans",sans-serif}
+.obox h4{margin:16px 0 8px;font:700 18px var(--hfont)}
 .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .sw button{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:10px;min-height:0;border-width:2px;border-color:var(--line)}
 .sw button.on{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot)}
@@ -329,6 +334,8 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 </style>
 <div class="dlg" id="optdlg"><div class="wide obox"><h3>Options</h3>
  <h4>Color theme</h4><div class="sw" id="sw"></div>
+ <h4>Font</h4>
+ <select class="fld" id="ofont" style="max-width:320px"><option value="easy">Easy to read (Lexend)</option><option value="big">Easy to read, bigger text</option><option value="classic">Classic (Nunito)</option><option value="pixel">Pixel headings (old look)</option></select>
  <h4>Sound</h4>
  <label class="trow"><input type="checkbox" id="osnd"> Sound effects for clicks, ticks and level ups</label>
  <label class="trow">Volume <input type="range" id="ovol" min="0" max="100"></label>
@@ -377,7 +384,7 @@ kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-ra
 .flame{font-size:46px;line-height:1;animation:flick 1.6s ease-in-out infinite}
 @keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08) rotate(2deg)}}
 .streak.cold .flame{filter:grayscale(1);opacity:.45;animation:none}
-.streak b.big2{font:700 34px "Pixelify Sans",sans-serif}
+.streak b.big2{font:700 34px var(--hfont)}
 .cont small{font-weight:800;color:var(--hot-ink);font-size:13px}.cont h3{font-size:26px;margin-top:4px}
 .bar i{position:relative;overflow:hidden;transition:width .8s cubic-bezier(.3,1.2,.5,1)}
 .bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgb(255 255 255/.45),transparent);transform:translateX(-100%);animation:shine 3.5s infinite}
@@ -392,8 +399,8 @@ kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-ra
 .bpop{position:fixed;top:16px;right:16px;z-index:31;display:flex;gap:12px;align-items:center;background:var(--panel);color:var(--ink);border:3px solid var(--gold);border-radius:16px;padding:12px 16px;box-shadow:0 6px 0 var(--gold);transform:translateX(140%);transition:transform .45s cubic-bezier(.3,1.4,.5,1);max-width:min(340px,calc(100% - 32px))}
 .bpop.show{transform:none}
 .bicon{flex:none;font-size:34px;width:56px;height:56px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 25%,var(--panel));border-radius:12px}
-.bpop small{font-weight:800;color:var(--hot-ink);display:block;font-size:12px}.bpop b{font:700 20px "Pixelify Sans",sans-serif;display:block}.bpop span{font-size:14px;color:var(--mute)}
-.fxp{position:fixed;z-index:29;font:700 24px "Pixelify Sans",sans-serif;color:var(--gold);text-shadow:2px 2px 0 #1b2a29;pointer-events:none;animation:fup 1.1s ease-out forwards}
+.bpop small{font-weight:800;color:var(--hot-ink);display:block;font-size:12px}.bpop b{font:700 20px var(--hfont);display:block}.bpop span{font-size:14px;color:var(--mute)}
+.fxp{position:fixed;z-index:29;font:700 24px var(--hfont);color:var(--gold);text-shadow:2px 2px 0 #1b2a29;pointer-events:none;animation:fup 1.1s ease-out forwards}
 @keyframes fup{from{transform:translateY(0) scale(.8);opacity:1}to{transform:translateY(-70px) scale(1.15);opacity:0}}
 .chart{display:flex;gap:6px;align-items:flex-end;height:190px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:26px 14px 34px}
 .chart div{flex:1;background:var(--gold);border-radius:6px 6px 0 0;position:relative;min-height:3px;transition:height .8s}
@@ -884,6 +891,7 @@ function applyOpts(){
  VARS.forEach((k,i)=>{if(t.v)r.style.setProperty(k,t.v[i]);else r.style.removeProperty(k)});
  if(t.s)r.dataset.theme=t.s;else delete r.dataset.theme;
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.v?t.v[9]:'#0e2b2a';
+ r.classList.remove('f-classic','f-pixel','f-big');if(OPT.font==='classic')r.classList.add('f-classic');else if(OPT.font==='pixel')r.classList.add('f-pixel');else if(OPT.font==='big')r.classList.add('f-big');
  SND.on=!!OPT.sound;SND.vol=Math.max(0,Math.min(100,Number(OPT.vol)||0))/100;
 }
 function syncOpts(){if(S.opts&&!optsTouched&&JSON.stringify(S.opts)!==JSON.stringify(OPT)){Object.assign(OPT,S.opts);try{localStorage.setItem('dq-opts',JSON.stringify(OPT))}catch(e){}applyOpts()}}
@@ -892,7 +900,7 @@ function renderOpts(){
  $('sw').innerHTML=Object.entries(THEMES).map(([k,t])=>{const c=t.v?[t.v[9],t.v[0],t.v[5],t.v[6]]:['#1b2a29','#f4ecdc','#e8b23a','#ff6b4a'];return`<button data-th="${k}" class="${OPT.theme===k?'on':''}"><i>${c.map(x=>`<b style="background:${x}"></b>`).join('')}</i>${t.name}</button>`}).join('');
  $('osnd').checked=!!OPT.sound;$('ovol').value=OPT.vol;
  for(const r of document.querySelectorAll('input[name=ovid]'))r.checked=r.value===OPT.video;
- $('omus').checked=!!OPT.music;$('omvol').value=OPT.mvol??35;$('ogoal').value=String(goal());
+ $('ofont').value=OPT.font||'easy';$('omus').checked=!!OPT.music;$('omvol').value=OPT.mvol??35;$('ogoal').value=String(goal());
 }
 $('opt').onclick=()=>{renderOpts();$('optdlg').classList.add('show')};
 $('oclose').onclick=()=>$('optdlg').classList.remove('show');
@@ -2364,6 +2372,7 @@ function applyMusic(){const on=!!OPT.music&&!MUS.video,v=Math.max(0,Math.min(100
 function music(w){MUS.want=w;applyMusic()}
 addEventListener('pointerdown',()=>{if(MUS.blocked){MUS.blocked=false;applyMusic()}},true);
 new MutationObserver(()=>{const v=$('pdlg').classList.contains('show');if(v!==MUS.video){MUS.video=v;applyMusic()}}).observe($('pdlg'),{attributes:true,attributeFilter:['class']});
+$('ofont').onchange=()=>{OPT.font=$('ofont').value;saveOpts()};
 $('omus').onchange=()=>{OPT.music=$('omus').checked;saveOpts();applyMusic()};
 $('omvol').oninput=()=>{OPT.mvol=Number($('omvol').value);applyMusic()};
 $('omvol').onchange=()=>{OPT.mvol=Number($('omvol').value);saveOpts()};
