@@ -786,11 +786,11 @@ kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-ra
 /* ===== menu redesign: HUD bars, centered logo, village, polished cards ===== */
 .hud{position:absolute;top:14px;left:clamp(14px,2.4vw,28px);z-index:3;display:flex;flex-direction:column;gap:8px;width:min(380px,calc(100vw - 120px))}
 .hbar{display:flex;align-items:center;gap:12px;padding:8px 14px 9px 8px;border-radius:14px;color:var(--ink);
- background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 82%,transparent),color-mix(in srgb,var(--panel) 72%,transparent));
+ background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 66%,transparent),color-mix(in srgb,var(--panel) 54%,transparent));
  border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);box-shadow:0 1px 0 rgb(255 255 255/.12) inset,0 8px 22px -10px rgb(0 0 0/.6);backdrop-filter:blur(8px)}
 .hic{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;align-content:center;background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 90%,#fff),color-mix(in srgb,var(--gold) 80%,#000));color:#1b2a29;font-size:20px;line-height:1;box-shadow:0 2px 6px rgb(0 0 0/.3)}
 .hic small{font:800 9px var(--bfont);letter-spacing:.08em}.hic b{font:700 17px/1 var(--hfont)}
-.stbar .hic{background:linear-gradient(160deg,#ff9a5a,#e0482e)}.stbar.cold .hic{filter:grayscale(1);opacity:.75}
+.stbar .hic{background:linear-gradient(160deg,#3a1414,#1e0b0b);box-shadow:0 0 0 1px rgb(232 38 31/.45),0 0 12px rgb(232 38 31/.35)}.stbar .hic svg{filter:drop-shadow(0 0 4px rgb(255 60 30/.7))}.stbar.cold .hic{box-shadow:0 0 0 1px rgb(232 38 31/.3)}
 .hbm{flex:1;min-width:0}.hbt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .hbt b{font:700 15px var(--hfont);white-space:nowrap}.hbn{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hbtrack{height:7px;border-radius:99px;margin-top:6px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
@@ -846,7 +846,7 @@ kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-ra
 #menu .teamrail{justify-self:start;width:92px}
 /* polished panels */
 #menu .cont,#menu .mt.door,#menu .teamrail{border-radius:18px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
- background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 80%,transparent),color-mix(in srgb,var(--panel) 68%,transparent));
+ background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 64%,transparent),color-mix(in srgb,var(--panel) 50%,transparent));
  box-shadow:0 1px 0 rgb(255 255 255/.10) inset,0 18px 40px -18px rgb(0 0 0/.65),0 2px 6px rgb(0 0 0/.18);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2)}
 #menu .cont{border-left:5px solid var(--gold)}
 #menu .teamrail{border-top:4px solid var(--gold)}
@@ -2880,7 +2880,7 @@ function floatXP(n){if(!FPT||!n)return;const d=document.createElement('div');d.c
 function renderHome(){
  if(!S.badges&&P)try{checkBadges()}catch(e){}
  const st=streak(),td=todayXP(),g=goal(),n=P?nextUp():null;
- $('streakbox').innerHTML=`<div class="hbar stbar ${st?'':'cold'} ${st&&!td?'warn':''}" title="${st&&!td?`Do one task today to keep your ${st} day streak!`:st?'Keep it going every day':'Do one task to start a streak'}"><span class="hic" aria-hidden="true">🔥</span><div class="hbm"><div class="hbt"><b>${st} day streak</b><span class="hbn">${td>=g?'Goal hit! ':''}Today ${td} / ${g} XP</span></div><div class="hbtrack"><i style="width:${Math.min(100,td/g*100)}%"></i></div></div></div>`;
+ $('streakbox').innerHTML=`<div class="hbar stbar ${st?'':'cold'} ${st&&!td?'warn':''}" title="${st&&!td?`Do one task today to keep your ${st} day streak!`:st?'Keep it going every day':'Do one task to start a streak'}"><span class="hic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><defs><linearGradient id="flR" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b5121b"/><stop offset=".6" stop-color="#e8261f"/><stop offset="1" stop-color="#ff5a36"/></linearGradient><linearGradient id="flY" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffd23f"/></linearGradient></defs><path fill="url(#flR)" d="M12 1.5c.6 3.2 3.3 4.9 4.9 7.6 1.9 3.1 1.6 7.4-1 10-2.2 2.2-5.6 2.7-8.3 1.3C4.3 18.8 3 15 4.4 11.7c.7-1.6 2-2.8 2.9-4.3.3 1.4.9 2.6 2 3.4.1-3.6 1.1-6.6 2.7-9.3z"/><path fill="url(#flY)" d="M12.3 11c.4 1.8 2.3 2.9 2.6 4.8.4 2.1-1.1 4.2-3.2 4.3-2.2.2-4-1.7-3.7-3.9.2-1.4 1.2-2.4 1.9-3.5.2.8.6 1.4 1.3 1.8-.1-1.3.4-2.4 1.1-3.5z"/></svg></span><div class="hbm"><div class="hbt"><b>${st} day streak</b><span class="hbn">${td>=g?'Goal hit! ':''}Today ${td} / ${g} XP</span></div><div class="hbtrack"><i style="width:${Math.min(100,td/g*100)}%"></i></div></div></div>`;
  $('mcont').innerHTML=`<div class="cont"><div style="flex:1 1 240px"><small>CONTINUE WHERE YOU LEFT OFF</small><h3>${n?esc(n.w.name)+', level '+(n.l.li+1):P?'Your path is complete!':'Pick your path to start'}</h3><p class="meta" style="margin:4px 0 0">${n?esc(n.it.t):''}</p></div><button class="go" data-cont>${n?'Continue':'Open Learner Path'}</button></div>`;
  const b=S.badges||{};$('mst').textContent=`${BADGES.filter(B=>b[B[0]]).length}/${BADGES.length} badges · best streak ${bestStreak()} days`;
 }
