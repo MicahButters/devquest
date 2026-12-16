@@ -211,6 +211,8 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
  <div class="meta" id="pinfo" style="margin:0"></div>
  <h4>Name your teammate sees</h4>
  <div class="tyrow"><input class="fld" id="pnick" maxlength="30" placeholder="Your name"><button class="go" id="pnsave">Save</button></div>
+ <h4>My status</h4>
+ <div class="stpick" id="stpick"><button data-st="on"><i class="sdot online"></i>Online</button><button data-st="inv"><i class="sdot inv"></i>Invisible</button></div>
  <h4>Profile</h4>
  <div class="plist"><button data-pgo="#stats">My stats and badges</button><button data-pgo="#quest" id="pchg">Change my learning path</button><button data-pgo="#notes">My notes</button><button id="popts">Options</button><button id="pcred">Sources and credits</button></div>
  <h4>Account</h4>
@@ -261,7 +263,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 <div class="dlg" id="tqdlg"><div class="obox"><h3>🏆 Team Quest</h3><div id="tqbody"></div></div></div>
 <section id="studio" hidden>
  <div class="achead"><div class="wrap"><h1>Game Studio</h1><p>Build your real game step by step, and trade jobs with your teammate.</p><div class="stats" id="gstats"></div><nav class="actabs" id="gtabs"></nav></div></div>
- <div class="wrap acbody" id="gbody"></div>
+ <div class="wrap studiogrid"><div class="acbody" id="gbody"></div><aside class="presence" id="presence" aria-label="Team members online"></aside></div>
 </section>
 <section id="review" hidden>
  <div class="achead"><div class="wrap"><h1>Weekly Review</h1><p>Mixed questions from everything you've learned, so it sticks.</p></div></div>
@@ -756,6 +758,24 @@ body.onmenu{padding-bottom:96px}
 .chatnote{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.chatnote .meta{margin:0}
 @media(max-width:700px){.menufoot{height:64px;padding:0 10px;gap:6px}.logobtn{width:42px;height:42px}.logobtn svg{width:22px;height:22px}.madeby b{font-size:14px}.crl{display:none}.cornerl{gap:6px}body.onmenu{padding-bottom:84px}}
 </style>
+<style>
+.studiogrid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}.studiogrid>#gbody{min-width:0}
+.presence{position:sticky;top:84px;margin-top:24px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 12px;max-height:calc(100vh - 110px);overflow:auto}
+.presence h4{margin:4px 6px 8px;font:800 12px var(--bfont);letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.prow{display:flex;gap:10px;align-items:center;padding:7px 6px;border-radius:10px}.prow:hover{background:color-mix(in srgb,var(--line) 40%,transparent)}
+.prow.off{opacity:.6}
+.pav{position:relative;width:38px;height:38px;flex:none;border-radius:50%;background:var(--gold) center/cover;display:grid;place-items:center;font:700 16px var(--hfont);color:#1b2a29}
+.pav .sdot{position:absolute;right:-2px;bottom:-2px;border:3px solid var(--panel)}
+.sdot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#80848e;flex:none}
+.sdot.online{background:#23a55a}.sdot.idle{background:#f0b232}.sdot.inv{background:transparent;box-shadow:inset 0 0 0 3.5px #80848e}
+.pinfo{min-width:0;line-height:1.25}.pinfo b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pinfo span{font-size:12px;color:var(--mute);display:block}
+.pinfo .pst{color:var(--ink);font-weight:600}
+.pme{margin-top:10px;border-top:2px solid var(--line);padding-top:10px}
+.pme button{width:100%;font-size:13px;padding:6px 10px;min-height:0}
+.stpick{display:flex;gap:8px}.stpick button{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;border:2px solid var(--line);font-weight:700}.stpick button.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--panel))}
+@media(max-width:1100px){.studiogrid{grid-template-columns:minmax(0,1fr)}.presence{position:static;order:-1;max-height:none;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:10px 12px}
+ .presence h4{flex-basis:100%;margin:0 4px 2px}.presence .pgrp{display:contents}.prow{padding:4px}.pme{margin:0;border:0;padding:0;margin-left:auto}.pme button{width:auto}}
+</style>
 <script type="module">
 {
 const C={code:'#2a9d8f',art:'#ff6b4a',design:'#e8b23a',sound:'#8e6bd8',ship:'#3d7bd9',story:'#c0577e'};
@@ -1067,7 +1087,7 @@ const PER=200;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let S={done:{},notes:{},open:{},path:null,vpos:{}};
-const norm=d=>({teamTier:(d&&typeof d.teamTier==='number')?d.teamTier:undefined,docs:(d&&d.docs&&typeof d.docs==='object')?JSON.parse(JSON.stringify(d.docs)):undefined,nick:(d&&typeof d.nick==='string'&&d.nick)||undefined,done:{...(d&&d.done||{})},notes:{...(d&&d.notes||{})},open:{...(d&&d.open||{})},path:(d&&PATHS[d.path])?d.path:null,opts:(d&&d.opts&&typeof d.opts==='object')?{...d.opts}:undefined,vpos:(d&&d.vpos&&typeof d.vpos==='object')?{...d.vpos}:{},acad:(d&&d.acad&&typeof d.acad==='object')?JSON.parse(JSON.stringify(d.acad)):{},days:(d&&d.days&&typeof d.days==='object')?{...d.days}:{},lastXp:(d&&typeof d.lastXp==='number')?d.lastXp:undefined,lastP:d&&d.lastP!==undefined?d.lastP:undefined,badges:(d&&d.badges&&typeof d.badges==='object')?{...d.badges}:undefined,goal:(d&&Number(d.goal))||undefined});
+const norm=d=>({teamTier:(d&&typeof d.teamTier==='number')?d.teamTier:undefined,docs:(d&&d.docs&&typeof d.docs==='object')?JSON.parse(JSON.stringify(d.docs)):undefined,nick:(d&&typeof d.nick==='string'&&d.nick)||undefined,done:{...(d&&d.done||{})},notes:{...(d&&d.notes||{})},open:{...(d&&d.open||{})},path:(d&&PATHS[d.path])?d.path:null,opts:(d&&d.opts&&typeof d.opts==='object')?{...d.opts}:undefined,vpos:(d&&d.vpos&&typeof d.vpos==='object')?{...d.vpos}:{},acad:(d&&d.acad&&typeof d.acad==='object')?JSON.parse(JSON.stringify(d.acad)):{},days:(d&&d.days&&typeof d.days==='object')?{...d.days}:{},lastXp:(d&&typeof d.lastXp==='number')?d.lastXp:undefined,lastP:d&&d.lastP!==undefined?d.lastP:undefined,badges:(d&&d.badges&&typeof d.badges==='object')?{...d.badges}:undefined,goal:(d&&Number(d.goal))||undefined,invisible:(d&&d.invisible===true)||undefined});
 try{const s=JSON.parse(localStorage.getItem('devquest')||'null');if(s&&s.done)S=norm(s)}catch(e){}
 
 // the active path: picked, or Game Developer for anyone with progress from before paths existed
@@ -1228,7 +1248,7 @@ function push(){if(!ready||!ref||!dirty)return;if(busy){st=setTimeout(push,500);
   renderProfile();
   ref=FS.doc(db,'users',ME);teamRef=FS.doc(db,'team',ME);
   const denied=e=>{if(e&&e.code==='permission-denied')gate(`${user.email} isn't on the team list. Ask the owner to add it in the Firebase rules.`,false);else status('Saved on this device for now')};
-  unsub.push(FS.onSnapshot(FS.collection(db,'team'),q=>{const t={};q.forEach(d=>{t[d.id]=d.data()});TEAM=t;renderTeam();if(!document.activeElement.matches('textarea,input'))keepY(()=>renderWorld())},denied));
+  unsub.push(FS.onSnapshot(FS.collection(db,'team'),q=>{const t={};q.forEach(d=>{t[d.id]=d.data()});const strip=o=>JSON.stringify(Object.keys(o).sort().map(k=>{const{seen,st,pic,...r}=o[k]||{};return[k,r]}));const onlyPres=strip(t)===strip(TEAM);TEAM=t;try{renderPresence()}catch(e){}if(onlyPres)return;renderTeam();if(!document.activeElement.matches('textarea,input'))keepY(()=>renderWorld())},denied));
   unsub.push(FS.onSnapshot(FS.collection(db,'board'),onBoard,onBoardErr));
   try{unsub.push(FS.onSnapshot(FS.query(FS.collection(db,'chat'),FS.orderBy('at','desc'),FS.limit(150)),onChat,onChatErr))}catch(e){onChatErr(e)}
   unsub.push(FS.onSnapshot(ref,s=>{
@@ -3237,6 +3257,35 @@ Object.assign(THEMES,{
  dragon:{name:'Dragon Fire',s:'dark',team:5000,v:['#1f0f10','#2b1516','#fbe9e4','#c9a19b','#4a2224','#ffb02e','#ff4d2e','#ff8a70','#6fd39a','#140909','#fbe9e4']},
  royal:{name:'Royal Castle',s:'dark',team:12000,v:['#1d1530','#271d40','#f1ebff','#b9aedb','#3d2f66','#f2c14e','#b46cff','#d3a6ff','#6fe0b0','#130d22','#f1ebff']},
  starlight:{name:'Starlight',s:'dark',team:18000,v:['#0d1630','#142046','#eaf2ff','#a3b5dd','#24345f','#ffd86b','#5ec8ff','#9fdcff','#7ee0a8','#080e22','#eaf2ff']}});
+
+// ================= PRESENCE: who's online, idle, offline (like Discord) =================
+const PRES_ON=150000;let lastAct=Date.now(),myState='',hbT=null;
+function myPresState(){if(!ME||S.invisible||document.hidden)return 'off';return Date.now()-lastAct>5*60000?'idle':'online'}
+function heartbeat(force){if(!teamRef||!FB)return;const st=myPresState();if(st==='off'&&myState==='off'&&!force)return;
+ const d=st==='off'?{st:'off'}:{st,seen:Date.now(),pic:(GUSER&&GUSER.photo)||''};if(st==='off'&&!S.invisible)d.seen=Date.now();
+ myState=st;TEAM[ME]={...(TEAM[ME]||{}),...d};FB.setDoc(teamRef,d,{merge:true}).catch(()=>{});renderPresence()}
+function presOf(id){const m=TEAM[id]||{};if(id===ME){const st=myPresState();if(S.invisible)return{k:'inv',t:'Invisible'};if(st!=='off')return{k:st,t:st==='idle'?'Idle':'Online'}}
+ const age=Date.now()-(Number(m.seen)||0);if(m.seen&&m.st!=='off'&&age<PRES_ON)return{k:m.st==='idle'?'idle':'online',t:m.st==='idle'?'Idle':'Online'};
+ return{k:'off',t:m.seen?'Last online '+agoTxt(Number(m.seen)):'Not seen yet'}}
+function agoTxt(ts){const s=(Date.now()-ts)/1000;if(s<90)return 'just now';const m=s/60;if(m<60)return Math.round(m)+' min ago';const h=m/60;if(h<24)return Math.round(h)+(Math.round(h)===1?' hour ago':' hours ago');const d=h/24;if(d<7)return Math.round(d)+(Math.round(d)===1?' day ago':' days ago');return new Date(ts).toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+function renderPresence(){const el=$('presence');if(!el)return;if(!ME){el.innerHTML='<h4>Team</h4><p class="meta" style="margin:4px 6px">Sign in to see who is online.</p>';return}
+ const ids=Object.keys(TEAM);if(!ids.includes(ME))ids.push(ME);
+ const rows=ids.map(id=>{const m=TEAM[id]||{},p=presOf(id),nm=id===ME?(MYNAME||'You'):(m.name||'Teammate'),pic=id===ME?((GUSER&&GUSER.photo)||''):(m.pic||'');return{id,m,p,nm,pic}});
+ const live=rows.filter(r=>r.p.k==='online'||r.p.k==='idle'),off=rows.filter(r=>!(r.p.k==='online'||r.p.k==='idle'));
+ off.sort((a,b)=>(Number(b.m.seen)||0)-(Number(a.m.seen)||0));
+ const row=r=>`<div class="prow ${r.p.k==='off'||r.p.k==='inv'?'off':''}" title="${esc(r.nm)}: ${esc(r.p.t)}"><span class="pav" style="${r.pic?`background-image:url('${r.pic.replace(/['"()\\]/g,'')}')`:''}">${r.pic?'':esc((r.nm||'?').trim().charAt(0).toUpperCase())}<i class="sdot ${r.p.k==='off'?'':r.p.k}"></i></span><div class="pinfo"><b>${esc(r.nm)}${r.id===ME?' (you)':''}</b><span class="pst">${esc(r.p.t)}</span><span>${esc((PATHS[r.m.path]||{}).name||'')}</span></div></div>`;
+ el.innerHTML=`<div class="pgrp"><h4>Online · ${live.length}</h4>${live.map(row).join('')||'<p class="meta" style="margin:0 6px 6px">Nobody right now</p>'}</div><div class="pgrp"><h4>Offline · ${off.length}</h4>${off.map(row).join('')}</div>
+ <div class="pme"><button class="mini" data-togvis>${S.invisible?'🟢 Go online':'👻 Go invisible'}</button></div>`;
+ document.querySelectorAll('#stpick [data-st]').forEach(b=>b.classList.toggle('on',(b.dataset.st==='inv')===!!S.invisible))}
+function setInvisible(v){S.invisible=v||undefined;save();heartbeat(true);renderPresence();toast(v?'You are invisible':'You are online',v?'Your team sees you as offline. You can still use everything.':'Your team can see you are online.',false)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-togvis]'))setInvisible(!S.invisible);const b=e.target.closest('#stpick [data-st]');if(b)setInvisible(b.dataset.st==='inv')});
+['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{const was=myPresState();lastAct=Date.now();if(was==='idle')heartbeat()},{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)lastAct=Date.now();heartbeat()});
+addEventListener('pagehide',()=>{if(teamRef&&FB&&!S.invisible)FB.setDoc(teamRef,{st:'off',seen:Date.now()},{merge:true}).catch(()=>{})});
+setInterval(()=>{const st=myPresState();if(st!=='off'||myState!=='off')heartbeat();else renderPresence()},60000);
+setInterval(()=>{if(!$('studio').hidden)renderPresence()},30000);
+setTimeout(function first(){if(teamRef&&FB){heartbeat(true)}else setTimeout(first,1500)},1500);
+renderPresence();
 
 // ---------- Google Drive: team shared folder for big files ----------
 function driveURL(){const mine=TEAM[ME]&&TEAM[ME].drive;if(mine)return mine;for(const id of Object.keys(TEAM)){if(TEAM[id].drive)return TEAM[id].drive}return ''}
