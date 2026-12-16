@@ -189,12 +189,14 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
   <div><h1 class="logo" id="logo">Dev Quest</h1><p>Everything you need to make your own 2D and 3D games, one level at a time.</p><button class="msearch" id="msearch"><span>Search everything…</span><kbd>/</kbd></button></div>
   <div class="mme"><div class="badge"><div><small>LEVEL</small><b id="mlv">1</b></div></div><div><div class="rank" id="mrank">Rookie</div><div class="meta" id="mxp"></div></div></div>
  </div></div>
- <div class="wrap mcont" id="mcont"></div>
- <div class="wrap mtiles doors">
+ <div class="wrap menubody"><aside class="teamrail" id="teamrail" role="button" tabindex="0" aria-label="Team Quest: open team goals and rewards"></aside><div class="menumain">
+ <div class="mcont" id="mcont"></div>
+ <div class="mtiles doors">
   <button class="mt door" style="--c:var(--gold)" data-go="#quest"><span class="dico" aria-hidden="true">🗺️</span><h2>Learner Path</h2><p>Your quest: worlds, levels, videos and the team board, in the best order.</p><span class="meta" id="mquest"></span></button>
   <button class="mt door" style="--c:#2a9d8f" data-go="#hub"><span class="dico" aria-hidden="true">📚</span><h2>Study Hub</h2><p>C# for Gaming, all the academies, the weekly review and your stats.</p><span class="meta" id="mhub"></span></button>
   <button class="mt door" style="--c:#ff6b4a" data-go="#studio-game"><span class="dico" aria-hidden="true">🏰</span><h2>Game Studio</h2><p>Build your real game step by step, and trade jobs with your teammate.</p><span class="meta" id="mgame"></span></button>
  </div>
+ </div></div>
 </section>
 <section id="acad" hidden>
  <div class="achead"><div class="wrap">
@@ -254,6 +256,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 </section>
 <div class="dlg" id="cardlg"><div class="obox"><div id="cardbody"></div><div class="row"><button class="mini danger" id="cdelete">Delete card</button><button class="go" id="cclose2">Done</button></div></div></div>
 <div class="dlg" id="lbdlg"><div class="obox"><img id="lbimg" alt="Full size picture"><div class="row"><a class="go btnlink" id="lbdl" download>Download</a></div></div></div>
+<div class="dlg" id="tqdlg"><div class="obox"><h3>🏆 Team Quest</h3><div id="tqbody"></div></div></div>
 <section id="studio" hidden>
  <div class="achead"><div class="wrap"><h1>Game Studio</h1><p>Build your real game step by step, and trade jobs with your teammate.</p><div class="stats" id="gstats"></div><nav class="actabs" id="gtabs"></nav></div></div>
  <div class="wrap acbody" id="gbody"></div>
@@ -713,6 +716,29 @@ kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-ra
 .btnlink2:hover,.btnlink2:focus-visible{border-color:var(--gold)}
 .fgame>p{margin:6px 0}
 </style>
+<style>
+.menubody{display:grid;grid-template-columns:92px minmax(0,1fr);gap:20px;align-items:start}
+.menumain{min-width:0}.menumain .mtiles{padding-left:0;padding-right:0}
+.teamrail{position:sticky;top:78px;margin-top:-26px;z-index:2;background:var(--panel);border:3px solid var(--gold);border-radius:18px;padding:12px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;box-shadow:0 6px 18px rgb(0 0 0/.15);text-align:center}
+.teamrail:hover,.teamrail:focus-visible{outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 40%,transparent)}
+.trhead{font:800 12px/1.15 var(--hfont);letter-spacing:.08em;color:var(--hot-ink)}
+.trbar{position:relative;width:16px;height:min(430px,52vh);background:color-mix(in srgb,var(--line) 80%,var(--bg));border-radius:999px;margin:14px 0}
+.trfill{position:absolute;left:0;right:0;bottom:0;height:var(--f);border-radius:999px;background:linear-gradient(0deg,var(--hot),var(--gold));transition:height 1s cubic-bezier(.3,1.2,.5,1)}
+.trmark{position:absolute;left:50%;bottom:var(--p);transform:translate(-50%,50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:var(--panel);border:2px solid var(--line);filter:grayscale(1);opacity:.75}
+.trmark.got{border-color:var(--gold);filter:none;opacity:1;box-shadow:0 0 8px color-mix(in srgb,var(--gold) 60%,transparent)}
+.trtitle{font-weight:800;font-size:12px;line-height:1.2}.trxp{font:800 14px var(--hfont);color:var(--hot-ink)}.trnext{font-size:11px;color:var(--mute)}
+@media(max-width:760px){.menubody{grid-template-columns:minmax(0,1fr)}.teamrail{position:relative;top:0;flex-direction:row;flex-wrap:wrap;justify-content:space-between;padding:12px 14px;gap:6px 12px}
+ .trhead br{display:none}.trbar{order:5;flex-basis:100%;width:auto;height:14px;margin:12px 6px}.trfill{top:0;right:auto;height:auto;width:var(--f);background:linear-gradient(90deg,var(--hot),var(--gold))}
+ .trmark{left:var(--p);bottom:50%;transform:translate(-50%,50%)}.mcont{margin-top:0}}
+#tqdlg>div{max-width:min(640px,96vw);max-height:90vh;overflow:auto}
+.tqnow{display:flex;gap:14px;align-items:center;background:color-mix(in srgb,var(--gold) 16%,var(--panel));border:2px solid var(--gold);border-radius:14px;padding:12px 14px}
+.tqnow small{font-weight:800;color:var(--hot-ink);font-size:12px;display:block}.tqnow b{font:700 24px var(--hfont);display:block}.tqnow .meta{margin:0}
+.tqicon{font-size:38px;line-height:1}.tqicon.sm{font-size:24px;width:34px;text-align:center}
+.tqparts{display:grid;gap:6px}.tqparts>div{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:10px;align-items:center}.tqparts .bar{margin:0}.tqparts b{text-align:right}
+.tqlist{display:grid;gap:6px}.tqrow{display:flex;gap:10px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 12px;opacity:.7}
+.tqrow.got{opacity:1;border-color:var(--done)}.tqrow.next{opacity:1;border-color:var(--gold)}.tqrow>div{flex:1;min-width:0}.tqrow b{display:block}.tqrow .meta{margin:0;font-size:13px}.tqst{font-weight:800;font-size:13px;white-space:nowrap}
+#sw button.locked{opacity:.55;cursor:not-allowed}
+</style>
 <script type="module">
 {
 const C={code:'#2a9d8f',art:'#ff6b4a',design:'#e8b23a',sound:'#8e6bd8',ship:'#3d7bd9',story:'#c0577e'};
@@ -1024,7 +1050,7 @@ const PER=200;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let S={done:{},notes:{},open:{},path:null,vpos:{}};
-const norm=d=>({docs:(d&&d.docs&&typeof d.docs==='object')?JSON.parse(JSON.stringify(d.docs)):undefined,nick:(d&&typeof d.nick==='string'&&d.nick)||undefined,done:{...(d&&d.done||{})},notes:{...(d&&d.notes||{})},open:{...(d&&d.open||{})},path:(d&&PATHS[d.path])?d.path:null,opts:(d&&d.opts&&typeof d.opts==='object')?{...d.opts}:undefined,vpos:(d&&d.vpos&&typeof d.vpos==='object')?{...d.vpos}:{},acad:(d&&d.acad&&typeof d.acad==='object')?JSON.parse(JSON.stringify(d.acad)):{},days:(d&&d.days&&typeof d.days==='object')?{...d.days}:{},lastXp:(d&&typeof d.lastXp==='number')?d.lastXp:undefined,lastP:d&&d.lastP!==undefined?d.lastP:undefined,badges:(d&&d.badges&&typeof d.badges==='object')?{...d.badges}:undefined,goal:(d&&Number(d.goal))||undefined});
+const norm=d=>({teamTier:(d&&typeof d.teamTier==='number')?d.teamTier:undefined,docs:(d&&d.docs&&typeof d.docs==='object')?JSON.parse(JSON.stringify(d.docs)):undefined,nick:(d&&typeof d.nick==='string'&&d.nick)||undefined,done:{...(d&&d.done||{})},notes:{...(d&&d.notes||{})},open:{...(d&&d.open||{})},path:(d&&PATHS[d.path])?d.path:null,opts:(d&&d.opts&&typeof d.opts==='object')?{...d.opts}:undefined,vpos:(d&&d.vpos&&typeof d.vpos==='object')?{...d.vpos}:{},acad:(d&&d.acad&&typeof d.acad==='object')?JSON.parse(JSON.stringify(d.acad)):{},days:(d&&d.days&&typeof d.days==='object')?{...d.days}:{},lastXp:(d&&typeof d.lastXp==='number')?d.lastXp:undefined,lastP:d&&d.lastP!==undefined?d.lastP:undefined,badges:(d&&d.badges&&typeof d.badges==='object')?{...d.badges}:undefined,goal:(d&&Number(d.goal))||undefined});
 try{const s=JSON.parse(localStorage.getItem('devquest')||'null');if(s&&s.done)S=norm(s)}catch(e){}
 
 // the active path: picked, or Game Developer for anyone with progress from before paths existed
@@ -1151,6 +1177,7 @@ function renderTeam(){
   return`<div class="mate ${me?'me':''}"><div class="badge"><div><small>LV</small><b>${Number(m.lv)||1}</b></div></div><div style="flex:1"><h3>${esc(nm)}${me?' (you)':''}</h3><div class="meta">${esc(pn)} · ${esc(m.rank||'Rookie')} · ${Number(m.xp)||0} XP</div><div class="bar"><i style="width:${pct}%"></i></div><div class="meta">${m.next?'Working on: '+esc(m.next):'All done'}</div><div class="meta">🔥 ${Number(m.streak)||0} day streak · This week: ${m.wkid===weekId()?Number(m.wk)||0:0} XP</div></div></div>`}).join('');
  const wk=ids.map(id=>({n:(TEAM[id]||{}).name||'Teammate',v:TEAM[id]&&TEAM[id].wkid===weekId()?Number(TEAM[id].wk)||0:0})).sort((a,b)=>b.v-a.v);
  $('wkbar').innerHTML=wk[0]&&wk[0].v?`🏆 Weekly challenge: most XP this week wins. Leading: <b>${esc(wk[0].n)}</b> with ${wk[0].v} XP${wk[1]?` · ${esc(wk[1].n)}: ${wk[1].v} XP`:''}. Resets every Monday.`:'🏆 Weekly challenge: most XP this week wins. Nobody has scored yet this week. Resets every Monday.';
+ try{renderTeamRail()}catch(e){}
  if(!(document.activeElement&&document.activeElement.matches('#gbody input,#gbody textarea')))try{renderStudio()}catch(e){}
 }
 function summary(){setPath();if(!P)return null;const x=xp(),n=nextUp();return{name:MYNAME,path:pathKey(),xp:x,lv:1+Math.floor(x/PER),rank:rank(x),pct:Math.round(x/TOTAL*100),next:n?`${n.w.name}: ${n.l.name}`:'',wk:weekXP(),wkid:weekId(),today:todayXP(),streak:streak(),at:Date.now()}}
@@ -1231,14 +1258,14 @@ function applyOpts(){
 function syncOpts(){if(S.opts&&!optsTouched&&JSON.stringify(S.opts)!==JSON.stringify(OPT)){Object.assign(OPT,S.opts);try{localStorage.setItem('dq-opts',JSON.stringify(OPT))}catch(e){}applyOpts()}}
 function saveOpts(){optsTouched=true;try{localStorage.setItem('dq-opts',JSON.stringify(OPT))}catch(e){}applyOpts();S.opts={...OPT};save(1500)}
 function renderOpts(){
- $('sw').innerHTML=Object.entries(THEMES).map(([k,t])=>{const c=t.v?[t.v[9],t.v[0],t.v[5],t.v[6]]:['#1b2a29','#f4ecdc','#e8b23a','#ff6b4a'];return`<button data-th="${k}" class="${OPT.theme===k?'on':''}"><i>${c.map(x=>`<b style="background:${x}"></b>`).join('')}</i>${t.name}</button>`}).join('');
+ $('sw').innerHTML=Object.entries(THEMES).map(([k,t])=>{const c=t.v?[t.v[9],t.v[0],t.v[5],t.v[6]]:['#1b2a29','#f4ecdc','#e8b23a','#ff6b4a'];const ok=teamThemeOK(k);return`<button data-th="${k}" class="${OPT.theme===k?'on':''} ${ok?'':'locked'}" title="${ok?'':'Team Quest reward: reach '+t.team.toLocaleString()+' team XP to unlock'}"><i>${c.map(x=>`<b style="background:${x}"></b>`).join('')}</i>${ok?'':'🔒 '}${t.name}</button>`}).join('');
  $('osnd').checked=!!OPT.sound;$('ovol').value=OPT.vol;
  for(const r of document.querySelectorAll('input[name=ovid]'))r.checked=r.value===OPT.video;
  $('ofont').value=OPT.font||'easy';$('omus').checked=!!OPT.music;$('omvol').value=OPT.mvol??35;$('ogoal').value=String(goal());
 }
 $('opt').onclick=()=>{renderOpts();$('optdlg').classList.add('show')};
 $('oclose').onclick=()=>$('optdlg').classList.remove('show');
-$('sw').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;OPT.theme=b.dataset.th;saveOpts();renderOpts()};
+$('sw').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;if(!teamThemeOK(b.dataset.th)){const t=THEMES[b.dataset.th];toast('Locked: Team Quest reward',`Your team unlocks ${t.name} at ${t.team.toLocaleString()} team XP.`,false);return}OPT.theme=b.dataset.th;saveOpts();renderOpts()};
 $('osnd').onchange=()=>{OPT.sound=$('osnd').checked;saveOpts()};
 $('ovol').oninput=()=>{OPT.vol=Number($('ovol').value);applyOpts()};
 $('ovol').onchange=()=>{OPT.vol=Number($('ovol').value);saveOpts();play('tick')};
@@ -2437,6 +2464,7 @@ function renderMenu(){
  const s=acadStats();$('mcs').textContent=`${s.seen}/${CS.length} lessons · ${s.passed}/${CS.length} quizzes passed · ${s.known} cards known · ${dueCount()} cards due today`;
  renderHome();
  try{const g=G(),J=Object.values(BOARD),forMe=J.filter(c=>c.who===ME&&c.st!=='done').length,check=J.filter(c=>c.st==='review').length;$('mgame').textContent=`${g.name||'My Game'}: ${gameDone()}/${g.ms.length} milestones`+(forMe?` · ${forMe} card${forMe>1?'s':''} for you`:'')+(check?` · ${check} in review`:'')+(unread()?` · ${unread()} new message${unread()>1?'s':''}`:'');const b=A().review[weekId()]||0;$('mrev').textContent=b>=70?`Passed this week (${b}%)`:b?`Best this week: ${b}% (need 70%)`:'Not done this week yet'}catch(e){}
+ try{renderTeamRail()}catch(e){}
  try{const nd=Object.keys(S.docs||{}).length;$('mnotes').textContent=nd?`${nd} note${nd>1?'s':''}`:'No notes yet'}catch(e){}
  try{const due=dueCount()+XA_IDS.reduce((a,k)=>a+xDue(k).length,0),rv=A().review[weekId()]||0,lessons=acadStats().seen+XA_IDS.reduce((a,k)=>a+xStats(k).seen,0),total=CS.length+XA_IDS.reduce((a,k)=>a+ACADS[k].topics.length,0);$('mhub').textContent=`${lessons}/${total} lessons · ${due} cards due · weekly review ${rv>=70?'passed':'not done yet'}`;$('hubstats').innerHTML=[[lessons,total,'lessons done'],[due,'','cards due today'],[rv?rv+'%':'-','','review this week'],[streak(),'','day streak']].map(([a,b,l])=>`<div class="stat"><b>${a}${b!==''?`<small>/${b}</small>`:''}</b><span>${l}</span></div>`).join('')}catch(e){}
  for(const k of XA_IDS){const x=xStats(k),n=ACADS[k].topics.length;$('mx-'+k).textContent=`${x.seen}/${n} lessons · ${x.passed}/${n} quizzes passed · ${xDue(k).length} cards due`}
@@ -2657,6 +2685,9 @@ const BADGES=[
  ['forge1','Game finished','Finish your first Game Forge game','🎮',()=>FORGE.some(forgeDone)],
  ['forge4','Game factory','Finish 4 Game Forge games','🏭',()=>FORGE.filter(forgeDone).length>=4],
  ['jam1','Jammer','Finish a game jam','⏱️',()=>Object.keys(FX().jams).length>=1],
+ ['tparty','Party up','Your team reached 500 team XP','🛡️',()=>teamXP()>=500],
+ ['tknights','Knights of the Code','Your team reached 8,000 team XP','⚔️',()=>teamXP()>=8000],
+ ['tlegend','Legendary Studio','Your team reached 26,000 team XP','👑',()=>teamXP()>=26000],
  ['notes','Note taker','Write notes on a level','📝',()=>Object.keys(S.notes||{}).length>=1],
  ['legend','Legend','Finish your whole path','💎',()=>!!P&&!nextUp()]
 ];
@@ -2681,6 +2712,7 @@ function confetti(){
  const cv=$('ccv'),cx=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,cs=getComputedStyle(document.documentElement);
  const cols=['--gold','--hot','--done'].map(v=>cs.getPropertyValue(v).trim()||'#e8b23a').concat(['#ffffff','#7fdcff']);
  const ps=Array.from({length:160},()=>({x:W/2+(Math.random()-.5)*260,y:H*.5,vx:(Math.random()-.5)*18,vy:-Math.random()*18-5,s:5+Math.floor(Math.random()*3)*3,c:cols[Math.floor(Math.random()*cols.length)]}));
+ try{if(teamXP()>=3000)cols.push('#ffd700','#fff3b0','#ffd700','#ffcf40')}catch(e){}
  cancelAnimationFrame(confetti.raf);const t0=performance.now();let last=t0;
  const step=now=>{const dt=Math.min(40,now-last)/16;last=now;cx.clearRect(0,0,W,H);for(const p of ps){p.vy+=.5*dt;p.vx*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;cx.fillStyle=p.c;cx.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}if(now-t0<3400)confetti.raf=requestAnimationFrame(step);else cx.clearRect(0,0,W,H)};
  confetti.raf=requestAnimationFrame(step);
@@ -2986,7 +3018,8 @@ function teamTab(){
  const feed=ids.flatMap(id=>(TEAM[id].feed||[]).map(f=>({...f,id}))).sort((a,b)=>b.at-a.at).slice(0,30);
  const wk=ids.map(id=>({id,v:TEAM[id].wkid===weekId()?Number(TEAM[id].wk)||0:0})).sort((a,b)=>b.v-a.v);
  const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
- return `<div class="tgrid"><div>
+ const tx=teamXP(),ti=TIERS[tierIdx(tx)];
+ return `<div class="wkbar" data-tq style="cursor:pointer">${ti.icon} Team rank: <b>${esc(ti.name)}</b> · ${tx.toLocaleString()} team XP · click to see team goals and rewards</div><div class="tgrid"><div>
   <h3 class="h3">🔊 Voice and chat</h3><div class="dlist">${D.map(d=>{const a=appLink(d.u);return`<div class="dcard"><b>${d.kind==='text'?'💬':'🔊'} ${esc(d.n)}</b><div class="row2" style="margin:6px 0 0">${a?`<a class="go btnlink" href="${esc(a)}">Open in Discord app</a><a class="mini btnlink" href="${esc(d.u)}" target="_blank" rel="noopener">Open in browser</a>`:`<a class="go btnlink" href="${esc(d.u)}" target="_blank" rel="noopener">Open Discord</a>`}${d.by===ME?`<button class="mini" data-ddel="${esc(d.u)}">Remove</button>`:''}</div></div>`}).join('')||'<p class="meta">No Discord channels added yet.</p>'}</div>
   <details class="dadd" ${D.length?'':'open'}><summary>Add a Discord channel</summary>
    <ol class="meta"><li>Open Discord and find your voice channel.</li><li>Right-click it and pick <b>Copy Link</b>.</li><li>Paste it below and give it a name, like "Dev talk".</li></ol>
@@ -2996,7 +3029,7 @@ function teamTab(){
   <h3 class="h3">📰 Team activity</h3><div class="feed">${feed.map(f=>`<div><b>${esc(nameOf(f.id))}</b> ${esc(f.t)} <span class="meta">${ago(f.at)}</span></div>`).join('')||'<p class="meta">Nothing yet. Finishing levels, milestones, badges and board cards shows up here.</p>'}</div>
  </div><div>
   <div class="wkbar">🏆 Weekly challenge: ${wk[0]&&wk[0].v?`<b>${esc(nameOf(wk[0].id))}</b> leads with ${wk[0].v} XP this week.`:'nobody has scored yet this week.'} Resets every Monday.</div>
-  <div class="mates">${ids.map(id=>{const m=TEAM[id],mine=C.filter(c=>c.who===id&&c.st!=='done');return`<div class="mate2"><div class="mhead"><span class="kav big">${esc(initial(id))}</span><div><b>${esc(m.name||'Teammate')}${id===ME?' (you)':''}</b><div class="meta">${esc(PATHS[m.path]?PATHS[m.path].name:'No path yet')} · Level ${m.lv||1} · ${esc(m.rank||'Rookie')}</div></div></div>
+  <div class="mates">${ids.map(id=>{const m=TEAM[id],mine=C.filter(c=>c.who===id&&c.st!=='done');return`<div class="mate2"><div class="mhead"><span class="kav big">${esc(initial(id))}</span><div><b>${teamXP()>=26000?'👑 ':''}${esc(m.name||'Teammate')}${id===ME?' (you)':''}</b><div class="meta">${esc(PATHS[m.path]?PATHS[m.path].name:'No path yet')} · Level ${m.lv||1} · ${esc(m.rank||'Rookie')}</div></div></div>
    <div class="bar"><i style="width:${Math.min(100,m.pct||0)}%"></i></div>
    <div class="meta">🔥 ${Number(m.streak)||0} day streak · ${m.wkid===weekId()?Number(m.wk)||0:0} XP this week · active ${m.at?ago(m.at):'never'}</div>
    <div class="meta">${m.next?'Learning: '+esc(m.next):'All done'}</div>
@@ -3145,6 +3178,42 @@ const TPL={
 function newFromTpl(k){const t=TPL[k];if(!t)return;const id='free:'+Date.now();docs()[id]={title:t[0],html:t[1],prompt:'',src:'Template: '+t[0],at:Date.now()};save();openNote(id,'','Template: '+t[0])}
 document.addEventListener('change',e=>{if(e.target.id==='ntpl'&&e.target.value){newFromTpl(e.target.value);e.target.value=''}});
 
+// ================= TEAM QUEST: shared team XP goal with titles and rewards =================
+const TIERS=[
+ {xp:0,name:'Ragtag Squires',icon:'🪵',reward:'Your journey begins'},
+ {xp:500,name:'Wandering Party',icon:'🛡️',reward:'The Party Up team badge'},
+ {xp:1500,name:'Guild of Apprentices',icon:'🏚️',reward:'Unlocks the Guild Hall color theme'},
+ {xp:3000,name:'Indie Fellowship',icon:'✨',reward:'Golden confetti on every celebration'},
+ {xp:5000,name:'Rising Studio',icon:'🐉',reward:'Unlocks the Dragon Fire color theme'},
+ {xp:8000,name:'Knights of the Code',icon:'⚔️',reward:'The Knights of the Code team badge'},
+ {xp:12000,name:'Castle Builders',icon:'🏰',reward:'Unlocks the Royal Castle color theme'},
+ {xp:18000,name:'Realm Shapers',icon:'🌌',reward:'Unlocks the Starlight color theme'},
+ {xp:26000,name:'Legendary Studio',icon:'👑',reward:'A golden crown on everyone\'s team card'}];
+function teamXP(){let t=0,mine=false;for(const id of Object.keys(TEAM)){if(id===ME){t+=xp();mine=true}else t+=Number(TEAM[id].xp)||0}return mine?t:t+xp()}
+function tierIdx(x){let i=0;TIERS.forEach((T,k)=>{if(x>=T.xp)i=k});return i}
+const teamThemeOK=k=>{const t=THEMES[k];return !t||!t.team||teamXP()>=t.team};
+function railFill(x){const i=tierIdx(x);if(i>=TIERS.length-1)return 100;const a=TIERS[i].xp,b=TIERS[i+1].xp;return (i+(x-a)/(b-a))/(TIERS.length-1)*100}
+function renderTeamRail(){const el=$('teamrail');if(!el)return;const x=teamXP(),i=tierIdx(x),nx=TIERS[i+1],f=railFill(x);
+ el.innerHTML=`<div class="trhead">TEAM<br>QUEST</div><div class="trbar"><div class="trfill" style="--f:${f}%"></div>${TIERS.map((T,k)=>`<span class="trmark ${x>=T.xp?'got':''}" style="--p:${k/(TIERS.length-1)*100}%" title="${esc(T.name)}: ${T.xp.toLocaleString()} XP">${T.icon}</span>`).join('')}</div>
+ <div class="trtitle">${esc(TIERS[i].name)}</div><div class="trxp">${x.toLocaleString()} XP</div><div class="trnext">${nx?`${(nx.xp-x).toLocaleString()} to go`:'Max rank!'}</div>`;
+ checkTeamTier()}
+function checkTeamTier(){const i=tierIdx(teamXP());if(typeof S.teamTier!=='number'){S.teamTier=i;return}if(i>S.teamTier){S.teamTier=i;save();const T=TIERS[i];setTimeout(()=>{celebrate('TEAM RANK UP!',`${T.icon} ${T.name} · ${T.reward}`);play('world')},600)}}
+function openTeamQuest(){const x=teamXP(),i=tierIdx(x),ids=Object.keys(TEAM).length?Object.keys(TEAM):[ME||'me'];
+ const parts=ids.map(id=>({id,n:id===ME||id==='me'?'You':(TEAM[id].name||'Teammate'),v:id===ME||id==='me'?xp():Number(TEAM[id].xp)||0})).sort((a,b)=>b.v-a.v);
+ $('tqbody').innerHTML=`<p class="lead" style="margin-top:0">Everything anyone on the team learns adds to the Team Quest. Reach each marker to earn a new team title and a reward for everyone.</p>
+ <div class="tqnow"><span class="tqicon">${TIERS[i].icon}</span><div><small>YOUR TEAM IS</small><b>${esc(TIERS[i].name)}</b><span class="meta">${x.toLocaleString()} team XP${TIERS[i+1]?` · ${(TIERS[i+1].xp-x).toLocaleString()} XP to ${esc(TIERS[i+1].name)}`:''}</span></div></div>
+ <h4>Who helped</h4><div class="tqparts">${parts.map(p=>`<div><span>${esc(p.n)}</span><div class="bar"><i style="width:${x?p.v/x*100:0}%"></i></div><b>${p.v.toLocaleString()}</b></div>`).join('')}</div>
+ <h4>Milestones and rewards</h4><div class="tqlist">${TIERS.map((T,k)=>`<div class="tqrow ${x>=T.xp?'got':k===i+1?'next':''}"><span class="tqicon sm">${T.icon}</span><div><b>${esc(T.name)}</b><span class="meta">${T.xp.toLocaleString()} XP · ${esc(T.reward)}</span></div><span class="tqst">${x>=T.xp?'✅ Earned':k===i+1?`${(T.xp-x).toLocaleString()} to go`:'🔒'}</span></div>`).join('')}</div>`;
+ $('tqdlg').classList.add('show')}
+$('teamrail').onclick=openTeamQuest;$('teamrail').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTeamQuest()}};
+Object.assign(THEMES,{
+ guild:{name:'Guild Hall',s:'dark',team:1500,v:['#2a1f17','#35281e','#f5e9d6','#c2ad90','#4d3a2a','#e0a83a','#d9643a','#ff9a6e','#7cc47a','#1c140e','#f5e9d6']},
+ dragon:{name:'Dragon Fire',s:'dark',team:5000,v:['#1f0f10','#2b1516','#fbe9e4','#c9a19b','#4a2224','#ffb02e','#ff4d2e','#ff8a70','#6fd39a','#140909','#fbe9e4']},
+ royal:{name:'Royal Castle',s:'dark',team:12000,v:['#1d1530','#271d40','#f1ebff','#b9aedb','#3d2f66','#f2c14e','#b46cff','#d3a6ff','#6fe0b0','#130d22','#f1ebff']},
+ starlight:{name:'Starlight',s:'dark',team:18000,v:['#0d1630','#142046','#eaf2ff','#a3b5dd','#24345f','#ffd86b','#5ec8ff','#9fdcff','#7ee0a8','#080e22','#eaf2ff']}});
+
+document.addEventListener('click',e=>{if(e.target.closest('[data-tq]'))openTeamQuest()});
+applyOpts();
 // ---------- every pop-up gets an X; Back button returns to where you were ----------
 function closeDlg(d){if(!d)return;if(d.id==='pdlg'){closeVideo();return}if(d.id==='npdlg'){npClose();return}if(d.id==='cardlg'){try{cardField()}catch(e){}closeCard();return}d.classList.remove('show')}
 for(const box of document.querySelectorAll('.dlg>div')){const b=document.createElement('button');b.className='dlgx';b.type='button';b.setAttribute('aria-label','Close');b.title='Close';b.textContent='✕';b.onclick=()=>closeDlg(box.parentElement);box.prepend(b)}
