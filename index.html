@@ -253,6 +253,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
  <div class="wrap acbody"><div class="tyrow"><input class="fld" id="nq" placeholder="Search your notes"><button class="go" id="nnew">+ New note</button></div><div class="nlist" id="nlist"></div></div>
 </section>
 <div class="dlg" id="cardlg"><div class="obox"><div id="cardbody"></div><div class="row"><button class="mini danger" id="cdelete">Delete card</button><button class="go" id="cclose2">Done</button></div></div></div>
+<div class="dlg" id="lbdlg"><div class="obox"><img id="lbimg" alt="Full size picture"><div class="row"><a class="go btnlink" id="lbdl" download>Download</a></div></div></div>
 <section id="studio" hidden>
  <div class="achead"><div class="wrap"><h1>Game Studio</h1><p>Build your real game step by step, and trade jobs with your teammate.</p><div class="stats" id="gstats"></div><nav class="actabs" id="gtabs"></nav></div></div>
  <div class="wrap acbody" id="gbody"></div>
@@ -682,6 +683,27 @@ kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-ra
 .dlgx:hover,.dlgx:focus-visible{border-color:var(--hot);color:var(--hot-ink)}
 .npbox .dlgx{position:absolute;top:10px;right:10px;margin:0;float:none}.npbox .nphead{padding-right:44px}
 .topnav #backbtn{font-weight:800}
+</style>
+<style>
+.chatwrap{background:var(--panel);border:2px solid var(--line);border-radius:16px;display:flex;flex-direction:column;height:max(420px,calc(100vh - 390px));overflow:hidden}
+.chatwrap.cdrop{border-color:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 30%,transparent)}
+.chatwrap>.meta{margin:0;padding:4px 14px 10px;font-size:12px}
+.chatlist{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cday{align-self:center;font-size:12px;font-weight:800;color:var(--mute);background:var(--bg);border-radius:999px;padding:3px 12px;margin:6px 0}
+.cmsg{display:flex;gap:8px;align-items:flex-start;max-width:min(680px,92%)}.cmsg.me{align-self:flex-end;flex-direction:row-reverse}
+.cmsg .kav{width:32px;height:32px;font-size:14px;flex:none}
+.cbub{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 12px;min-width:0}.cmsg.me .cbub{background:color-mix(in srgb,var(--gold) 18%,var(--panel));border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
+.chead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.chead .meta{margin:0;font-size:12px}
+.cacts{margin-left:auto;display:flex;gap:4px;opacity:0;transition:opacity .15s}.cmsg:hover .cacts,.cmsg:focus-within .cacts{opacity:1}
+.cact{all:unset;cursor:pointer;font-size:12px;font-weight:700;color:var(--mute);padding:0 4px}.cact:hover,.cact:focus-visible{color:var(--hot-ink)}
+.ctext{white-space:normal;word-break:break-word;margin-top:2px}.ctext a{word-break:break-all}
+.cimg{all:unset;cursor:zoom-in;display:block;margin-top:6px}.cimg img{display:block;max-width:min(280px,100%);max-height:240px;border-radius:10px;border:2px solid var(--line)}
+.cfile{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:8px 10px}.cfile .meta{margin:0}
+.chatpend{display:flex;gap:10px;align-items:center;padding:8px 14px;border-top:2px solid var(--line);font-size:14px}.chatpend img{height:48px;border-radius:8px}
+.chatbox{display:flex;gap:8px;align-items:flex-end;padding:10px 14px;border-top:2px solid var(--line)}
+.chatbox textarea{flex:1;margin:0;resize:none;min-height:44px;max-height:180px;line-height:1.4}.chatbox .mini{min-height:44px;font-size:18px}
+.chatn{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--hot);color:#fff;font-size:12px;font-weight:800;margin-left:6px;vertical-align:middle}
+#lbdlg>div{max-width:96vw;max-height:94vh;text-align:center}#lbimg{max-width:100%;max-height:78vh;border-radius:10px;display:block;margin:0 auto 10px}
 </style>
 <script type="module">
 {
@@ -1129,7 +1151,7 @@ function push(){if(!ready||!ref||!dirty)return;if(busy){st=setTimeout(push,500);
  try{[A,AU,FS]=await Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')])}
  catch(e){gate('Could not load. Check your internet connection and refresh.',false);return}
  const app=A.initializeApp(cfg),auth=AU.getAuth(app),db=FS.getFirestore(app);
- FB={setDoc:FS.setDoc,deleteDoc:FS.deleteDoc,doc:(c,id)=>FS.doc(db,c,id)};
+ FB={setDoc:FS.setDoc,deleteDoc:FS.deleteDoc,doc:(c,id)=>FS.doc(db,c,id),getDoc:(c,id)=>FS.getDoc(FS.doc(db,c,id))};
  $('gin').onclick=async()=>{const pr=new AU.GoogleAuthProvider();try{await AU.signInWithPopup(auth,pr)}catch(e){if(e.code==='auth/popup-blocked')AU.signInWithRedirect(auth,pr);else gate('Sign-in didn\'t work: '+(e.code||e.message),true)}};
  const clearLocal=()=>{try{localStorage.removeItem('devquest');localStorage.removeItem('dq-owner')}catch(e){}};
  $('out').onclick=()=>AU.signOut(auth).then(()=>{clearLocal();location.reload()});
@@ -1147,6 +1169,7 @@ function push(){if(!ready||!ref||!dirty)return;if(busy){st=setTimeout(push,500);
   const denied=e=>{if(e&&e.code==='permission-denied')gate(`${user.email} isn't on the team list. Ask the owner to add it in the Firebase rules.`,false);else status('Saved on this device for now')};
   unsub.push(FS.onSnapshot(FS.collection(db,'team'),q=>{const t={};q.forEach(d=>{t[d.id]=d.data()});TEAM=t;renderTeam();if(!document.activeElement.matches('textarea,input'))keepY(()=>renderWorld())},denied));
   unsub.push(FS.onSnapshot(FS.collection(db,'board'),onBoard,onBoardErr));
+  unsub.push(FS.onSnapshot(FS.query(FS.collection(db,'chat'),FS.orderBy('at','desc'),FS.limit(150)),onChat,onChatErr));
   unsub.push(FS.onSnapshot(ref,s=>{
    if(!ready){ready=true;
     if(s.exists()){const loc=S;S=norm(s.data());if(S.nick)MYNAME=S.nick;renderProfile();if(dirty){Object.assign(S.done,loc.done);if(loc.path)S.path=loc.path;push()}else pushTeam()}
@@ -2382,7 +2405,7 @@ function route(){
  if(h.startsWith('#world-')||h==='#quest'){showView('questv');const k=h.replace('#world-','');if(BY[k]&&cur!==BY[k])openWorld(k,false);else render()}
  else if(h.startsWith('#cs')){showView('acad');AC.tab=h.slice(4)||'lessons';if(!ACTABS.some(t=>t[0]===AC.tab))AC.tab='lessons';renderAcad()}
  else if(h==='#stats'){showView('statsv');renderStats()}
- else if(h.startsWith('#studio')){GTAB=(h==='#studio-jobs'||h==='#studio-board')?'board':h==='#studio-team'?'team':'game';showView('studio');renderStudio()}
+ else if(h.startsWith('#studio')){GTAB=(h==='#studio-jobs'||h==='#studio-board')?'board':h==='#studio-team'?'team':h==='#studio-chat'?'chat':'game';showView('studio');renderStudio()}
  else if(h==='#notes'){showView('notes');renderNotes()}
  else if(h==='#review'){showView('review');renderReview()}
  else if(h==='#hub'){showView('hub');renderMenu()}
@@ -2396,7 +2419,7 @@ function renderMenu(){
  $('mquest').textContent=P?(n?`Next up: ${n.w.name}, ${n.it.t}`:'Your path is complete!'):'Pick your path to start';
  const s=acadStats();$('mcs').textContent=`${s.seen}/${CS.length} lessons · ${s.passed}/${CS.length} quizzes passed · ${s.known} cards known · ${dueCount()} cards due today`;
  renderHome();
- try{const g=G(),J=Object.values(BOARD),forMe=J.filter(c=>c.who===ME&&c.st!=='done').length,check=J.filter(c=>c.st==='review').length;$('mgame').textContent=`${g.name||'My Game'}: ${gameDone()}/${g.ms.length} milestones`+(forMe?` · ${forMe} card${forMe>1?'s':''} for you`:'')+(check?` · ${check} in review`:'');const b=A().review[weekId()]||0;$('mrev').textContent=b>=70?`Passed this week (${b}%)`:b?`Best this week: ${b}% (need 70%)`:'Not done this week yet'}catch(e){}
+ try{const g=G(),J=Object.values(BOARD),forMe=J.filter(c=>c.who===ME&&c.st!=='done').length,check=J.filter(c=>c.st==='review').length;$('mgame').textContent=`${g.name||'My Game'}: ${gameDone()}/${g.ms.length} milestones`+(forMe?` · ${forMe} card${forMe>1?'s':''} for you`:'')+(check?` · ${check} in review`:'')+(unread()?` · ${unread()} new message${unread()>1?'s':''}`:'');const b=A().review[weekId()]||0;$('mrev').textContent=b>=70?`Passed this week (${b}%)`:b?`Best this week: ${b}% (need 70%)`:'Not done this week yet'}catch(e){}
  try{const nd=Object.keys(S.docs||{}).length;$('mnotes').textContent=nd?`${nd} note${nd>1?'s':''}`:'No notes yet'}catch(e){}
  try{const due=dueCount()+XA_IDS.reduce((a,k)=>a+xDue(k).length,0),rv=A().review[weekId()]||0,lessons=acadStats().seen+XA_IDS.reduce((a,k)=>a+xStats(k).seen,0),total=CS.length+XA_IDS.reduce((a,k)=>a+ACADS[k].topics.length,0);$('mhub').textContent=`${lessons}/${total} lessons · ${due} cards due · weekly review ${rv>=70?'passed':'not done yet'}`;$('hubstats').innerHTML=[[lessons,total,'lessons done'],[due,'','cards due today'],[rv?rv+'%':'-','','review this week'],[streak(),'','day streak']].map(([a,b,l])=>`<div class="stat"><b>${a}${b!==''?`<small>/${b}</small>`:''}</b><span>${l}</span></div>`).join('')}catch(e){}
  for(const k of XA_IDS){const x=xStats(k),n=ACADS[k].topics.length;$('mx-'+k).textContent=`${x.seen}/${n} lessons · ${x.passed}/${n} quizzes passed · ${xDue(k).length} cards due`}
@@ -2860,8 +2883,9 @@ function logFeed(t){if(!teamRef||!ME)return;const f=[...((TEAM[ME]||{}).feed||[]
 function renderStudio(){
  if($('studio').hidden)return;const g=G(),C=Object.values(BOARD);
  $('gstats').innerHTML=[[gameDone(),g.ms.length,'milestones done'],[C.filter(c=>c.st==='doing').length,'','cards in progress'],[C.filter(c=>c.who===ME&&c.st!=='done').length,'','cards for you'],[Object.keys(TEAM).length,'','on the team']].map(([a,b,l])=>`<div class="stat"><b>${a}${b!==''?`<small>/${b}</small>`:''}</b><span>${l}</span></div>`).join('');
- $('gtabs').innerHTML=[['game','My Game'],['board','Team Board'],['team','Team']].map(([t,n])=>`<a href="#studio-${t}" class="${GTAB===t?'on':''}">${n}</a>`).join('');
- $('gbody').innerHTML=GTAB==='board'?boardTab():GTAB==='team'?teamTab():gameTab()}
+ $('gtabs').innerHTML=[['game','My Game'],['board','Team Board'],['chat','Chat <span class="chatn" data-chatn hidden></span>'],['team','Team']].map(([t,n])=>`<a href="#studio-${t}" class="${GTAB===t?'on':''}">${n}</a>`).join('');
+ $('gbody').innerHTML=GTAB==='board'?boardTab():GTAB==='team'?teamTab():GTAB==='chat'?chatTab():gameTab();
+ if(GTAB==='chat'){renderChatList();showPend();markSeen()}chatBadge()}
 const RULES_SNIP=`    // Team Board: everyone on the team can add and move cards
     match /board/{card} {
       allow read, write: if onTeam();
@@ -2956,6 +2980,76 @@ document.addEventListener('click',e=>{
  if(e.target.id==='dadd'){const n=$('dn').value.trim(),u=$('du').value.trim();if(!okDiscord(u)){toast('That is not a Discord link','In Discord, right-click the channel and pick Copy Link.',false);return}
   writeMine('discord',[...((TEAM[ME]||{}).discord||[]).filter(d=>d.u!==u),{n:(n||'Discord channel').slice(0,40),u,kind:$('dk').value}]);toast('Channel added','Your teammates can see it too.',false)}
  const d=e.target.closest('[data-ddel]');if(d)writeMine('discord',((TEAM[ME]||{}).discord||[]).filter(x=>x.u!==d.dataset.ddel))});
+
+// ================= TEAM CHAT =================
+let CHAT=[],CHATOK=false,CHATERR='',PEND=null,CHATSEEN=Number(localStorage.getItem('dq-chatseen')||0),CHATFIRST=true;
+const FILE_MAX=700*1024;
+function onChat(snap){const L=[];snap.forEach(d=>L.push({id:d.id,...d.data()}));L.sort((a,b)=>a.at-b.at);
+ const fresh=L.filter(m=>m.by!==ME&&m.at>CHATSEEN&&!CHAT.some(x=>x.id===m.id));CHAT=L;CHATOK=true;CHATERR='';
+ if(!CHATFIRST&&fresh.length&&!(GTAB==='chat'&&!$('studio').hidden)){const m=fresh[fresh.length-1];toast(`💬 ${m.n||'Teammate'}`,(m.t||(m.att?'sent '+(m.att.kind==='image'?'a picture':'a file'):'')).slice(0,80),false);play('tap')}
+ CHATFIRST=false;if(GTAB==='chat'&&!$('studio').hidden)markSeen();renderChatList();chatBadge()}
+function onChatErr(e){CHATERR=(e&&e.code)||'error';renderStudio()}
+function unread(){return CHAT.filter(m=>m.by!==ME&&m.at>CHATSEEN).length}
+function markSeen(){const last=CHAT.length?CHAT[CHAT.length-1].at:0;if(last>CHATSEEN){CHATSEEN=last;try{localStorage.setItem('dq-chatseen',String(last))}catch(e){}}chatBadge()}
+function chatBadge(){const n=unread();document.querySelectorAll('[data-chatn]').forEach(e=>{e.textContent=n?String(n):'';e.hidden=!n});try{$('mgame').dataset.unread=n}catch(e){}}
+const fmtSize=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+function linkify(t){return esc(t).replace(/(https?:\/\/[^\s<]+)/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(/\n/g,'<br>')}
+function chatTab(){
+ if(!ME)return '<p class="lead">Sign in to use the team chat.</p>';
+ if(CHATERR==='permission-denied')return `<div class="setupbox"><h3>One-time setup: turn on team chat</h3><p>The chat needs one more small change to your Firebase rules, like the Team Board did.</p><ol><li>Go to <b>console.firebase.google.com</b>, open Dev Quest, click <b>Firestore Database</b>, then <b>Rules</b>.</li><li>Paste this just above the last two <code>}</code> brackets:</li></ol><pre class="code"><code>${esc(CHAT_RULES)}</code></pre><button class="mini" id="cpchat">Copy this</button><ol start="3"><li>Click <b>Publish</b>, then press <b>Ctrl + Shift + R</b> here.</li></ol></div>`;
+ return `<div class="chatwrap"><div class="chatlist" id="chatlist">${CHATOK?'':'<p class="meta">Loading messages…</p>'}</div>
+ <div class="chatpend" id="chatpend" hidden></div>
+ <div class="chatbox" id="chatbox"><button class="mini" id="chatatt" title="Attach a picture or file">📎</button><input type="file" id="chatfile" hidden>
+ <textarea class="fld" id="chatin" rows="1" maxlength="2000" placeholder="Message your team… (Enter to send, Shift+Enter for a new line, paste or drop pictures)"></textarea><button class="go" id="chatsend">Send</button></div>
+ <p class="meta">Pictures and files up to 700 KB upload straight into the chat. For bigger files, paste a Google Drive or Discord link.</p></div>`}
+function renderChatList(){const el=$('chatlist');if(!el)return;const atBottom=el.scrollHeight-el.scrollTop-el.clientHeight<80;let day='';
+ el.innerHTML=CHAT.length?CHAT.map(m=>{const d=new Date(m.at).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});const sep=d!==day?`<div class="cday">${esc(d)}</div>`:'';day=d;const mine=m.by===ME;
+  const att=m.att?(m.att.kind==='image'?`<button class="cimg" data-cimg="${esc(m.att.id)}" title="Open full size"><img src="${esc(m.att.thumb||'')}" alt="${esc(m.att.name||'picture')}"></button>`:`<div class="cfile"><span>📄 ${esc(m.att.name)}</span><span class="meta">${fmtSize(m.att.size||0)}</span><button class="mini" data-cdl="${esc(m.att.id)}">Download</button></div>`):'';
+  return sep+`<div class="cmsg ${mine?'me':''}"><span class="kav">${esc((m.n||'?').charAt(0).toUpperCase())}</span><div class="cbub"><div class="chead"><b>${esc(mine?'You':m.n||'Teammate')}</b><span class="meta">${new Date(m.at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</span>
+  <span class="cacts">${m.t?`<button class="cact" data-ccopy="${esc(m.id)}" title="Copy text">Copy</button>`:''}${mine?`<button class="cact" data-cdel="${esc(m.id)}" title="Delete message">Delete</button>`:''}</span></div>${m.t?`<div class="ctext">${linkify(m.t)}</div>`:''}${att}</div></div>`}).join(''):'<p class="meta">No messages yet. Say hi to your team!</p>';
+ if(atBottom||el.dataset.first!=='1'){el.scrollTop=el.scrollHeight;el.dataset.first='1'}}
+const CHAT_RULES=`    // Team chat: everyone on the team can read and post; only the sender can delete
+    match /chat/{msg} {
+      allow read, create: if onTeam();
+      allow update, delete: if onTeam() && resource.data.by == request.auth.uid;
+    }
+    match /chatfile/{f} {
+      allow read, create: if onTeam();
+      allow delete: if onTeam() && resource.data.by == request.auth.uid;
+    }`;
+const readURL=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
+function shrink(src,max,q){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.imageSmoothingEnabled=k<1;x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL(/png|gif/.test(src.slice(0,30))&&c.width*c.height<300000?'image/png':'image/jpeg',q))};im.onerror=()=>res('');im.src=src})}
+async function attach(f){if(!f)return;try{
+ if(/^image\//.test(f.type)){const src=await readURL(f);let full=await shrink(src,1600,.82);if(full.length>FILE_MAX*1.37)full=await shrink(src,1100,.7);if(full.length>FILE_MAX*1.37){toast('Picture too big','Try a smaller picture or share a link.',false);return}
+  PEND={kind:'image',name:f.name||'picture.png',size:Math.round(full.length*.75),data:full,thumb:await shrink(src,320,.7)}}
+ else{if(f.size>FILE_MAX){toast('File too big for the chat',`It's ${fmtSize(f.size)}. Upload it to Google Drive and paste the link instead.`,false);return}PEND={kind:'file',name:f.name,size:f.size,data:await readURL(f)}}
+ showPend()}catch(e){toast('Could not attach that file','Try again.',false)}}
+function showPend(){const p=$('chatpend');if(!p)return;p.hidden=!PEND;p.innerHTML=PEND?`${PEND.kind==='image'?`<img src="${PEND.thumb}" alt="">`:'📄'}<span>${esc(PEND.name)} · ${fmtSize(PEND.size)}</span><button class="mini" id="pendx">Remove</button>`:''}
+async function sendChat(){const t=$('chatin').value.trim();if(!t&&!PEND)return;if(!FB||!FB.doc){toast('Not connected','Sign in and try again.',false);return}
+ const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),msg={by:ME,n:MYNAME,t:t.slice(0,2000),at:Date.now()};
+ $('chatsend').disabled=true;
+ try{if(PEND){const fid='f'+id;await FB.setDoc(FB.doc('chatfile',fid),{by:ME,name:PEND.name,type:PEND.kind,data:PEND.data,at:Date.now()});msg.att={id:fid,kind:PEND.kind,name:PEND.name,size:PEND.size,...(PEND.thumb?{thumb:PEND.thumb}:{})}}
+  await FB.setDoc(FB.doc('chat',id),msg);$('chatin').value='';PEND=null;showPend();autoGrow();play('tick')}
+ catch(e){toast('Message not sent',e.code==='permission-denied'?'The Firebase rules need the chat update.':'Check your internet and try again.',false)}
+ $('chatsend').disabled=false;$('chatin').focus()}
+function autoGrow(){const t=$('chatin');if(!t)return;t.style.height='auto';t.style.height=Math.min(180,t.scrollHeight)+'px'}
+async function getFile(fid){const d=await FB.getDoc('chatfile',fid);if(!d.exists())throw new Error('gone');return d.data()}
+document.addEventListener('click',async e=>{const id=e.target.id;
+ if(id==='cpchat'){navigator.clipboard&&navigator.clipboard.writeText(CHAT_RULES).then(()=>toast('Copied','Now paste it into your Firebase rules.',false));return}
+ if($('studio').hidden||GTAB!=='chat')return;
+ if(id==='chatsend')sendChat();else if(id==='chatatt')$('chatfile').click();else if(id==='pendx'){PEND=null;showPend()}
+ let b;
+ if(b=e.target.closest('[data-ccopy]')){const m=CHAT.find(x=>x.id===b.dataset.ccopy);if(m)navigator.clipboard.writeText(m.t).then(()=>toast('Copied','',false))}
+ else if(b=e.target.closest('[data-cdel]')){const m=CHAT.find(x=>x.id===b.dataset.cdel);if(m&&confirm('Delete this message for everyone?')){FB.deleteDoc(FB.doc('chat',m.id)).catch(()=>{});if(m.att)FB.deleteDoc(FB.doc('chatfile',m.att.id)).catch(()=>{})}}
+ else if(b=e.target.closest('[data-cimg]')){try{const f=await getFile(b.dataset.cimg);$('lbimg').src=f.data;$('lbdl').href=f.data;$('lbdl').download=f.name||'picture';$('lbdlg').classList.add('show')}catch(x){toast('Could not open the picture','It may have been deleted.',false)}}
+ else if(b=e.target.closest('[data-cdl]')){try{const f=await getFile(b.dataset.cdl),a=document.createElement('a');a.href=f.data;a.download=f.name||'file';document.body.appendChild(a);a.click();a.remove()}catch(x){toast('Could not download the file','It may have been deleted.',false)}}});
+document.addEventListener('change',e=>{if(e.target.id==='chatfile'){attach(e.target.files[0]);e.target.value=''}});
+document.addEventListener('keydown',e=>{if(e.target.id==='chatin'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
+document.addEventListener('input',e=>{if(e.target.id==='chatin')autoGrow()});
+document.addEventListener('paste',e=>{if(!e.target.closest||!e.target.closest('#chatbox'))return;const it=[...(e.clipboardData||{}).items||[]].find(i=>i.kind==='file');if(it){e.preventDefault();attach(it.getAsFile())}});
+document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('.chatwrap')){e.preventDefault();e.target.closest('.chatwrap').classList.add('cdrop')}});
+document.addEventListener('dragleave',e=>{const w=e.target.closest&&e.target.closest('.chatwrap');if(w&&!w.contains(e.relatedTarget))w.classList.remove('cdrop')});
+document.addEventListener('drop',e=>{const w=e.target.closest&&e.target.closest('.chatwrap');if(!w||!e.dataTransfer.files.length)return;e.preventDefault();w.classList.remove('cdrop');attach(e.dataTransfer.files[0])});
 
 // ---------- every pop-up gets an X; Back button returns to where you were ----------
 function closeDlg(d){if(!d)return;if(d.id==='pdlg'){closeVideo();return}if(d.id==='npdlg'){npClose();return}if(d.id==='cardlg'){try{cardField()}catch(e){}closeCard();return}d.classList.remove('show')}

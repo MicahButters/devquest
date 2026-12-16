@@ -23,5 +23,15 @@ service cloud.firestore {
     match /board/{card} {
       allow read, write: if onTeam();
     }
+
+    // Team chat: everyone on the team can read and post; only the sender can delete
+    match /chat/{msg} {
+      allow read, create: if onTeam();
+      allow update, delete: if onTeam() && resource.data.by == request.auth.uid;
+    }
+    match /chatfile/{f} {
+      allow read, create: if onTeam();
+      allow delete: if onTeam() && resource.data.by == request.auth.uid;
+    }
   }
 }
