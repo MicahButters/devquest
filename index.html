@@ -141,7 +141,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 .cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .cheat>div{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px}
 </style>
-<nav class="topnav" id="topnav" hidden><button data-go="#menu">Menu</button><button data-go="#hub" id="hubbtn" hidden>Study Hub</button><b id="navtitle"></b><button id="srch2">Search</button><button id="opt2" class="cog" aria-label="Options" title="Options" style="order:9"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button><button class="avbtn" style="order:10" data-prof aria-label="Profile" title="Profile"><span class="av"></span></button></nav>
+<nav class="topnav" id="topnav" hidden><button id="backbtn" hidden title="Go back to where you were">← Back</button><button data-go="#menu">Menu</button><button data-go="#hub" id="hubbtn" hidden>Study Hub</button><b id="navtitle"></b><button id="srch2">Search</button><button id="opt2" class="cog" aria-label="Options" title="Options" style="order:9"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button><button class="avbtn" style="order:10" data-prof aria-label="Profile" title="Profile"><span class="av"></span></button></nav>
 <section id="menu" hidden>
  <div class="mhero"><div class="streakc" id="streakbox"></div><div class="scene" aria-hidden="true">
  <div class="moon"></div>
@@ -210,7 +210,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
  <h4>Name your teammate sees</h4>
  <div class="tyrow"><input class="fld" id="pnick" maxlength="30" placeholder="Your name"><button class="go" id="pnsave">Save</button></div>
  <h4>Profile</h4>
- <div class="plist"><button data-pgo="#stats">My stats and badges</button><button data-pgo="#quest" id="pchg">Change my learning path</button><button id="popts">Options</button><button id="pcred">Sources and credits</button></div>
+ <div class="plist"><button data-pgo="#stats">My stats and badges</button><button data-pgo="#quest" id="pchg">Change my learning path</button><button data-pgo="#notes">My notes</button><button id="popts">Options</button><button id="pcred">Sources and credits</button></div>
  <h4>Account</h4>
  <div class="plist"><button id="pswitch">Switch to another Google account</button><button id="pout" class="danger">Sign out</button></div>
  <p class="meta" style="margin:10px 0 0">Your progress is saved online to your Google account, so signing out won't lose anything.</p>
@@ -230,12 +230,29 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
   <h3 class="h3">Practice and progress</h3>
   <div class="mtiles hubtiles">
   <button class="mt" style="--c:#2ec4b6" data-go="#review"><h2>Weekly Review</h2><p>10 mixed questions so you never forget what you learned.</p><span class="meta" id="mrev"></span></button>
+  <button class="mt" style="--c:#e8b23a" data-go="#notes"><h2>My Notes</h2><p>Everything you write in the notepad: plans, story outlines, character sheets.</p><span class="meta" id="mnotes"></span></button>
   <button class="mt" style="--c:#5fd49a" data-go="#stats"><h2>My Stats</h2><p>Badges, streaks, your XP chart and world progress.</p><span class="meta" id="mst"></span></button>
   </div>
  </div>
 </section>
 <button class="credbtn" id="credbtn">📜 Sources &amp; Credits</button>
 <div class="dlg" id="cdlg"><div class="obox"><h3>Sources and credits</h3><div id="credbody"></div><div class="row"><button id="cclose">Close</button></div></div></div>
+<div class="dlg" id="npdlg"><div class="npbox">
+ <div class="nphead"><div style="flex:1;min-width:0"><p class="meta" id="npsrc" style="margin:0"></p><b id="npprompt"></b></div><span class="meta" id="npsaved"></span></div>
+ <input class="fld nptitle" id="nptitle" maxlength="80" placeholder="Note title">
+ <div class="nptools" role="toolbar" aria-label="Formatting">
+  <button data-cmd="bold" title="Bold"><b>B</b></button><button data-cmd="italic" title="Italic"><i>I</i></button><button data-cmd="underline" title="Underline"><u>U</u></button>
+  <button data-cmd="formatBlock|h2" title="Big heading">H1</button><button data-cmd="formatBlock|h3" title="Small heading">H2</button><button data-cmd="formatBlock|p" title="Normal text">Text</button>
+  <button data-cmd="insertUnorderedList" title="Bullet list">• List</button><button data-cmd="insertOrderedList" title="Numbered list">1. List</button><button data-cmd="formatBlock|blockquote" title="Quote">❝ Quote</button>
+ </div>
+ <div class="npbody" id="npbody" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="true" data-ph="Start writing… It saves by itself."></div>
+ <div class="npfoot"><span class="meta" id="npwc"></span><button class="mini danger" id="npdel">Delete note</button><button class="go" id="npclose">Done</button></div>
+</div></div>
+<section id="notes" hidden>
+ <div class="achead"><div class="wrap"><h1>My Notes</h1><p>Everything you've written in Dev Quest: story outlines, plans, character sheets and more.</p><div class="stats" id="nstats"></div></div></div>
+ <div class="wrap acbody"><div class="tyrow"><input class="fld" id="nq" placeholder="Search your notes"><button class="go" id="nnew">+ New note</button></div><div class="nlist" id="nlist"></div></div>
+</section>
+<div class="dlg" id="cardlg"><div class="obox"><div id="cardbody"></div><div class="row"><button class="mini danger" id="cdelete">Delete card</button><button class="go" id="cclose2">Done</button></div></div></div>
 <section id="studio" hidden>
  <div class="achead"><div class="wrap"><h1>Game Studio</h1><p>Build your real game step by step, and trade jobs with your teammate.</p><div class="stats" id="gstats"></div><nav class="actabs" id="gtabs"></nav></div></div>
  <div class="wrap acbody" id="gbody"></div>
@@ -613,6 +630,59 @@ kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-ra
 #cdlg h4{margin:18px 0 8px}
 @media(max-width:700px){.credbtn{padding:8px 14px;font-size:14px}}
 </style>
+<style>
+.npbtn{all:unset;cursor:pointer;flex:none;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;border:2px solid var(--line);background:var(--panel);color:var(--ink);white-space:nowrap}
+.npbtn:hover,.npbtn:focus-visible{border-color:var(--gold)}.npbtn.has{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 20%,var(--panel))}
+#npdlg{padding:12px}
+.npbox{background:var(--panel);color:var(--ink);border:3px solid var(--gold);border-radius:18px;width:min(860px,100%);height:min(88vh,900px);display:flex;flex-direction:column;gap:10px;padding:16px}
+.nphead{display:flex;gap:12px;align-items:flex-start}.nphead b{display:block;font-size:16px;line-height:1.35}
+.nptitle{font:700 22px var(--hfont);margin:0}
+.nptools{display:flex;flex-wrap:wrap;gap:6px}.nptools button{min-height:34px;padding:4px 10px;font-size:14px;border-width:2px;border-color:var(--line)}
+.npbody{flex:1;overflow:auto;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:16px 18px;font-size:17px;line-height:1.65;outline:none}
+.npbody:focus{border-color:var(--gold)}.npbody:empty::before{content:attr(data-ph);color:var(--mute)}
+.npbody h2{font-size:26px;margin:.4em 0}.npbody h3{font-size:20px;margin:.4em 0}.npbody blockquote{border-left:4px solid var(--gold);margin:.5em 0;padding-left:12px;color:var(--mute)}
+.npfoot{display:flex;gap:10px;align-items:center}.npfoot .meta{margin:0;flex:1}
+.nlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px}
+.ncard{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.ncard:hover,.ncard:focus-visible{border-color:var(--gold)}.ncard p{margin:4px 0 0;font-size:14px;color:var(--mute)}.ncard.lvn{cursor:default}
+.nlist .h3{grid-column:1/-1}
+.mini.danger{border-color:var(--hot);color:var(--hot-ink)}
+</style>
+<style>
+.setupbox{background:var(--panel);border:3px solid var(--gold);border-radius:16px;padding:18px}.setupbox ol{padding-left:22px}
+.bfilters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.bfilters .fld{width:auto;margin:0}
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(205px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px;align-items:start}
+.kcol{background:color-mix(in srgb,var(--line) 45%,var(--bg));border-radius:14px;padding:10px;min-height:220px;border:2px dashed transparent}
+.kcol.kover{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--bg))}
+.khead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.khead span{font-weight:800;color:var(--mute)}
+.kadd .fld{margin:0 0 8px;padding:8px 10px;font-size:14px}
+.kcards{display:grid;gap:8px}.kempty{text-align:center;margin:20px 0}
+.kcard{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:10px;cursor:grab;display:flex;flex-direction:column;gap:6px;border-left:5px solid var(--line)}
+.kcard:hover,.kcard:focus-visible{border-color:var(--gold);outline:none}.kcard.dragging{opacity:.5}
+.kcard.pri-high{border-left-color:var(--hot)}.kcard.pri-med{border-left-color:var(--gold)}.kcard.pri-low{border-left-color:var(--done)}
+.ktag{align-self:flex-start;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--t) 22%,var(--panel));color:var(--ink);border:1px solid var(--t)}
+.kmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mute)}.kmeta .late{color:var(--hot-ink);font-weight:800}.kmeta .hp{color:var(--hot-ink);font-weight:800}
+.kav{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1b2a29;font-weight:800;font-size:12px}.kav.big{width:42px;height:42px;font-size:18px}
+#cardlg>div{max-width:min(720px,96vw);max-height:90vh;overflow:auto}
+.cgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}.cgrid2 label,#cardbody>label{display:block;font-weight:700;font-size:14px}.cgrid2 .fld{margin-top:4px}
+#cardbody textarea{min-height:110px}
+.cmts{display:grid;gap:8px;margin:6px 0 10px}.cmt{background:var(--bg);border-radius:10px;padding:8px 10px}.cmt p{margin:2px 0 0}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.dlist{display:grid;gap:8px}.dcard{background:var(--panel);border:2px solid #5865f2;border-radius:14px;padding:12px}
+.btnlink{display:inline-flex;align-items:center;text-decoration:none;border-radius:999px}.dcard .go.btnlink{background:#5865f2;color:#fff;padding:8px 16px;font-weight:800}
+.dcard .mini.btnlink{border:2px solid var(--line);padding:6px 12px;color:var(--ink);font-weight:700;font-size:14px}
+.dadd{margin-top:10px;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:10px 14px}.dadd summary{cursor:pointer;font-weight:800}.dadd ol{padding-left:20px}
+.feed{display:grid;gap:6px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px;max-height:420px;overflow:auto}.feed>div{font-size:14px}
+.mates{display:grid;gap:10px}.mate2{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.mhead{display:flex;gap:10px;align-items:center}.mate2 .meta{margin:0}
+</style>
+<style>
+.dlg>div{position:relative}
+.dlgx{position:sticky;top:-6px;float:right;margin:-10px -10px 0 8px;z-index:2;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:18px;line-height:1;background:var(--panel);color:var(--ink);border:2px solid var(--line)}
+.dlgx:hover,.dlgx:focus-visible{border-color:var(--hot);color:var(--hot-ink)}
+.npbox .dlgx{position:absolute;top:10px;right:10px;margin:0;float:none}.npbox .nphead{padding-right:44px}
+.topnav #backbtn{font-weight:800}
+</style>
 <script type="module">
 {
 const C={code:'#2a9d8f',art:'#ff6b4a',design:'#e8b23a',sound:'#8e6bd8',ship:'#3d7bd9',story:'#c0577e'};
@@ -915,7 +985,7 @@ const PER=200;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let S={done:{},notes:{},open:{},path:null,vpos:{}};
-const norm=d=>({nick:(d&&typeof d.nick==='string'&&d.nick)||undefined,done:{...(d&&d.done||{})},notes:{...(d&&d.notes||{})},open:{...(d&&d.open||{})},path:(d&&PATHS[d.path])?d.path:null,opts:(d&&d.opts&&typeof d.opts==='object')?{...d.opts}:undefined,vpos:(d&&d.vpos&&typeof d.vpos==='object')?{...d.vpos}:{},acad:(d&&d.acad&&typeof d.acad==='object')?JSON.parse(JSON.stringify(d.acad)):{},days:(d&&d.days&&typeof d.days==='object')?{...d.days}:{},lastXp:(d&&typeof d.lastXp==='number')?d.lastXp:undefined,lastP:d&&d.lastP!==undefined?d.lastP:undefined,badges:(d&&d.badges&&typeof d.badges==='object')?{...d.badges}:undefined,goal:(d&&Number(d.goal))||undefined});
+const norm=d=>({docs:(d&&d.docs&&typeof d.docs==='object')?JSON.parse(JSON.stringify(d.docs)):undefined,nick:(d&&typeof d.nick==='string'&&d.nick)||undefined,done:{...(d&&d.done||{})},notes:{...(d&&d.notes||{})},open:{...(d&&d.open||{})},path:(d&&PATHS[d.path])?d.path:null,opts:(d&&d.opts&&typeof d.opts==='object')?{...d.opts}:undefined,vpos:(d&&d.vpos&&typeof d.vpos==='object')?{...d.vpos}:{},acad:(d&&d.acad&&typeof d.acad==='object')?JSON.parse(JSON.stringify(d.acad)):{},days:(d&&d.days&&typeof d.days==='object')?{...d.days}:{},lastXp:(d&&typeof d.lastXp==='number')?d.lastXp:undefined,lastP:d&&d.lastP!==undefined?d.lastP:undefined,badges:(d&&d.badges&&typeof d.badges==='object')?{...d.badges}:undefined,goal:(d&&Number(d.goal))||undefined});
 try{const s=JSON.parse(localStorage.getItem('devquest')||'null');if(s&&s.done)S=norm(s)}catch(e){}
 
 // the active path: picked, or Game Developer for anyone with progress from before paths existed
@@ -962,7 +1032,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-csgo]');if
 const fmtT=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
 function itemRow(it){
  if(it.v)return`<div class="task wrow ${isD(it.id)?'d':''}"><label class="tl"><input type="checkbox" data-id="${it.id}" ${isD(it.id)?'checked':''}><span>${esc(it.t)}${vLabel(it.v,it.st,it.en,resumeAt(it.v,it.st))}</span></label><button class="vplay" data-play="${it.v}" data-s="${it.st}" data-e="${it.en||0}" data-task="${it.id}" data-t="${esc(it.t.replace(/^Watch: /,''))}">${resumeAt(it.v,it.st)?'Resume':'Play'}</button><em>+${it.xp}</em></div>`;
- return`<label class="task ${isD(it.id)?'d':''} ${String(it.t).startsWith('Build:')?'brow':''}"><input type="checkbox" data-id="${it.id}" ${isD(it.id)?'checked':''}><span>${esc(it.t)}</span><em>+${it.xp}</em></label>`}
+ return`<label class="task ${isD(it.id)?'d':''} ${String(it.t).startsWith('Build:')?'brow':''}"><input type="checkbox" data-id="${it.id}" ${isD(it.id)?'checked':''}><span>${esc(it.t)}</span>${npBtn(it.id,it.t)}<em>+${it.xp}</em></label>`}
 function renderWorld(){
  const w=cur;if(!w||!P){$('world').innerHTML='';return}
  const[d,t]=wCount(w),op=wOpen(w);
@@ -979,7 +1049,7 @@ function renderWorld(){
  $('world').innerHTML=h;
  for(const ta of $('world').querySelectorAll('textarea'))ta.value=S.notes[ta.dataset.n]||'';
 }
-function render(){syncOpts();setPath();if(cur&&!PW.includes(cur))cur=null;if(!cur&&P){const n=nextUp();cur=n?n.w:PW[0]}renderPlayer();renderMap();renderWorld();renderTeam();renderMenu();renderAcad();renderStats();renderX();renderStudio();renderReview()}
+function render(){syncOpts();setPath();if(cur&&!PW.includes(cur))cur=null;if(!cur&&P){const n=nextUp();cur=n?n.w:PW[0]}renderPlayer();renderMap();renderWorld();renderTeam();renderMenu();renderAcad();renderStats();renderX();renderStudio();renderReview();renderNotes()}
 function openWorld(k,scroll){setPath();cur=PW.includes(BY[k])?BY[k]:PW[0]||null;render();if(cur&&location.hash!=='#world-'+cur.k)history.replaceState(null,'','#world-'+cur.k);if(scroll&&cur)$('world').scrollIntoView({behavior:'smooth'})}
 const keepY=f=>{const y=scrollY;f();scrollTo(0,y)};
 
@@ -1002,6 +1072,7 @@ function toggle(id,on){
   else if(it.ch)toast(l.boss?'Boss beaten!':'Challenge complete',`+${it.xp} XP`,true);
   else toast(`+${it.xp} XP`,it.t,true);
  }
+ if(on){if(!wasW&&wDone(w))logFeed(`cleared the world ${w.name}`);else if(!wasL&&lvDone(l))logFeed(`finished ${w.name}, level ${l.li+1}`)}
  if(on){floatXP(it.xp);if(lv>lv0)celebrate('LEVEL UP!',`You're level ${lv} · ${rank(xp())}`);else if(!wasW&&wDone(w))celebrate('WORLD CLEARED!',w.name)}
  play(!on?'untick':lv>lv0?'level':(!wasW&&wDone(w))?'world':((!wasL&&lvDone(l))||it.ch)?'chal':'tick');
  keepY(render);
@@ -1022,7 +1093,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{const c=e.target;if(c.matches('input[data-id]'))toggle(c.dataset.id,c.checked)});
 document.addEventListener('input',e=>{const a=e.target;if(a.matches('textarea[data-n]')){if(a.value)S.notes[a.dataset.n]=a.value;else delete S.notes[a.dataset.n];save(1200)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('pdlg').classList.contains('show'))closeVideo();for(const d of document.querySelectorAll('.dlg.show'))d.classList.remove('show')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(const d of document.querySelectorAll('.dlg.show'))closeDlg(d)}});
 
 
 // ---------- online saving (Firebase) ----------
@@ -1058,7 +1129,7 @@ function push(){if(!ready||!ref||!dirty)return;if(busy){st=setTimeout(push,500);
  try{[A,AU,FS]=await Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')])}
  catch(e){gate('Could not load. Check your internet connection and refresh.',false);return}
  const app=A.initializeApp(cfg),auth=AU.getAuth(app),db=FS.getFirestore(app);
- FB={setDoc:FS.setDoc};
+ FB={setDoc:FS.setDoc,deleteDoc:FS.deleteDoc,doc:(c,id)=>FS.doc(db,c,id)};
  $('gin').onclick=async()=>{const pr=new AU.GoogleAuthProvider();try{await AU.signInWithPopup(auth,pr)}catch(e){if(e.code==='auth/popup-blocked')AU.signInWithRedirect(auth,pr);else gate('Sign-in didn\'t work: '+(e.code||e.message),true)}};
  const clearLocal=()=>{try{localStorage.removeItem('devquest');localStorage.removeItem('dq-owner')}catch(e){}};
  $('out').onclick=()=>AU.signOut(auth).then(()=>{clearLocal();location.reload()});
@@ -1075,6 +1146,7 @@ function push(){if(!ready||!ref||!dirty)return;if(busy){st=setTimeout(push,500);
   ref=FS.doc(db,'users',ME);teamRef=FS.doc(db,'team',ME);
   const denied=e=>{if(e&&e.code==='permission-denied')gate(`${user.email} isn't on the team list. Ask the owner to add it in the Firebase rules.`,false);else status('Saved on this device for now')};
   unsub.push(FS.onSnapshot(FS.collection(db,'team'),q=>{const t={};q.forEach(d=>{t[d.id]=d.data()});TEAM=t;renderTeam();if(!document.activeElement.matches('textarea,input'))keepY(()=>renderWorld())},denied));
+  unsub.push(FS.onSnapshot(FS.collection(db,'board'),onBoard,onBoardErr));
   unsub.push(FS.onSnapshot(ref,s=>{
    if(!ready){ready=true;
     if(s.exists()){const loc=S;S=norm(s.data());if(S.nick)MYNAME=S.nick;renderProfile();if(dirty){Object.assign(S.done,loc.done);if(loc.path)S.path=loc.path;push()}else pushTeam()}
@@ -2104,7 +2176,7 @@ function xLessons(){const k=XA.aid,o=XS(k);
   const vids=t.videos.length?t.videos.map(([tt,id,st,en])=>`<div class="vid"><button class="vplay" data-play="${id}" data-s="${st}" data-e="${en||vEnd(id,st)}" data-task="x:${k}:${t.id}" data-t="${esc(tt)}">${resumeAt(id,st)?'Resume':'Play'}</button><span>${esc(tt)}${vLabel(id,st,en,resumeAt(id,st))}</span></div>`).join(''):'<p class="meta" style="margin:0">No video picked for this one yet. The steps below are enough to start, or use Find more on YouTube.</p>';
   return `<article class="lesson ${done?'done':''}" id="xl-${t.id}"><header><span class="num">${i+1}</span><div><h3>${esc(t.name)}</h3><p class="meta" style="margin:2px 0 0">${esc(t.learn)}</p></div>${q?`<span class="tag ${q>=80?'ok':''}">Quiz best ${q}%</span>`:''}</header>
   ${t.tip?`<p class="tipbox">${esc(t.tip)}</p>`:''}${vids}
-  <div style="margin-top:8px"><b>Practice steps</b> <span class="meta">(+5 XP each)</span>${t.steps.map((st,j)=>`<label class="task ${o.steps[t.id+'.'+j]?'d':''}"><input type="checkbox" data-xstep="${t.id}.${j}" ${o.steps[t.id+'.'+j]?'checked':''}><span>${esc(st)}</span><em>+5</em></label>`).join('')}</div>
+  <div style="margin-top:8px"><b>Practice steps</b> <span class="meta">(+5 XP each)</span>${t.steps.map((st,j)=>`<label class="task ${o.steps[t.id+'.'+j]?'d':''}"><input type="checkbox" data-xstep="${t.id}.${j}" ${o.steps[t.id+'.'+j]?'checked':''}><span>${esc(st)}</span>${npBtn(`x:${k}:${t.id}.${j}`,st)}<em>+5</em></label>`).join('')}</div>
   <div class="vrow"><label class="trow"><input type="checkbox" data-xseen="${t.id}" ${done?'checked':''}> I watched and understood this (+10 XP)</label></div>
   <div class="vrow"><a class="vbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(({blender:'Blender ',pixel:'Aseprite pixel art ',music:'game music ',design:'game design ',story:'game writing '})[k]+t.name+' tutorial')}" target="_blank" rel="noopener">Find more on YouTube</a>
   <button class="mini" data-xjump="cards|${t.id}">Flashcards</button><button class="mini" data-xjump="quiz|${t.id}">Quiz</button><button class="mini" data-xjump="challenges|${t.id}">Challenge</button></div></article>`}).join('')}
@@ -2224,17 +2296,11 @@ function G(){const a=A();if(!a.game||!Array.isArray(a.game.ms))a.game={name:'',m
 const gameDone=()=>G().ms.filter(m=>m.d).length;
 const gameMax=()=>G().ms.length*20;
 let GTAB='game';
-function renderStudio(){
- if($('studio').hidden)return;const g=G(),d=gameDone(),J=allJobs();
- $('gstats').innerHTML=[[d,g.ms.length,'milestones done'],[GPH.filter(([p])=>{const L=g.ms.filter(m=>m.ph===p);return L.length&&L.every(m=>m.d)}).length,GPH.length,'phases finished'],[J.filter(j=>j.st==='open').length,'','open jobs'],[J.filter(j=>j.st==='taken').length,'','jobs in progress']].map(([a,b,l])=>`<div class="stat"><b>${a}${b!==''?`<small>/${b}</small>`:''}</b><span>${l}</span></div>`).join('');
- $('gtabs').innerHTML=[['game','My Game'],['jobs','Job Board']].map(([t,n])=>`<a href="#studio-${t}" class="${GTAB===t?'on':''}">${n}</a>`).join('');
- $('gbody').innerHTML=GTAB==='jobs'?jobsTab():gameTab();
-}
 function gameTab(){const g=G();
  return `<p class="lead">Your real game, one milestone at a time. Each milestone done gives 20 XP. Change it however you like: rename, add or delete milestones.</p>
  <label class="fl">Game name<input class="fld" id="gname" value="${esc(g.name)}" placeholder="Name your game, like Mouse Musketeer" style="max-width:420px"></label>
  ${GPH.map(([p,pn])=>{const L=g.ms.filter(m=>m.ph===p),dn=L.filter(m=>m.d).length;return `<article class="lesson ${L.length&&dn===L.length?'done':''}"><header><div><h3>${pn}</h3><p class="meta" style="margin:2px 0 0">${dn} of ${L.length} done</p></div></header><div class="bar"><i style="width:${L.length?dn/L.length*100:0}%"></i></div>
-  ${L.map(m=>`<div class="task gms ${m.d?'d':''}"><input type="checkbox" data-gms="${m.id}" ${m.d?'checked':''} aria-label="${esc(m.t)}"><span>${esc(m.t)}${m.l?` <a class="mini2" href="${esc(m.l)}">Learn: ${esc(m.lt)}</a>`:''}</span><em>+20</em><button class="xdel" data-gdel="${m.id}" title="Delete this milestone" aria-label="Delete">×</button></div>`).join('')||'<p class="meta">Nothing here yet.</p>'}</article>`}).join('')}
+  ${L.map(m=>`<div class="task gms ${m.d?'d':''}"><input type="checkbox" data-gms="${m.id}" ${m.d?'checked':''} aria-label="${esc(m.t)}"><span>${esc(m.t)}${m.l?` <a class="mini2" href="${esc(m.l)}">Learn: ${esc(m.lt)}</a>`:''}</span>${npBtn('game:'+m.id,m.t)}<em>+20</em><button class="xdel" data-gdel="${m.id}" title="Delete this milestone" aria-label="Delete">×</button></div>`).join('')||'<p class="meta">Nothing here yet.</p>'}</article>`}).join('')}
  <article class="lesson"><h3>Add a milestone</h3><div class="tyrow"><input class="fld" id="gnew" placeholder="Like: Rats can climb walls"><select class="fld" id="gph" style="width:auto">${GPH.map(([p,pn])=>`<option value="${p}">${pn}</option>`).join('')}</select><button class="go" id="gadd">Add</button></div></article>
  <p><button class="mini" id="greset">Start over with the starter plan</button></p>`}
 // ---- jobs live on each person's own team card, so nobody needs new Firebase rules ----
@@ -2279,7 +2345,7 @@ document.addEventListener('click',e=>{
  else if(t=e.target.closest('[data-jredo]')){writeMine('jobs',myJobs().map(j=>j.id===t.dataset.jredo?{...j,redo:Date.now()}:j))}
 });
 document.addEventListener('change',e=>{if($('studio').hidden)return;const c=e.target;
- if(c.dataset.gms){const m=G().ms.find(x=>x.id===c.dataset.gms);if(!m)return;m.d=c.checked?1:0;if(c.checked){floatXP(20);const L=G().ms.filter(x=>x.ph===m.ph);keepY(()=>acadChange('Milestone done! +20 XP',m.t,L.every(x=>x.d)?'world':'chal'));if(L.every(x=>x.d))celebrate('PHASE DONE!',GPH.find(p=>p[0]===m.ph)[1])}else{save();keepY(renderStudio)}}
+ if(c.dataset.gms){const m=G().ms.find(x=>x.id===c.dataset.gms);if(!m)return;m.d=c.checked?1:0;if(c.checked){logFeed(`finished the milestone "${m.t.slice(0,60)}"`);floatXP(20);const L=G().ms.filter(x=>x.ph===m.ph);keepY(()=>acadChange('Milestone done! +20 XP',m.t,L.every(x=>x.d)?'world':'chal'));if(L.every(x=>x.d))celebrate('PHASE DONE!',GPH.find(p=>p[0]===m.ph)[1])}else{save();keepY(renderStudio)}}
  else if(c.id==='gname'){G().name=c.value.trim().slice(0,60);save();renderMenu()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gnew'){e.preventDefault();$('gadd').click()}});
 
@@ -2309,14 +2375,15 @@ document.addEventListener('click',e=>{if($('review').hidden)return;const id=e.ta
  else if(id==='rnext'){RV.i++;RV.ans=null;if(RV.i>=RV.qs.length){const pct=Math.round(RV.score/RV.qs.length*100),r=A().review,w=weekId(),was=r[w]||0;r[w]=Math.max(was,pct);if(pct>=70&&was<70){acadChange('Weekly review passed! +30 XP',`${pct}%`,'world')}else save()}renderReview()}});
 
 // ================= MENU + VIEWS =================
-const VIEWS=['menu','questv','acad','statsv','xacad','studio','review','hub'];let VCUR=null;
-function showView(v){if(VCUR&&VCUR!==v)play('whoosh');VCUR=v;for(const id of VIEWS){const el=$(id);if(el)el.hidden=id!==v}$('topnav').hidden=v==='menu';$('navtitle').textContent={acad:'C# for Gaming',questv:'Learner Path',statsv:'My Stats',studio:'Game Studio',review:'Weekly Review',hub:'Study Hub'}[v]||'';$('hubbtn').hidden=!['acad','xacad','review','statsv'].includes(v);$('credbtn').hidden=v!=='menu';music(v==='menu'?'menu':'study');scrollTo(0,0)}
+const VIEWS=['menu','questv','acad','statsv','xacad','studio','review','hub','notes'];let VCUR=null;
+function showView(v){if(VCUR&&VCUR!==v)play('whoosh');VCUR=v;for(const id of VIEWS){const el=$(id);if(el)el.hidden=id!==v}$('topnav').hidden=v==='menu';$('navtitle').textContent={acad:'C# for Gaming',questv:'Learner Path',statsv:'My Stats',studio:'Game Studio',review:'Weekly Review',hub:'Study Hub',notes:'My Notes'}[v]||'';$('hubbtn').hidden=!['acad','xacad','review','statsv','notes'].includes(v);$('credbtn').hidden=v!=='menu';music(v==='menu'?'menu':'study');scrollTo(0,0)}
 function route(){
  const h=location.hash||'#menu';
  if(h.startsWith('#world-')||h==='#quest'){showView('questv');const k=h.replace('#world-','');if(BY[k]&&cur!==BY[k])openWorld(k,false);else render()}
  else if(h.startsWith('#cs')){showView('acad');AC.tab=h.slice(4)||'lessons';if(!ACTABS.some(t=>t[0]===AC.tab))AC.tab='lessons';renderAcad()}
  else if(h==='#stats'){showView('statsv');renderStats()}
- else if(h.startsWith('#studio')){GTAB=h==='#studio-jobs'?'jobs':'game';showView('studio');renderStudio()}
+ else if(h.startsWith('#studio')){GTAB=(h==='#studio-jobs'||h==='#studio-board')?'board':h==='#studio-team'?'team':'game';showView('studio');renderStudio()}
+ else if(h==='#notes'){showView('notes');renderNotes()}
  else if(h==='#review'){showView('review');renderReview()}
  else if(h==='#hub'){showView('hub');renderMenu()}
  else if(h.startsWith('#ac-')){const m=h.match(/^#ac-([a-z]+)-?([a-z]*)/)||[],k=m[1],tab=m[2];if(!ACADS[k]){go('#menu');return}if(XA.aid!==k){XA.aid=k;XA.topic='all';XA.card.deck=[];XA.quiz=null;XA.mem=null;XA.gq=''}XA.tab=XTABS.some(t=>t[0]===tab)?tab:'lessons';showView('xacad');$('navtitle').textContent=ACADS[k].name;renderX()}
@@ -2329,7 +2396,8 @@ function renderMenu(){
  $('mquest').textContent=P?(n?`Next up: ${n.w.name}, ${n.it.t}`:'Your path is complete!'):'Pick your path to start';
  const s=acadStats();$('mcs').textContent=`${s.seen}/${CS.length} lessons · ${s.passed}/${CS.length} quizzes passed · ${s.known} cards known · ${dueCount()} cards due today`;
  renderHome();
- try{const g=G(),J=allJobs(),forMe=J.filter(j=>j.st==='open'&&j.by!==ME).length,check=J.filter(j=>j.st==='done'&&j.by===ME).length;$('mgame').textContent=`${g.name||'My Game'}: ${gameDone()}/${g.ms.length} milestones`+(forMe?` · ${forMe} job${forMe>1?'s':''} for you`:'')+(check?` · ${check} to check`:'');const b=A().review[weekId()]||0;$('mrev').textContent=b>=70?`Passed this week (${b}%)`:b?`Best this week: ${b}% (need 70%)`:'Not done this week yet'}catch(e){}
+ try{const g=G(),J=Object.values(BOARD),forMe=J.filter(c=>c.who===ME&&c.st!=='done').length,check=J.filter(c=>c.st==='review').length;$('mgame').textContent=`${g.name||'My Game'}: ${gameDone()}/${g.ms.length} milestones`+(forMe?` · ${forMe} card${forMe>1?'s':''} for you`:'')+(check?` · ${check} in review`:'');const b=A().review[weekId()]||0;$('mrev').textContent=b>=70?`Passed this week (${b}%)`:b?`Best this week: ${b}% (need 70%)`:'Not done this week yet'}catch(e){}
+ try{const nd=Object.keys(S.docs||{}).length;$('mnotes').textContent=nd?`${nd} note${nd>1?'s':''}`:'No notes yet'}catch(e){}
  try{const due=dueCount()+XA_IDS.reduce((a,k)=>a+xDue(k).length,0),rv=A().review[weekId()]||0,lessons=acadStats().seen+XA_IDS.reduce((a,k)=>a+xStats(k).seen,0),total=CS.length+XA_IDS.reduce((a,k)=>a+ACADS[k].topics.length,0);$('mhub').textContent=`${lessons}/${total} lessons · ${due} cards due · weekly review ${rv>=70?'passed':'not done yet'}`;$('hubstats').innerHTML=[[lessons,total,'lessons done'],[due,'','cards due today'],[rv?rv+'%':'-','','review this week'],[streak(),'','day streak']].map(([a,b,l])=>`<div class="stat"><b>${a}${b!==''?`<small>/${b}</small>`:''}</b><span>${l}</span></div>`).join('')}catch(e){}
  for(const k of XA_IDS){const x=xStats(k),n=ACADS[k].topics.length;$('mx-'+k).textContent=`${x.seen}/${n} lessons · ${x.passed}/${n} quizzes passed · ${xDue(k).length} cards due`}
 }
@@ -2552,6 +2620,7 @@ const BADGES=[
 function checkBadges(){
  const silent=!S.badges;S.badges=S.badges||{};const fresh=[];
  for(const B of BADGES){if(S.badges[B[0]])continue;let ok=false;try{ok=B[4]()}catch(e){}if(ok){S.badges[B[0]]=Date.now();fresh.push(B)}}
+ if(fresh.length&&!silent)fresh.forEach(B=>{try{logFeed(`earned the ${B[1]} badge`)}catch(e){}});
  if(fresh.length&&!silent)setTimeout(()=>fresh.forEach(badgePop),$('cele').classList.contains('show')?1400:500);
 }
 const BQ=[];let bshow=false;
@@ -2727,6 +2796,175 @@ function renderCredits(){const V=allVideos(),used=new Set();
  <p class="meta">Team-added videos on the Learner Path belong to their own creators too.</p>`}
 function openCredits(){renderCredits();$('cdlg').classList.add('show')}
 $('credbtn').onclick=openCredits;$('pcred').onclick=()=>{closeProf();openCredits()};$('cclose').onclick=()=>$('cdlg').classList.remove('show');
+
+// ================= NOTEPAD + MY NOTES =================
+const WRITE_RE=/\b(write|writing|list|describe|outline|storyboard|story board|bible|journal|character sheets?|teardown|concept doc(ument)?|one page|one paragraph|pitch|plan|map|script|brainstorm|notes?)\b/i;
+const isWriteTask=t=>!!t&&!/^(Watch|Build):/.test(t)&&WRITE_RE.test(t);
+const docs=()=>{S.docs=S.docs||{};return S.docs};
+const hasDoc=id=>{const d=docs()[id];return !!(d&&(d.html||'').replace(/<[^>]*>/g,'').trim())};
+const npBtn=(id,t,src)=>isWriteTask(t)?`<button class="npbtn ${hasDoc(id)?'has':''}" data-np="${esc(id)}" data-npt="${esc(t)}" data-nps="${esc(src||'')}" title="Open the notepad for this task">📝 ${hasDoc(id)?'My note':'Notepad'}</button>`:'';
+const ALLOW=new Set(['B','STRONG','I','EM','U','H2','H3','P','DIV','BR','UL','OL','LI','BLOCKQUOTE','SPAN']);
+function cleanHTML(h){const t=document.createElement('template');t.innerHTML=String(h||'');
+ const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===1){if(!ALLOW.has(c.tagName)){c.replaceWith(...c.childNodes);walk(n);return}for(const a of [...c.attributes])c.removeAttribute(a.name);walk(c)}else if(c.nodeType!==3)c.remove()}};
+ walk(t.content);return t.innerHTML}
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h||'';return (d.textContent||'').replace(/\s+/g,' ').trim()};
+let NP=null,npT=0;
+function openNote(id,prompt,src){const d=docs()[id]||{};NP={id,prompt:prompt||d.prompt||'',src:src||d.src||noteWhere(id).label};
+ $('npprompt').textContent=NP.prompt?'Task: '+NP.prompt:'Free note';$('npsrc').textContent=NP.src;
+ $('nptitle').value=d.title||'';$('nptitle').placeholder='Note title (optional)';
+ $('npbody').innerHTML=cleanHTML(d.html||'');npCount();$('npsaved').textContent=d.at?'Saved':'';$('npdel').hidden=!docs()[id];
+ $('npdlg').classList.add('show');setTimeout(()=>$('npbody').focus(),40)}
+function npCount(){const w=plain($('npbody').innerHTML).split(' ').filter(Boolean).length;$('npwc').textContent=w+' word'+(w===1?'':'s')}
+function npSave(){if(!NP)return;const html=cleanHTML($('npbody').innerHTML),title=$('nptitle').value.trim().slice(0,80);
+ if(!plain(html)&&!title){delete docs()[NP.id]}else docs()[NP.id]={title,html,prompt:NP.prompt,src:NP.src,at:Date.now()};
+ save();$('npsaved').textContent='Saved';$('npdel').hidden=!docs()[NP.id]}
+function npQueue(){$('npsaved').textContent='Saving…';npCount();clearTimeout(npT);npT=setTimeout(npSave,700)}
+function npClose(){clearTimeout(npT);npSave();NP=null;$('npdlg').classList.remove('show');keepY(()=>{renderWorld();renderX();renderStudio();renderNotes()})}
+$('npbody').addEventListener('input',npQueue);$('nptitle').addEventListener('input',npQueue);
+$('npbody').addEventListener('paste',e=>{e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)});
+document.querySelector('#npdlg .nptools').addEventListener('mousedown',e=>{const b=e.target.closest('[data-cmd]');if(!b)return;e.preventDefault();const[c,v]=b.dataset.cmd.split('|');document.execCommand(c,false,v||null);npQueue()});
+$('npclose').onclick=npClose;
+$('npdel').onclick=()=>{if(NP&&confirm('Delete this note? This cannot be undone.')){clearTimeout(npT);delete docs()[NP.id];save();NP=null;$('npdlg').classList.remove('show');keepY(()=>{renderWorld();renderX();renderStudio();renderNotes()})}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-np]');if(!b)return;e.preventDefault();e.stopPropagation();openNote(b.dataset.np,b.dataset.npt,b.dataset.nps)},true);
+function noteWhere(id){
+ const it=ITEMS.find(x=>x.id===id);if(it){const k=id.split('.')[0],w=BY[k],li=Number(id.split('.')[1]);return{label:`${w?w.name:''}, level ${li+1}`,go:'#world-'+k,scroll:`lv-${k}-${li}`}}
+ if(id.startsWith('x:')){const[,a,rest]=id.split(':');const tid=rest.split('.')[0];return{label:`${ACADS[a]?ACADS[a].name:''}`,go:`#ac-${a}-lessons`,scroll:'xl-'+tid}}
+ if(id.startsWith('game:'))return{label:'Game Studio: My Game',go:'#studio-game'};
+ return{label:'Free note',go:''}}
+function renderNotes(){
+ if($('notes').hidden)return;const q=($('nq').value||'').toLowerCase().trim();
+ const L=Object.entries(docs()).map(([id,d])=>({id,...d,txt:plain(d.html)})).filter(d=>!q||(d.title+' '+d.txt+' '+(d.prompt||'')).toLowerCase().includes(q)).sort((a,b)=>b.at-a.at);
+ const lv=Object.entries(S.notes||{}).filter(([,v])=>String(v).trim()).map(([k,v])=>{const[w,li]=k.split('.');return{k,w,li:Number(li),v:String(v)}}).filter(n=>!q||n.v.toLowerCase().includes(q));
+ $('nstats').innerHTML=[[Object.keys(docs()).length,'notes'],[Object.values(docs()).reduce((a,d)=>a+plain(d.html).split(' ').filter(Boolean).length,0),'words written'],[lv.length,'level notes']].map(([a,l])=>`<div class="stat"><b>${a}</b><span>${l}</span></div>`).join('');
+ $('nlist').innerHTML=(L.length?L.map(d=>{const w=noteWhere(d.id);return`<button class="ncard" data-np="${esc(d.id)}" data-npt="${esc(d.prompt||'')}" data-nps="${esc(d.src||'')}"><b>${esc(d.title||d.prompt||'Untitled note')}</b><span class="meta">${esc(w.label)} · ${new Date(d.at).toLocaleDateString()}</span><p>${esc(d.txt.slice(0,180))}${d.txt.length>180?'…':''}</p></button>`}).join(''):`<p class="meta">${q?'No notes match that.':'No notes yet. Tasks that ask you to write something have a 📝 Notepad button, or press New note.'}</p>`)
+  +(lv.length?`<h3 class="h3">Level notes</h3>`+lv.map(n=>`<div class="ncard lvn"><b>${esc(BY[n.w]?BY[n.w].name:n.w)}, level ${n.li+1}</b><p>${esc(n.v.slice(0,220))}</p><button class="mini" data-golv="${esc(n.w)}|${n.li}">Open level</button></div>`).join(''):'')}
+$('nq').oninput=renderNotes;$('nnew').onclick=()=>openNote('free:'+Date.now(),'','');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-golv]');if(!b)return;const[w,li]=b.dataset.golv.split('|');go('#world-'+w);setTimeout(()=>{const el=$(`lv-${w}-${li}`);el&&el.scrollIntoView({behavior:'smooth'})},150)});
+
+// ================= TEAM: WORKFLOW BOARD, TEAM PAGE, ACTIVITY, DISCORD =================
+let BOARD={},BOARDOK=false,BOARDERR='',BF={who:'all',type:'all'},CARD=null;
+const COLS=[['idea','💡 Ideas'],['todo','📋 To do'],['doing','🔨 In progress'],['review','👀 Review'],['done','✅ Done']];
+const CTYPES={code:['Code','#2a9d8f'],art:['Art','#ff6b4a'],anim:['Animation','#e07a5f'],music:['Music','#8e6bd8'],sfx:['Sound','#6d5bd0'],story:['Story','#c0577e'],design:['Design','#e8b23a'],bug:['Bug','#d64545'],other:['Other','#7a8a88']};
+const PRI={low:'Low',med:'Medium',high:'High'};
+const nameOf=id=>!id?'Nobody yet':id===ME?'You':((TEAM[id]||{}).name||'Teammate');
+const initial=id=>(id?((TEAM[id]||{}).name||'?'):'?').trim().charAt(0).toUpperCase();
+function onBoard(snap){const b={};snap.forEach(d=>{b[d.id]=d.data()});BOARD=b;BOARDOK=true;BOARDERR='';
+ if(!(document.activeElement&&document.activeElement.matches('#gbody input,#gbody textarea,#cardlg input,#cardlg textarea,#cardlg select')))renderStudio();renderCard(true);try{migrateJobs()}catch(e){}}
+function onBoardErr(e){BOARDERR=(e&&e.code)||'error';renderStudio()}
+function cardSave(id,patch){if(!FB||!FB.doc)return;const c={...(BOARD[id]||{}),...patch,upd:Date.now()};BOARD[id]=c;FB.setDoc(FB.doc('board',id),JSON.parse(JSON.stringify(c))).catch(e=>toast('Could not save the card',e.code==='permission-denied'?'The Firebase rules need the one-time update (see the Team Board tab).':'Check your internet and try again.',false));renderStudio()}
+function cardNew(t,st){const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);cardSave(id,{t:t.slice(0,120),d:'',type:'other',st,who:'',by:ME,pri:'med',due:'',at:Date.now(),cm:[]});logFeed(`added "${t.slice(0,60)}" to the board`);return id}
+function migrateJobs(){if(!BOARDOK||!ME||!TEAM[ME]||!(TEAM[ME].jobs||[]).length||TEAM[ME].migrated)return;
+ for(const j of allJobs().filter(j=>j.by===ME)){const st=j.st==='closed'?'done':j.st==='done'?'review':j.st==='taken'?'doing':'todo';const id='j'+j.id;if(!BOARD[id])cardSave(id,{t:j.t,d:j.d||'',type:({art:'art',anim:'anim',music:'music',sfx:'sfx',code:'code'})[j.kind]||'other',st,who:j.c?j.c.who:'',by:ME,pri:'med',due:'',at:j.at||Date.now(),cm:j.c&&j.c.link?[{by:j.c.who,n:nameOf(j.c.who),t:'File: '+j.c.link,at:j.c.at}]:[]})}
+ writeMine('migrated',true)}
+function logFeed(t){if(!teamRef||!ME)return;const f=[...((TEAM[ME]||{}).feed||[]),{t:String(t).slice(0,140),at:Date.now()}].slice(-25);TEAM[ME]={...(TEAM[ME]||{}),feed:f};FB.setDoc(teamRef,{feed:f},{merge:true}).catch(()=>{})}
+function renderStudio(){
+ if($('studio').hidden)return;const g=G(),C=Object.values(BOARD);
+ $('gstats').innerHTML=[[gameDone(),g.ms.length,'milestones done'],[C.filter(c=>c.st==='doing').length,'','cards in progress'],[C.filter(c=>c.who===ME&&c.st!=='done').length,'','cards for you'],[Object.keys(TEAM).length,'','on the team']].map(([a,b,l])=>`<div class="stat"><b>${a}${b!==''?`<small>/${b}</small>`:''}</b><span>${l}</span></div>`).join('');
+ $('gtabs').innerHTML=[['game','My Game'],['board','Team Board'],['team','Team']].map(([t,n])=>`<a href="#studio-${t}" class="${GTAB===t?'on':''}">${n}</a>`).join('');
+ $('gbody').innerHTML=GTAB==='board'?boardTab():GTAB==='team'?teamTab():gameTab()}
+const RULES_SNIP=`    // Team Board: everyone on the team can add and move cards
+    match /board/{card} {
+      allow read, write: if onTeam();
+    }`;
+function boardTab(){
+ if(!ME)return '<p class="lead">Sign in to use the Team Board.</p>';
+ if(BOARDERR==='permission-denied')return `<div class="setupbox"><h3>One-time setup: let the team share the board</h3><p>The Team Board needs one small change to your Firebase rules. You only do this once.</p><ol>
+  <li>Go to <b>console.firebase.google.com</b> and open your Dev Quest project.</li><li>Click <b>Firestore Database</b>, then the <b>Rules</b> tab at the top.</li>
+  <li>Find the last <code>}</code> of the <code>match /team/{uid}</code> block. Paste this right under it:</li></ol>
+  <pre class="code"><code>${esc(RULES_SNIP)}</code></pre><button class="mini" id="cprules">Copy this</button>
+  <ol start="4"><li>Click <b>Publish</b>. Then come back here and press <b>Ctrl + Shift + R</b>.</li></ol></div>`;
+ if(!BOARDOK)return '<p class="lead">Loading the board…</p>';
+ const mates=Object.keys(TEAM);
+ const show=c=>(BF.who==='all'||(BF.who==='me'&&c.who===ME)||(BF.who==='none'&&!c.who)||c.who===BF.who)&&(BF.type==='all'||c.type===BF.type);
+ const cards=Object.entries(BOARD).map(([id,c])=>({id,...c})).filter(show);
+ return `<p class="lead">Plan the game together. Drag cards between columns (or open a card and change its status). Anyone on the team can add, move and comment.</p>
+ <div class="bfilters"><select class="fld" id="bfwho"><option value="all">Everyone's cards</option><option value="me">Assigned to me</option><option value="none">Nobody assigned</option>${mates.filter(m=>m!==ME).map(m=>`<option value="${esc(m)}">${esc(nameOf(m))}'s cards</option>`).join('')}</select>
+ <select class="fld" id="bftype"><option value="all">All types</option>${Object.entries(CTYPES).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('')}</select></div>
+ <div class="kanban">${COLS.map(([st,n])=>{const L=cards.filter(c=>(c.st||'todo')===st).sort((a,b)=>({high:0,med:1,low:2}[a.pri]??1)-({high:0,med:1,low:2}[b.pri]??1)||a.at-b.at);
+  return `<div class="kcol" data-col="${st}"><div class="khead"><b>${n}</b><span>${L.length}</span></div>
+  <div class="kadd"><input class="fld" data-kadd="${st}" placeholder="+ Add a card" maxlength="120"></div>
+  <div class="kcards">${L.map(cardHTML).join('')||'<p class="meta kempty">Drop cards here</p>'}</div></div>`}).join('')}</div>`}
+function cardHTML(c){const ty=CTYPES[c.type]||CTYPES.other,od=c.due&&c.st!=='done'&&c.due<dayKey();
+ return `<div class="kcard pri-${c.pri||'med'}" draggable="true" data-card="${esc(c.id)}" tabindex="0"><span class="ktag" style="--t:${ty[1]}">${ty[0]}</span><b>${esc(c.t)}</b>
+ <div class="kmeta"><span class="kav" title="${esc(nameOf(c.who))}">${c.who?esc(initial(c.who)):'–'}</span>${c.due?`<span class="${od?'late':''}">📅 ${esc(c.due)}</span>`:''}${(c.cm||[]).length?`<span>💬 ${c.cm.length}</span>`:''}${c.pri==='high'?'<span class="hp">⚡ High</span>':''}</div></div>`}
+function renderCard(soft){if(!CARD)return;const c=BOARD[CARD];if(!c){closeCard();return}
+ if(soft&&document.activeElement&&document.activeElement.closest('#cardlg')&&document.activeElement.matches('input,textarea,select'))return;
+ const mates=Object.keys(TEAM);
+ $('cardbody').innerHTML=`<input class="fld nptitle" id="ct" value="${esc(c.t)}" maxlength="120">
+ <div class="cgrid2"><label>Status<select class="fld" id="cst">${COLS.map(([k,n])=>`<option value="${k}" ${c.st===k?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label>Type<select class="fld" id="cty">${Object.entries(CTYPES).map(([k,[n]])=>`<option value="${k}" ${c.type===k?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label>Who's doing it<select class="fld" id="cwho"><option value="">Nobody yet</option>${mates.map(m=>`<option value="${esc(m)}" ${c.who===m?'selected':''}>${esc(nameOf(m))}</option>`).join('')}</select></label>
+ <label>Priority<select class="fld" id="cpri">${Object.entries(PRI).map(([k,n])=>`<option value="${k}" ${(c.pri||'med')===k?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label>Due date<input class="fld" type="date" id="cdue" value="${esc(c.due||'')}"></label></div>
+ <label>Details<textarea class="fld" id="cd" maxlength="2000" placeholder="What exactly is needed? Size, colors, mood, length, links…">${esc(c.d||'')}</textarea></label>
+ <p class="meta">Added by ${esc(nameOf(c.by))} on ${new Date(c.at).toLocaleDateString()}</p>
+ <h4>Comments</h4><div class="cmts">${(c.cm||[]).map(m=>{const u=(m.t.match(/https?:\/\/\S+/)||[])[0];return`<div class="cmt"><b>${esc(m.by===ME?'You':m.n||'Teammate')}</b> <span class="meta">${new Date(m.at).toLocaleString()}</span><p>${esc(m.t)}${u?` <a href="${esc(u)}" target="_blank" rel="noopener">Open link</a>`:''}</p></div>`}).join('')||'<p class="meta">No comments yet.</p>'}</div>
+ <div class="tyrow"><input class="fld" id="ccm" placeholder="Write a comment or paste a link to a file" maxlength="500"><button class="go" id="ccmadd">Send</button></div>`}
+function openCard(id){CARD=id;renderCard();$('cardlg').classList.add('show')}
+function closeCard(){CARD=null;$('cardlg').classList.remove('show')}
+function cardField(){if(!CARD)return;const c=BOARD[CARD],st=$('cst').value,was=c.st;
+ const p={t:$('ct').value.trim()||c.t,st,type:$('cty').value,who:$('cwho').value,pri:$('cpri').value,due:$('cdue').value,d:$('cd').value};
+ if(JSON.stringify(p)===JSON.stringify({t:c.t,st:c.st,type:c.type,who:c.who,pri:c.pri,due:c.due||'',d:c.d||''}))return;
+ cardSave(CARD,p);if(st==='done'&&was!=='done'){logFeed(`finished "${p.t.slice(0,60)}"`);play('match')}}
+document.addEventListener('change',e=>{if(e.target.closest('#cardlg')&&e.target.matches('select,input[type=date]'))cardField();
+ if(e.target.id==='bfwho'){BF.who=e.target.value;renderStudio()}if(e.target.id==='bftype'){BF.type=e.target.value;renderStudio()}});
+document.addEventListener('focusout',e=>{if(e.target.closest('#cardlg')&&e.target.matches('#ct,#cd'))cardField()});
+$('cclose2').onclick=()=>{try{cardField()}catch(e){}closeCard()};
+$('cdelete').onclick=()=>{if(CARD&&confirm('Delete this card for the whole team?')){const id=CARD;closeCard();delete BOARD[id];FB.deleteDoc(FB.doc('board',id)).catch(()=>toast('Could not delete','Try again.',false));renderStudio()}};
+document.addEventListener('click',e=>{
+ if(e.target.id==='ccmadd'){const v=$('ccm').value.trim();if(!v||!CARD)return;const c=BOARD[CARD];cardSave(CARD,{cm:[...(c.cm||[]),{by:ME,n:MYNAME,t:v,at:Date.now()}].slice(-60)});renderCard();return}
+ if(e.target.id==='cprules'){navigator.clipboard&&navigator.clipboard.writeText(RULES_SNIP).then(()=>toast('Copied','Now paste it into your Firebase rules.',false));return}
+ if($('studio').hidden)return;const k=e.target.closest('[data-card]');if(k)openCard(k.dataset.card)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.matches('[data-kadd]')){const v=e.target.value.trim();if(v){cardNew(v,e.target.dataset.kadd);play('tick')}}
+ if(e.key==='Enter'&&e.target.id==='ccm'){e.preventDefault();$('ccmadd').click()}
+ if(e.key==='Enter'&&e.target.matches('.kcard')){openCard(e.target.dataset.card)}
+ if(e.key==='Escape'&&$('cardlg').classList.contains('show')){try{cardField()}catch(x){}closeCard()}});
+let DRAG=null;
+document.addEventListener('dragstart',e=>{const k=e.target.closest&&e.target.closest('.kcard');if(!k)return;DRAG=k.dataset.card;e.dataTransfer.setData('text/plain',DRAG);k.classList.add('dragging')});
+document.addEventListener('dragend',()=>{DRAG=null;document.querySelectorAll('.dragging,.kover').forEach(x=>x.classList.remove('dragging','kover'))});
+document.addEventListener('dragover',e=>{const col=e.target.closest&&e.target.closest('.kcol');if(!col||!DRAG)return;e.preventDefault();document.querySelectorAll('.kover').forEach(x=>x!==col&&x.classList.remove('kover'));col.classList.add('kover')});
+document.addEventListener('drop',e=>{const col=e.target.closest&&e.target.closest('.kcol');if(!col||!DRAG)return;e.preventDefault();const st=col.dataset.col,c=BOARD[DRAG];if(c&&c.st!==st){cardSave(DRAG,{st});if(st==='done'){logFeed(`finished "${c.t.slice(0,60)}"`);play('match')}else play('flip')}DRAG=null});
+// ---- team page ----
+const okDiscord=u=>/^https:\/\/((www|ptb|canary)\.)?(discord\.com|discord\.gg)\//i.test(u||'');
+const appLink=u=>{const m=String(u).match(/discord\.com\/channels\/(\d+|@me)\/(\d+)/);return m?`discord://-/channels/${m[1]}/${m[2]}`:''};
+function allDiscord(){const seen=new Set(),out=[];for(const id of Object.keys(TEAM))for(const d of (TEAM[id].discord||[]))if(okDiscord(d.u)&&!seen.has(d.u)){seen.add(d.u);out.push({...d,by:id})}return out}
+function teamTab(){
+ if(!ME)return '<p class="lead">Sign in to see your team.</p>';
+ const ids=Object.keys(TEAM).sort((a,b)=>(TEAM[b].xp||0)-(TEAM[a].xp||0)),C=Object.values(BOARD),D=allDiscord();
+ const feed=ids.flatMap(id=>(TEAM[id].feed||[]).map(f=>({...f,id}))).sort((a,b)=>b.at-a.at).slice(0,30);
+ const wk=ids.map(id=>({id,v:TEAM[id].wkid===weekId()?Number(TEAM[id].wk)||0:0})).sort((a,b)=>b.v-a.v);
+ const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+ return `<div class="tgrid"><div>
+  <h3 class="h3">🔊 Voice and chat</h3><div class="dlist">${D.map(d=>{const a=appLink(d.u);return`<div class="dcard"><b>${d.kind==='text'?'💬':'🔊'} ${esc(d.n)}</b><div class="row2" style="margin:6px 0 0">${a?`<a class="go btnlink" href="${esc(a)}">Open in Discord app</a><a class="mini btnlink" href="${esc(d.u)}" target="_blank" rel="noopener">Open in browser</a>`:`<a class="go btnlink" href="${esc(d.u)}" target="_blank" rel="noopener">Open Discord</a>`}${d.by===ME?`<button class="mini" data-ddel="${esc(d.u)}">Remove</button>`:''}</div></div>`}).join('')||'<p class="meta">No Discord channels added yet.</p>'}</div>
+  <details class="dadd" ${D.length?'':'open'}><summary>Add a Discord channel</summary>
+   <ol class="meta"><li>Open Discord and find your voice channel.</li><li>Right-click it and pick <b>Copy Link</b>.</li><li>Paste it below and give it a name, like "Dev talk".</li></ol>
+   <div class="tyrow"><input class="fld" id="dn" placeholder="Name, like Dev talk" maxlength="40"><select class="fld" id="dk" style="width:auto"><option value="voice">Voice</option><option value="text">Text</option></select></div>
+   <div class="tyrow" style="margin-top:8px"><input class="fld" id="du" placeholder="https://discord.com/channels/…"><button class="go" id="dadd">Add</button></div>
+   <p class="meta">The button opens that channel in Discord. If it doesn't join the voice call by itself, click <b>Join Voice</b> in Discord.</p></details>
+  <h3 class="h3">📰 Team activity</h3><div class="feed">${feed.map(f=>`<div><b>${esc(nameOf(f.id))}</b> ${esc(f.t)} <span class="meta">${ago(f.at)}</span></div>`).join('')||'<p class="meta">Nothing yet. Finishing levels, milestones, badges and board cards shows up here.</p>'}</div>
+ </div><div>
+  <div class="wkbar">🏆 Weekly challenge: ${wk[0]&&wk[0].v?`<b>${esc(nameOf(wk[0].id))}</b> leads with ${wk[0].v} XP this week.`:'nobody has scored yet this week.'} Resets every Monday.</div>
+  <div class="mates">${ids.map(id=>{const m=TEAM[id],mine=C.filter(c=>c.who===id&&c.st!=='done');return`<div class="mate2"><div class="mhead"><span class="kav big">${esc(initial(id))}</span><div><b>${esc(m.name||'Teammate')}${id===ME?' (you)':''}</b><div class="meta">${esc(PATHS[m.path]?PATHS[m.path].name:'No path yet')} · Level ${m.lv||1} · ${esc(m.rank||'Rookie')}</div></div></div>
+   <div class="bar"><i style="width:${Math.min(100,m.pct||0)}%"></i></div>
+   <div class="meta">🔥 ${Number(m.streak)||0} day streak · ${m.wkid===weekId()?Number(m.wk)||0:0} XP this week · active ${m.at?ago(m.at):'never'}</div>
+   <div class="meta">${m.next?'Learning: '+esc(m.next):'All done'}</div>
+   <div class="meta">Board: ${mine.length?mine.slice(0,3).map(c=>`"${esc(c.t)}"`).join(', ')+(mine.length>3?` +${mine.length-3} more`:''):'no cards right now'}</div></div>`}).join('')}</div>
+  <p class="meta">Want a third person on the team? Their Gmail has to be added to the list in your Firebase rules first.</p>
+ </div></div>`}
+document.addEventListener('click',e=>{
+ if(e.target.id==='dadd'){const n=$('dn').value.trim(),u=$('du').value.trim();if(!okDiscord(u)){toast('That is not a Discord link','In Discord, right-click the channel and pick Copy Link.',false);return}
+  writeMine('discord',[...((TEAM[ME]||{}).discord||[]).filter(d=>d.u!==u),{n:(n||'Discord channel').slice(0,40),u,kind:$('dk').value}]);toast('Channel added','Your teammates can see it too.',false)}
+ const d=e.target.closest('[data-ddel]');if(d)writeMine('discord',((TEAM[ME]||{}).discord||[]).filter(x=>x.u!==d.dataset.ddel))});
+
+// ---------- every pop-up gets an X; Back button returns to where you were ----------
+function closeDlg(d){if(!d)return;if(d.id==='pdlg'){closeVideo();return}if(d.id==='npdlg'){npClose();return}if(d.id==='cardlg'){try{cardField()}catch(e){}closeCard();return}d.classList.remove('show')}
+for(const box of document.querySelectorAll('.dlg>div')){const b=document.createElement('button');b.className='dlgx';b.type='button';b.setAttribute('aria-label','Close');b.title='Close';b.textContent='✕';b.onclick=()=>closeDlg(box.parentElement);box.prepend(b)}
+let NAVS=[],CURH=location.hash||'#menu',CURY=0,BACKY=null;
+addEventListener('scroll',()=>{CURY=scrollY},{passive:true});
+addEventListener('hashchange',()=>{const h=location.hash||'#menu';if(h===CURH)return;if(BACKY===null){NAVS.push({h:CURH,y:CURY});if(NAVS.length>60)NAVS.shift()}CURH=h;$('backbtn').hidden=!NAVS.length;
+ if(BACKY!==null){const y=BACKY;BACKY=null;setTimeout(()=>scrollTo(0,y),80)}},true);
+$('backbtn').onclick=()=>{const p=NAVS.pop();if(!p){go('#menu');return}BACKY=p.y;$('backbtn').hidden=!NAVS.length;location.hash=p.h};
 
 renderProfile();
 setPath();

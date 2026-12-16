@@ -18,5 +18,10 @@ service cloud.firestore {
       allow read: if onTeam();
       allow write: if onTeam() && request.auth.uid == uid;
     }
+
+    // Team Board: everyone on the team can add and move cards
+    match /board/{card} {
+      allow read, write: if onTeam();
+    }
   }
 }
