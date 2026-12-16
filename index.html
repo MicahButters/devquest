@@ -136,9 +136,9 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 .cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .cheat>div{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px}
 </style>
-<nav class="topnav" id="topnav" hidden><button data-go="#menu">Menu</button><b id="navtitle"></b><button id="srch2">Search</button><button id="opt2">Options</button></nav>
+<nav class="topnav" id="topnav" hidden><button data-go="#menu">Menu</button><b id="navtitle"></b><button id="srch2">Search</button><button id="opt2" class="cog" aria-label="Options" title="Options"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button></nav>
 <section id="menu" hidden>
- <div class="mhero"><div class="stars" id="stars" aria-hidden="true"></div><div class="wrap">
+ <div class="mhero"><div class="stars" id="stars" aria-hidden="true"></div><button id="opt3" class="cog cogfix" aria-label="Options" title="Options"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button><div class="wrap">
   <div><h1 class="logo" id="logo">Dev Quest</h1><p>Everything you need to make your own 2D and 3D games, one level at a time.</p><button class="msearch" id="msearch"><span>Search everything…</span><kbd>/</kbd></button></div>
   <div class="mme"><div class="badge"><div><small>LEVEL</small><b id="mlv">1</b></div></div><div><div class="rank" id="mrank">Rookie</div><div class="meta" id="mxp"></div></div></div>
  </div></div>
@@ -153,7 +153,6 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
   <button class="mt" style="--c:#ff6b4a" data-go="#studio-game"><h2>Game Studio</h2><p>Build your real game step by step, and trade jobs with your teammate.</p><span class="meta" id="mgame"></span></button>
   <button class="mt" style="--c:#2ec4b6" data-go="#review"><h2>Weekly Review</h2><p>10 mixed questions so you never forget what you learned.</p><span class="meta" id="mrev"></span></button>
   <button class="mt" style="--c:#5fd49a" data-go="#stats"><h2>My Stats</h2><p>Badges, streaks, your XP chart and world progress.</p><span class="meta" id="mst"></span></button>
-  <button class="mt" style="--c:#3d7bd9" id="mopt"><h2>Options</h2><p>Color themes, sound and video settings.</p></button>
  </div>
 </section>
 <section id="acad" hidden>
@@ -200,7 +199,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
     <button class="go" id="nxtgo">Go</button>
    </div>
    <div class="meta" id="saved">Loading your progress…</div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button id="inst" style="display:none;flex:1">Install app</button><button id="opt" class="mini">Options</button><button id="imp" class="mini">Import progress</button><button id="out" class="mini">Sign out</button></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button id="inst" style="display:none;flex:1">Install app</button><button id="opt" class="mini" hidden>Options</button><button id="imp" class="mini">Import progress</button><button id="out" class="mini">Sign out</button></div>
   </div>
  </div>
 </header>
@@ -367,7 +366,10 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 <div class="dlg" id="dlg"><div><h3>Start over?</h3><p>This clears every tick and note. You can't undo it.</p><div class="row"><button class="go" id="dyes">Yes, reset everything</button><button id="dno">Keep my progress</button></div></div></div>
 
 <style>
-.mhero{position:relative;overflow:hidden}.mhero .wrap{position:relative;z-index:1}
+.mhero{position:relative;overflow:hidden;padding-top:64px}
+.topnav button.cog,.cog{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:transparent;color:var(--hero-ink);border:2px solid color-mix(in srgb,var(--hero-ink) 45%,transparent)}
+.cog svg{transition:transform .4s}.cog:hover svg,.cog:focus-visible svg{transform:rotate(90deg)}
+.cogfix{position:absolute;top:12px;right:clamp(16px,4vw,32px);z-index:3}.mhero .wrap{position:relative;z-index:1}
 .stars{position:absolute;inset:0;pointer-events:none}
 .stars i{position:absolute;width:6px;height:6px;background:var(--gold);opacity:0;animation:twk 4s infinite;box-shadow:0 0 10px var(--gold)}
 @keyframes twk{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:.85;transform:translateY(-16px)}}
@@ -2386,7 +2388,7 @@ $('ogoal').onchange=()=>{S.goal=Number($('ogoal').value);save();renderHome();ren
 Object.assign(SFX,{right:()=>{tone(880,0,.08,'square',.08);tone(1320,.06,.16,'square',.08)},wrong:()=>{tone(220,0,.18,'sawtooth',.06);tone(180,.1,.2,'sawtooth',.06)},flip:()=>tone(1200,0,.04,'triangle',.08),match:()=>[784,1047,1319].forEach((f,i)=>tone(f,i*.06,.14,'square',.07)),badge:()=>[1047,1319,1568,2093].forEach((f,i)=>tone(f,i*.08,.3,'triangle',.1)),whoosh:()=>tone(300,0,.12,'sine',.05)});
 
 setPath();
-$('mopt').onclick=()=>$('opt').click();$('opt2').onclick=()=>$('opt').click();
+$('opt3').onclick=()=>$('opt').click();$('opt2').onclick=()=>$('opt').click();
 route();
 }
 </script>
