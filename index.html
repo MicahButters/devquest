@@ -234,6 +234,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
   <button class="mt" style="--c:#e8b23a" data-go="#ac-pixel-lessons"><h2>Pixel Art Academy</h2><p>Aseprite, sprites, animation, tiles and crisp pixels in Unity.</p><span class="meta" id="mx-pixel"></span></button>
   <button class="mt" style="--c:#8e6bd8" data-go="#ac-music-lessons"><h2>Game Music Academy</h2><p>Theory, chords, melodies, themes, loops and sound effects.</p><span class="meta" id="mx-music"></span></button>
   <button class="mt" style="--c:#3d7bd9" data-go="#ac-design-lessons"><h2>Game Design Academy</h2><p>Core loops, game feel, level design, scope and tuning.</p><span class="meta" id="mx-design"></span></button>
+  <button class="mt" style="--c:#c0577e" data-go="#ac-story-lessons"><h2>Story Academy</h2><p>Story structure, characters, worldbuilding, dialogue and branching choices.</p><span class="meta" id="mx-story"></span></button>
   <button class="mt" style="--c:#ff6b4a" data-go="#studio-game"><h2>Game Studio</h2><p>Build your real game step by step, and trade jobs with your teammate.</p><span class="meta" id="mgame"></span></button>
   <button class="mt" style="--c:#2ec4b6" data-go="#review"><h2>Weekly Review</h2><p>10 mixed questions so you never forget what you learned.</p><span class="meta" id="mrev"></span></button>
   <button class="mt" style="--c:#5fd49a" data-go="#stats"><h2>My Stats</h2><p>Badges, streaks, your XP chart and world progress.</p><span class="meta" id="mst"></span></button>
@@ -319,6 +320,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
  <div class="paths">
   <button class="pick" data-p="dev" style="--c:#2a9d8f"><h3>Game Developer</h3><p>Code, Unity, game design, rigging, animation, 3D, and shipping the game.</p><div class="meta">Best for whoever builds the game itself</div></button>
   <button class="pick" data-p="art" style="--c:#ff6b4a"><h3>Artist and Composer</h3><p>Concept drawing, pixel art, 3D models and textures, game music and sound effects.</p><div class="meta">Best for whoever makes the art and sound</div></button>
+  <button class="pick" data-p="dir" style="--c:#c0577e"><h3>Game Director</h3><p>Vision and pitch, story, worldbuilding, game writing, leading the team, playtests and shipping.</p><div class="meta">Best for whoever owns the vision and the story</div></button>
  </div>
 </section>
 
@@ -618,7 +620,7 @@ kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-ra
 </style>
 <script type="module">
 {
-const C={code:'#2a9d8f',art:'#ff6b4a',design:'#e8b23a',sound:'#8e6bd8',ship:'#3d7bd9'};
+const C={code:'#2a9d8f',art:'#ff6b4a',design:'#e8b23a',sound:'#8e6bd8',ship:'#3d7bd9',story:'#c0577e'};
 // [key, name, track, about, required worlds, levels: [name, why, tasks, challenge, where to learn]]
 const RAW=[
 ['setup','Base Camp','code','Get your tools installed and learn to save your work safely. Everything else builds on this.',[],[
@@ -730,6 +732,42 @@ const RAW=[
 ['artdesign','Game Design for Artists','design','Great game art is not just pretty. It helps the player understand the game.',['abase'],[
  ['How games feel','Game feel is the mix of motion, sound and art that makes actions satisfying.',['Watch the two videos and write 5 tricks they use','Play a game you love and list what makes hits feel strong','Notice how art and sound work together on a hit','Write what feeling Mouse Musketeer should have'],'A one-page "feel" guide for Mouse Musketeer: what hits, jumps and pickups should look and sound like','Game Maker\'s Toolkit on YouTube'],
  ['Art that helps gameplay','Players read the screen in a split second. Your art decides what they understand.',['Make sure the player stands out from the background','Make dangerous things look dangerous (sharp, red, spiky)','Make pickups look good to grab','Check your art at real game size, not zoomed in'],'Redesign one level\'s art so a new player knows what to do without any text','Search "visual language in game art"']
+]],
+// ---- Game Director worlds ----
+['dbase','Director Base Camp','design','What a game director does: owns the vision, makes the calls, and keeps the whole team building the same game.',[],[
+ ['What a game director does','The director decides what the game is, explains it, and checks every piece fits.',['Write in one sentence what your game is about and who it is for','Write the 3 jobs a director does every week: decide, explain, check','Start a design journal (a doc or notebook) and date your first entry','Ask your team what they want from this project and write it down'],'Write a one paragraph director\'s promise: what the game will feel like and what you will protect','Search "game director role" on YouTube'],
+ ['Play like a director','Directors learn by taking great games apart.',['Play a game you love for 30 minutes and note every time you felt something (fun, scared, bored)','Write what the developers did to make you feel it','Find one thing that does not fit the rest of that game','Write 3 lessons you will steal for your own game'],'Write a one page teardown of a short game: start, middle, end, and what made it work','Game Maker\'s Toolkit on YouTube']
+]],
+['vision','Vision and Pitch','design','Pillars, mood boards and a pitch that gets your whole team excited about the same game.',['design'],[
+ ['Pillars','Pillars are the 3 things your game must always be. Every idea gets checked against them.',['Pick 3 pillars for your game (like: fast, funny, gory)','For each pillar, write one feature that supports it','Write one idea you will cut because it breaks a pillar','Put the pillars where the whole team can see them'],'Check 5 planned features against your pillars and cut any that fail','Search "game design pillars"'],
+ ['Mood and references','Pictures and examples explain a vision faster than words.',['Make a mood board of 10 to 20 pictures for the look','Pick 3 reference games and say what you take from each','Pick 3 music references for the sound','Write a 2 sentence elevator pitch'],'Share the mood board with your artist and agree on a style together','Pinterest or PureRef for mood boards'],
+ ['The pitch','If you can pitch it in 2 minutes, you understand your own game.',['Write a one page concept document','Make a 5 slide pitch: hook, gameplay, look, why it is different, the plan','Practise the pitch out loud in under 2 minutes','Pitch to a friend and write down their questions'],'Pitch your game to your team in under 2 minutes and get a yes','Search "game pitch deck"']
+]],
+['story','Story Foundations','story','Story structure, characters and how to tell a story through gameplay, not just cutscenes.',['vision'],[
+ ['Story structure','Most stories have a beginning, a middle and an end for a reason.',['Learn the three act structure: setup, confrontation, resolution','Map a game you know onto three acts','Write the 3 acts of your game in 3 sentences','Mark where the player gets new abilities along the story'],'Write a one page story outline for your game in three acts','Search "three act structure"'],
+ ['Characters','Players remember characters, not plots.',['For your hero, write what they WANT and what they NEED','Give your villain a reason that makes sense to them','Write 3 traits and 1 flaw for each main character','Describe how each one looks and sounds'],'Make character sheets for your hero, your villain and one helper','Search "character want vs need"'],
+ ['Story through gameplay','In games the best story moments are played, not watched.',['List 3 story moments the player plays instead of watches','Turn one cutscene idea into gameplay','Make sure the main mechanic fits the story','Cut any story the player never sees'],'Write the full story beat list for your game, with what the player does in each beat','Search "ludonarrative" on YouTube']
+]],
+['worldb','Worldbuilding','story','Build a world that feels real: places, history, rules, and rooms that tell stories with no words.',['story'],[
+ ['World bible','A world bible keeps everyone on the team telling the same story.',['Start a world bible: places, factions, history and rules','Write 3 rules of your world that never break','Draw a rough map','Name places and people in one consistent style'],'A 2 page world bible your whole team can read','World Anvil or a shared doc'],
+ ['Environmental storytelling','The world can tell the story by itself: props, damage, light and what is left behind.',['Design a room that tells a story with no words','Use props, light and damage to show what happened there','Hide 3 small story details for curious players','Ask a tester what happened in the room, without telling them'],'Build or sketch one area that tells its own story, and test if players get it','Search "environmental storytelling"']
+]],
+['writing','Writing for Games','story','Dialogue, barks, tutorial text and branching choices: game writing is short, clear and in the character\'s voice.',['worldb'],[
+ ['Dialogue','Game dialogue must be short. Players want to get back to playing.',['Write a short scene: 6 to 10 lines between two characters','Cut every line in half, then cut it again','Give each character a different way of talking','Read it out loud and fix lines that sound stiff'],'Write the opening dialogue for your game','Search "writing dialogue for games"'],
+ ['Barks, UI and tutorial text','Most of the words in a game are not in cutscenes.',['Write 10 enemy barks (short shouts)','Write the tutorial text for your first level in as few words as possible','Write names and descriptions for 5 items','Check all your text fits on the screen'],'Write all the text for one level','Search "game UX writing"'],
+ ['Branching choices','Choices only matter if something changes because of them.',['Learn the basics of Ink, a free dialogue tool','Write a conversation with 2 choices that lead to different lines','Make one choice matter later in the story','Play every path in Inky to check it works'],'Write a branching scene with at least 2 endings in Ink','inklestudios.com/ink']
+]],
+['lead','Leading the Team','design','Clear tasks, helpful feedback and making the call, so the team stays happy and the game gets made.',['style'],[
+ ['Clear tasks','People can only do great work if they know exactly what is needed.',['Break the game into tasks you can finish in a day or two','Post art and music jobs on the Job Board with clear details','Give every task a "done when" line','Check the board twice a week'],'Plan the next 2 weeks of work for the whole team','Game Studio > Job Board'],
+ ['Feedback that helps','Good feedback makes the work better and keeps the person motivated.',['Give feedback as: what works, what does not, why, and one idea','Talk about the work, never the person','Ask "what were you going for?" before you judge','Thank people for finished jobs'],'Give helpful feedback on 3 finished jobs from your team','Search "giving creative feedback"'],
+ ['Making the call','Someone has to decide. A clear decision beats a perfect one that never comes.',['When the team disagrees, check the pillars first','Decide, explain why in one sentence, and move on','Write every big decision in your design journal','Change your mind when playtests prove you wrong'],'Run a 15 minute team meeting: what got done, what is next, what is stuck','Search "indie game director decisions"']
+]],
+['produce','Production and Playtesting','ship','Milestones, scope cuts and playtests that turn a plan into a finished game.',['lead'],[
+ ['Milestones','Milestones turn "someday" into dates.',['Set milestones: prototype, vertical slice, content complete, release','Give each one a date and a list','Track them in the Game Studio','Cut features when a milestone slips'],'A milestone plan with dates for your game','Search "game production milestones"'],
+ ['Playtests','You cannot see your own game with fresh eyes. Testers can.',['Write 3 questions you want a playtest to answer','Watch someone play without helping or explaining','Write down where they got stuck, bored or confused','Fix the top 3 problems and test again'],'Run 3 playtests with different people and write a short report','Search "how to playtest your game"']
+]],
+['dsummit','Director Summit','ship','The final boss: direct a whole game from pitch to release.',['ship'],[
+ ['Direct a whole game','Everything comes together: vision, story, team and shipping.',['Pitch, plan and lead a small game with your team','Keep the pillars through the whole project','Run playtests and polish','Release it and write a post-mortem: what went right and what went wrong'],'Release a small game your team made under your direction','Your team and everything you learned']
 ]],
 // ---- Artist and Composer worlds ----
 ['abase','Artist Base Camp','art','Set up your tools and learn how to hand your work over so it drops straight into the game.',[],[
@@ -852,8 +890,25 @@ const EXTRA={
 };
 const WATCH2={artdesign_0:[["Jan Willem Nijman: The art of screenshake",'AJdEqssNZ-U',0],["Game feel: why your death animation sucks",'pmSAG51BybY',0]]};
 Object.assign(WATCH,WATCH2);
+const WATCH3={
+ dbase_0:[["Timothy Cain (Fallout): High level design direction",'joN36JIsz8o',0]],
+ vision_0:[["Timothy Cain: Core game loops",'aDE69s3pp7M',0]],
+ vision_2:[["Mode 7: How to pitch a game",'h69s5xpZk3M',0],["Gamer2Maker: Pitch your game in 120 seconds",'Of5WsUd87wI',0]],
+ story_0:[["Los Muertos Games: Three act structure and the hero's journey",'uUoOIHMw5zw',0]],
+ story_1:[["Think Story: Writing strong characters, want vs need",'Zci-54NbeMo',0]],
+ worldb_0:[["Alex Renard: World building for video games",'FY7JSgmGGeY',0],["Timothy Cain: A world building tip",'8QmRDRbcLkg',0]],
+ worldb_1:[["GDC: Environmental narrative, telling stories without saying anything",'oXZTz3oR30A',0]],
+ writing_0:[["Final Parsec: Writing dialogue for video games",'trOLfL1Z2v0',0]],
+ writing_2:[["Learn Ink (game dialogue language) in 15 minutes",'KSRpcftVyKg',0]],
+ lead_2:[["Jonas Tyroller: Become an indie games director",'vx4PATD81cQ',0]],
+ produce_0:[["Tim Ruswick: Working on your first game? Cut it in half!",'kEgjLUTEiMc',0]],
+ produce_1:[["Indie Game Clinic: The ultimate playtest guide",'zXNRJuc48Ek',0]]
+};
+Object.assign(WATCH,WATCH3);
+
 const PATHS={
  dev:{name:'Game Developer',worlds:['setup','csharp','unity','plan1','game2d','release1','art2d','audio','design','blender','texture','rig','anim','code2','unity3d','polish','ship','summit'],req:{game2d:['plan1'],unity3d:['code2','blender']}},
+ dir:{name:'Game Director',worlds:['dbase','plan1','design','vision','story','worldb','writing','style','lead','produce','polish','ship','dsummit'],req:{plan1:['dbase'],design:['plan1'],vision:['design'],style:['writing'],lead:['style'],produce:['lead'],polish:['produce'],ship:['polish'],dsummit:['ship']}},
  art:{name:'Artist and Composer',worlds:['abase','concept','artdesign','art2d','music','sfx','style','blender','texture','rigready','asummit'],req:{art2d:['abase'],blender:['art2d'],texture:['blender'],sfx:['abase']}}
 };
 
@@ -917,7 +972,7 @@ function renderWorld(){
  const w=cur;if(!w||!P){$('world').innerHTML='';return}
  const[d,t]=wCount(w),op=wOpen(w);
  const need=reqOf(w).filter(k=>!wDone(BY[k])).map(k=>BY[k].name);
- const tr={code:'Code',art:'Art',design:'Design',sound:'Sound',ship:'Ship'}[w.track];
+ const tr={code:'Code',art:'Art',design:'Design',sound:'Sound',ship:'Ship',story:'Story'}[w.track];
  let h=`<div class="whead" style="--c:${w.c}"><span class="tag" style="background:${w.c};color:#fff">World ${num(w)} · ${tr}</span><h2 style="margin-top:10px">${w.name}</h2><p>${esc(w.about)}</p><div class="bar"><i style="width:${d/t*100}%"></i></div><div class="meta">${d} of ${t} done</div></div>`;
  if(!op)h+=`<div class="worldlock"><div><b>This world is locked.</b> Finish ${need.join(' and ')} first. If you already know this stuff, you can open it now.</div><button data-ow="${w.k}">Open it anyway</button></div>`;
  h+=w.levels.map(l=>{const o=lvOpen(l),dn=lvDone(l),c=all(l).filter(x=>isD(x.id)).length;
@@ -1950,6 +2005,44 @@ music:{name:'Game Music Academy',c:'#8e6bd8',intro:'Music theory, melodies, them
   quiz:[['Why vary the pitch of a sound a little each time?',['So it does not sound robotic when repeated','To make it shorter','To change the key','No reason'],0,'Small changes keep it natural.'],['A punchy sound needs a:',['Sharp attack','Long fade in','Quiet start','Minor key'],0,'The start of the sound gives it punch.'],['Snapping celery to make a bone crunch is:',['Foley','Dithering','A cadence','A loop'],0,'Foley is recording real objects for sound.']],
   chal:{t:'Sound pack',task:'Make a sound pack for your game: jump, hit, pick up, menu click and death.',hint:'Keep every sound short. Most game sounds are under one second.'}}
 ]},
+story:{name:'Story Academy',c:'#c0577e',intro:'Story structure, characters, worlds and game writing, for whoever owns the story.',topics:[
+ {id:'structure',name:'Story structure',learn:'Three acts, the hero\'s journey, and how story fits around gameplay.',
+  videos:[["Los Muertos Games: Three act structure and the hero's journey",'uUoOIHMw5zw',0]],
+  steps:['Write your game\'s story in 3 sentences: setup, confrontation, resolution','Find the inciting incident: the moment the adventure starts','Find the climax: the biggest fight or choice','Map a game you love onto three acts'],
+  cards:[['Three act structure','Setup, confrontation, resolution. Beginning, middle and end.'],['Inciting incident','The event that kicks off the adventure and pulls the hero in.'],['Climax','The biggest moment of the story, usually the final fight or choice.'],["Hero's journey",'A common story shape: the hero leaves home, faces trials, changes, and returns.'],['Beat','One small story moment or event.']],
+  quiz:[['The event that starts the adventure is the:',['Climax','Inciting incident','Resolution','Prologue'],1,'It pulls the hero out of normal life.'],['The three acts are:',['Setup, confrontation, resolution','Intro, credits, sequel','Easy, medium, hard','Menu, game, game over'],0,'Beginning, middle and end.'],['The final boss fight is usually the:',['Inciting incident','Climax','Setup','Theme'],1,'It is the biggest moment of the story.']],
+  chal:{t:'One page story',task:'Write your game\'s whole story on one page, in three acts.',hint:'Start with the ending. It is easier to write toward it.'}},
+ {id:'chars',name:'Characters',learn:'Want vs need, flaws, villains with reasons, and memorable voices.',
+  videos:[['Think Story: Writing strong characters, want vs need','Zci-54NbeMo',0]],
+  steps:['Write what your hero wants and what they need','Give your hero one real flaw','Give your villain a reason that makes sense to them','Describe how each character talks, in one line'],
+  cards:[['Want','What the character is chasing on the outside, like a treasure or revenge.'],['Need','What the character really needs to learn or fix inside.'],['Character arc','How a character changes from the start of the story to the end.'],['Flaw','A weakness that causes problems and makes the character feel real.'],['Motivation','The reason a character does what they do.']],
+  quiz:[['A hero chases gold but really needs to learn to trust friends. Gold is the:',['Need','Want','Flaw','Arc'],1,'The want is on the outside. The need is on the inside.'],['A good villain usually:',['Is evil for no reason','Has a reason that makes sense to them','Never talks','Is the hero'],1,'Villains with reasons are more interesting and scarier.'],['How a character changes over the story is the:',['Arc','Beat','Pillar','Theme'],0,'The character arc.']],
+  chal:{t:'Character sheets',task:'Make character sheets for your hero, villain and one helper: want, need, flaw, look and voice.',hint:'Give each one a different way of speaking, so you could tell them apart with no names.'}},
+ {id:'world',name:'Worldbuilding',learn:'A world bible, rules that never break, and lore that serves the game.',
+  videos:[['Alex Renard: World building for video games','FY7JSgmGGeY',0],['Timothy Cain: A world building tip','8QmRDRbcLkg',0]],
+  steps:['Start a world bible: places, factions, history','Write 3 rules of your world that never break','Draw a rough map','Write 3 bits of lore the player can find'],
+  cards:[['World bible','A document that holds all the facts about your world so the team stays consistent.'],['Lore','The history and background of the world.'],['Faction','A group in the world with its own goals, like a rat army or a mouse kingdom.'],['Consistency','Keeping the world\'s rules the same everywhere so it feels real.']],
+  quiz:[['Why keep a world bible?',['So everyone on the team keeps the world consistent','It is required by Steam','To make the game longer','For the credits'],0,'One place for all the facts.'],['A group in the world with its own goals is a:',['Faction','Pillar','Beat','Bark'],0,'Like a kingdom, a gang or an army.'],['Lore works best when it:',['Supports the game and the player can find it','Is a 50 page intro','Is hidden from everyone','Changes every level'],0,'Lore should serve the game.']],
+  chal:{t:'World bible',task:'Write a 2 page world bible for your game your whole team can read.',hint:'Short and clear beats long and detailed.'}},
+ {id:'env',name:'Environmental storytelling',learn:'Tell the story through the world itself: props, damage, light and what is left behind.',
+  videos:[['GDC: Environmental narrative, telling stories without saying anything','oXZTz3oR30A',0]],
+  steps:['Design a room that tells a story with no words','Use props, light and damage to show what happened','Hide 3 small details for curious players','Ask a tester what happened there, without telling them'],
+  cards:[['Environmental storytelling','Telling the story through the world: objects, damage, light, and layout.'],['Show, don\'t tell','Let players see and work things out instead of reading it.'],['Set dressing','Props placed in a scene to make it feel lived in and tell its story.'],['Landmark','A big, easy to see object that helps players find their way and remember a place.']],
+  quiz:[['A broken door, claw marks and a dropped sword tell a story. This is:',['Environmental storytelling','A cutscene','A bark','A menu'],0,'The world tells it with no words.'],['"Show, don\'t tell" means:',['Let players see it instead of reading it','Show the credits','Tell everything in text','Hide the story'],0,'Seeing is stronger than reading.'],['Props placed to make a scene feel lived in are:',['Set dressing','Seams','Pillars','Loops'],0,'Small details add up.']],
+  chal:{t:'Story room',task:'Make one room or area that tells a story with no words, and test whether players get it.',hint:'Think: what happened here 5 minutes before the player arrived?'}},
+ {id:'dialogue',name:'Writing dialogue',learn:'Short, sharp lines in each character\'s own voice, plus barks and tutorial text.',
+  videos:[['Final Parsec: Writing dialogue for video games','trOLfL1Z2v0',0]],
+  steps:['Write a 6 to 10 line scene between two characters','Cut every line in half','Write 10 enemy barks','Read everything out loud'],
+  cards:[['Bark','A short line a character shouts during gameplay, like "Over there!"'],['Voice','How a character talks: word choice, rhythm and attitude.'],['Subtext','What a character really means but does not say out loud.'],['Exposition','Information the player needs about the story or world. Keep it short.']],
+  quiz:[['An enemy shouting "Reloading!" is a:',['Bark','Cutscene','Pillar','Seam'],0,'Short lines during gameplay.'],['Game dialogue should usually be:',['Short and clear','As long as possible','All in one big wall of text','Only in cutscenes'],0,'Players want to get back to playing.'],['What a character means but does not say is:',['Subtext','Exposition','A bark','Lore'],0,'It makes dialogue feel real.']],
+  chal:{t:'Opening scene',task:'Write the opening dialogue of your game and cut it until every line earns its place.',hint:'Read it out loud. If you would not say it, a character would not either.'}},
+ {id:'branch',name:'Branching choices',learn:'Choices that matter, and the free tool Ink to write them.',
+  videos:[['Learn Ink (game dialogue language) in 15 minutes','KSRpcftVyKg',0]],
+  steps:['Install Inky (the free Ink editor)','Write a conversation with 2 choices','Make one choice change something later','Play every path to check it'],
+  cards:[['Branching dialogue','Conversations where the player picks what to say and the story changes.'],['Ink','A free scripting language for game dialogue that works with Unity.'],['Consequence','Something that changes later because of a choice the player made.'],['Flag','A saved true/false value that remembers a player\'s choice.']],
+  quiz:[['A choice only feels like it matters if:',['Something changes because of it','It has long text','It is the first line','It has no effect'],0,'Consequences make choices matter.'],['Ink is:',['A free tool for writing branching dialogue','A drawing program','A Unity physics setting','A music app'],0,'It works with Unity too.'],['A saved value that remembers a choice is a:',['Flag','Bark','Seam','Pillar'],0,'Like hasHelpedTheMiller = true.']],
+  chal:{t:'Branching scene',task:'Write a scene in Ink with at least 2 choices and 2 different endings.',hint:'Keep it small. 3 choices with real consequences beat 20 that change nothing.'}}
+]},
 design:{name:'Game Design Academy',c:'#3d7bd9',intro:'What makes games fun, how they feel, and how to actually finish them.',topics:[
  {id:'loop',name:'Core loop and fun',learn:'The main thing the player does over and over, and why it is fun.',
   videos:[['Tim Cain (co-creator of Fallout): Core game loops','aDE69s3pp7M',0]],
@@ -2018,7 +2111,7 @@ function xLessons(){const k=XA.aid,o=XS(k);
   ${t.tip?`<p class="tipbox">${esc(t.tip)}</p>`:''}${vids}
   <div style="margin-top:8px"><b>Practice steps</b> <span class="meta">(+5 XP each)</span>${t.steps.map((st,j)=>`<label class="task ${o.steps[t.id+'.'+j]?'d':''}"><input type="checkbox" data-xstep="${t.id}.${j}" ${o.steps[t.id+'.'+j]?'checked':''}><span>${esc(st)}</span><em>+5</em></label>`).join('')}</div>
   <div class="vrow"><label class="trow"><input type="checkbox" data-xseen="${t.id}" ${done?'checked':''}> I watched and understood this (+10 XP)</label></div>
-  <div class="vrow"><a class="vbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(({blender:'Blender ',pixel:'Aseprite pixel art ',music:'game music ',design:'game design '})[k]+t.name+' tutorial')}" target="_blank" rel="noopener">Find more on YouTube</a>
+  <div class="vrow"><a class="vbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(({blender:'Blender ',pixel:'Aseprite pixel art ',music:'game music ',design:'game design ',story:'game writing '})[k]+t.name+' tutorial')}" target="_blank" rel="noopener">Find more on YouTube</a>
   <button class="mini" data-xjump="cards|${t.id}">Flashcards</button><button class="mini" data-xjump="quiz|${t.id}">Quiz</button><button class="mini" data-xjump="challenges|${t.id}">Challenge</button></div></article>`}).join('')}
 function xCards(){const k=XA.aid,o=XS(k),C=XA.card,all=XCARDS[k];
  if(!C.deck.length){C.deck=XA.topic==='due'?shuffle(xDue(k)).slice(0,20):shuffle(XA.topic==='all'?all:all.filter(c=>c.topic===XA.topic));C.i=0;C.flip=false}
