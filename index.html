@@ -136,9 +136,9 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 .cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .cheat>div{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px}
 </style>
-<nav class="topnav" id="topnav" hidden><button data-go="#menu">Menu</button><b id="navtitle"></b><button id="srch2">Search</button><button id="opt2" class="cog" aria-label="Options" title="Options"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button></nav>
+<nav class="topnav" id="topnav" hidden><button data-go="#menu">Menu</button><b id="navtitle"></b><button id="srch2">Search</button><button id="opt2" class="cog" aria-label="Options" title="Options" style="order:9"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button><button class="avbtn" style="order:10" data-prof aria-label="Profile" title="Profile"><span class="av"></span></button></nav>
 <section id="menu" hidden>
- <div class="mhero"><div class="stars" id="stars" aria-hidden="true"></div><button id="opt3" class="cog cogfix" aria-label="Options" title="Options"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button><div class="wrap">
+ <div class="mhero"><div class="stars" id="stars" aria-hidden="true"></div><div class="corner"><button class="avbtn" data-prof aria-label="Profile" title="Profile"><span class="av"></span></button><button id="opt3" class="cog" aria-label="Options" title="Options"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg></button></div><div class="wrap">
   <div><h1 class="logo" id="logo">Dev Quest</h1><p>Everything you need to make your own 2D and 3D games, one level at a time.</p><button class="msearch" id="msearch"><span>Search everything…</span><kbd>/</kbd></button></div>
   <div class="mme"><div class="badge"><div><small>LEVEL</small><b id="mlv">1</b></div></div><div><div class="rank" id="mrank">Rookie</div><div class="meta" id="mxp"></div></div></div>
  </div></div>
@@ -163,6 +163,17 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
  </div></div>
  <div class="wrap acbody" id="acbody"></div>
 </section>
+<div class="pmenu" id="pmenu" role="dialog" aria-label="Profile">
+ <div class="phead"><span class="avbtn"><span class="av"></span></span><div><b id="pname"></b><span id="pmail"></span></div></div>
+ <div class="meta" id="pinfo" style="margin:0"></div>
+ <h4>Name your teammate sees</h4>
+ <div class="tyrow"><input class="fld" id="pnick" maxlength="30" placeholder="Your name"><button class="go" id="pnsave">Save</button></div>
+ <h4>Profile</h4>
+ <div class="plist"><button data-pgo="#stats">My stats and badges</button><button data-pgo="#quest" id="pchg">Change my learning path</button><button id="popts">Options</button></div>
+ <h4>Account</h4>
+ <div class="plist"><button id="pswitch">Switch to another Google account</button><button id="pout" class="danger">Sign out</button></div>
+ <p class="meta" style="margin:10px 0 0">Your progress is saved online to your Google account, so signing out won't lose anything.</p>
+</div>
 <section id="studio" hidden>
  <div class="achead"><div class="wrap"><h1>Game Studio</h1><p>Build your real game step by step, and trade jobs with your teammate.</p><div class="stats" id="gstats"></div><nav class="actabs" id="gtabs"></nav></div></div>
  <div class="wrap acbody" id="gbody"></div>
@@ -199,7 +210,7 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
     <button class="go" id="nxtgo">Go</button>
    </div>
    <div class="meta" id="saved">Loading your progress…</div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button id="inst" style="display:none;flex:1">Install app</button><button id="opt" class="mini" hidden>Options</button><button id="imp" class="mini">Import progress</button><button id="out" class="mini">Sign out</button></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button id="inst" style="display:none;flex:1">Install app</button><button id="opt" class="mini" hidden>Options</button><button id="imp" class="mini">Import progress</button><button id="out" class="mini" hidden>Sign out</button></div>
   </div>
  </div>
 </header>
@@ -369,7 +380,19 @@ pre.code{background:#161b22;color:#e6edf3;border-radius:12px;padding:16px;overfl
 .mhero{position:relative;overflow:hidden;padding-top:64px}
 .topnav button.cog,.cog{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:transparent;color:var(--hero-ink);border:2px solid color-mix(in srgb,var(--hero-ink) 45%,transparent)}
 .cog svg{transition:transform .4s}.cog:hover svg,.cog:focus-visible svg{transform:rotate(90deg)}
-.cogfix{position:absolute;top:12px;right:clamp(16px,4vw,32px);z-index:3}.mhero .wrap{position:relative;z-index:1}
+.corner{position:absolute;top:12px;right:clamp(16px,4vw,32px);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px}
+.mhero{padding-top:118px}
+.avbtn{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:var(--gold);overflow:hidden;flex:none}
+.topnav button.avbtn{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--gold);border:2px solid var(--gold)}
+.avbtn:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.av{width:100%;height:100%;display:grid;place-items:center;font:700 19px var(--hfont);color:#1b2a29;background-size:cover;background-position:center}
+.pmenu{position:fixed;top:64px;right:clamp(8px,4vw,32px);z-index:40;width:min(340px,calc(100vw - 16px));background:var(--panel);color:var(--ink);border:3px solid var(--gold);border-radius:18px;box-shadow:0 10px 30px rgb(0 0 0/.35);padding:16px;display:none}
+.pmenu.show{display:block;animation:cpop .25s ease-out}
+.phead{display:flex;gap:12px;align-items:center;margin-bottom:12px}.phead .avbtn{width:58px;height:58px;cursor:default}.phead .av{font-size:26px}
+.phead b{display:block;font-size:18px}.phead span{color:var(--mute);font-size:14px;word-break:break-all}
+.pmenu h4{margin:14px 0 6px;font-size:14px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.plist{display:grid;gap:6px}.plist button{text-align:left;border-width:2px;border-color:var(--line);font-weight:700}
+.plist button.danger{border-color:var(--hot);color:var(--hot-ink)}.mhero .wrap{position:relative;z-index:1}
 .stars{position:absolute;inset:0;pointer-events:none}
 .stars i{position:absolute;width:6px;height:6px;background:var(--gold);opacity:0;animation:twk 4s infinite;box-shadow:0 0 10px var(--gold)}
 @keyframes twk{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:.85;transform:translateY(-16px)}}
@@ -700,7 +723,7 @@ const PER=200;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let S={done:{},notes:{},open:{},path:null,vpos:{}};
-const norm=d=>({done:{...(d&&d.done||{})},notes:{...(d&&d.notes||{})},open:{...(d&&d.open||{})},path:(d&&PATHS[d.path])?d.path:null,opts:(d&&d.opts&&typeof d.opts==='object')?{...d.opts}:undefined,vpos:(d&&d.vpos&&typeof d.vpos==='object')?{...d.vpos}:{},acad:(d&&d.acad&&typeof d.acad==='object')?JSON.parse(JSON.stringify(d.acad)):{},days:(d&&d.days&&typeof d.days==='object')?{...d.days}:{},lastXp:(d&&typeof d.lastXp==='number')?d.lastXp:undefined,lastP:d&&d.lastP!==undefined?d.lastP:undefined,badges:(d&&d.badges&&typeof d.badges==='object')?{...d.badges}:undefined,goal:(d&&Number(d.goal))||undefined});
+const norm=d=>({nick:(d&&typeof d.nick==='string'&&d.nick)||undefined,done:{...(d&&d.done||{})},notes:{...(d&&d.notes||{})},open:{...(d&&d.open||{})},path:(d&&PATHS[d.path])?d.path:null,opts:(d&&d.opts&&typeof d.opts==='object')?{...d.opts}:undefined,vpos:(d&&d.vpos&&typeof d.vpos==='object')?{...d.vpos}:{},acad:(d&&d.acad&&typeof d.acad==='object')?JSON.parse(JSON.stringify(d.acad)):{},days:(d&&d.days&&typeof d.days==='object')?{...d.days}:{},lastXp:(d&&typeof d.lastXp==='number')?d.lastXp:undefined,lastP:d&&d.lastP!==undefined?d.lastP:undefined,badges:(d&&d.badges&&typeof d.badges==='object')?{...d.badges}:undefined,goal:(d&&Number(d.goal))||undefined});
 try{const s=JSON.parse(localStorage.getItem('devquest')||'null');if(s&&s.done)S=norm(s)}catch(e){}
 
 // the active path: picked, or Game Developer for anyone with progress from before paths existed
@@ -811,7 +834,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('pdlg').classL
 
 
 // ---------- online saving (Firebase) ----------
-let TEAM={},ME=null,MYNAME='',teamRef=null,ref=null,ready=false,dirty=false,busy=false,st,FB=null;
+let GUSER=null,TEAM={},ME=null,MYNAME='',teamRef=null,ref=null,ready=false,dirty=false,busy=false,st,FB=null;
 const status=s=>$('saved').textContent=s;
 const gate=(msg,btn)=>{$('gate').hidden=false;$('gmsg').textContent=msg;$('gin').hidden=!btn};
 
@@ -845,19 +868,24 @@ function push(){if(!ready||!ref||!dirty)return;if(busy){st=setTimeout(push,500);
  const app=A.initializeApp(cfg),auth=AU.getAuth(app),db=FS.getFirestore(app);
  FB={setDoc:FS.setDoc};
  $('gin').onclick=async()=>{const pr=new AU.GoogleAuthProvider();try{await AU.signInWithPopup(auth,pr)}catch(e){if(e.code==='auth/popup-blocked')AU.signInWithRedirect(auth,pr);else gate('Sign-in didn\'t work: '+(e.code||e.message),true)}};
- $('out').onclick=()=>AU.signOut(auth).then(()=>location.reload());
+ const clearLocal=()=>{try{localStorage.removeItem('devquest');localStorage.removeItem('dq-owner')}catch(e){}};
+ $('out').onclick=()=>AU.signOut(auth).then(()=>{clearLocal();location.reload()});
+ $('pout').onclick=()=>{if(confirm('Sign out of Dev Quest?'))$('out').click()};
+ $('pswitch').onclick=async()=>{const pr=new AU.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});const was=ME;try{const r=await AU.signInWithPopup(auth,pr);if(r.user&&r.user.uid!==was){clearLocal();location.reload()}else toast('Same account','You picked the account you were already using.',false)}catch(e){if(e.code==='auth/popup-blocked')AU.signInWithRedirect(auth,pr);else if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')toast('Could not switch',e.code||'Try again.',false)}};
  let unsub=[];
  AU.onAuthStateChanged(auth,user=>{
   unsub.forEach(f=>f());unsub=[];ready=false;
   if(!user){gate('Sign in to see your quest and your team.',true);return}
   $('gate').hidden=true;
-  ME=user.uid;MYNAME=user.displayName||(user.email||'').split('@')[0]||'Teammate';
+  ME=user.uid;MYNAME=user.displayName||(user.email||'').split('@')[0]||'Teammate';GUSER={name:MYNAME,email:user.email||'',photo:user.photoURL||''};
+  try{const own=localStorage.getItem('dq-owner');if(own&&own!==ME){S=norm({});dirty=false;localStorage.removeItem('devquest')}localStorage.setItem('dq-owner',ME)}catch(e){}
+  renderProfile();
   ref=FS.doc(db,'users',ME);teamRef=FS.doc(db,'team',ME);
   const denied=e=>{if(e&&e.code==='permission-denied')gate(`${user.email} isn't on the team list. Ask the owner to add it in the Firebase rules.`,false);else status('Saved on this device for now')};
   unsub.push(FS.onSnapshot(FS.collection(db,'team'),q=>{const t={};q.forEach(d=>{t[d.id]=d.data()});TEAM=t;renderTeam();if(!document.activeElement.matches('textarea,input'))keepY(()=>renderWorld())},denied));
   unsub.push(FS.onSnapshot(ref,s=>{
    if(!ready){ready=true;
-    if(s.exists()){const loc=S;S=norm(s.data());if(dirty){Object.assign(S.done,loc.done);if(loc.path)S.path=loc.path;push()}else pushTeam()}
+    if(s.exists()){const loc=S;S=norm(s.data());if(S.nick)MYNAME=S.nick;renderProfile();if(dirty){Object.assign(S.done,loc.done);if(loc.path)S.path=loc.path;push()}else pushTeam()}
     else if(Object.keys(S.done).length||S.path){dirty=true;push()}
     try{localStorage.setItem('devquest',JSON.stringify(S))}catch(e){}
     status('Progress saved online');keepY(render);return}
@@ -2387,6 +2415,25 @@ $('ogoal').onchange=()=>{S.goal=Number($('ogoal').value);save();renderHome();ren
 // extra synth fallbacks for the new sounds (used only if the files fail to load)
 Object.assign(SFX,{right:()=>{tone(880,0,.08,'square',.08);tone(1320,.06,.16,'square',.08)},wrong:()=>{tone(220,0,.18,'sawtooth',.06);tone(180,.1,.2,'sawtooth',.06)},flip:()=>tone(1200,0,.04,'triangle',.08),match:()=>[784,1047,1319].forEach((f,i)=>tone(f,i*.06,.14,'square',.07)),badge:()=>[1047,1319,1568,2093].forEach((f,i)=>tone(f,i*.08,.3,'triangle',.1)),whoosh:()=>tone(300,0,.12,'sine',.05)});
 
+// ---------- profile menu ----------
+function renderProfile(){
+ const u=GUSER||{name:'Not signed in',email:'',photo:''},nm=MYNAME||u.name;
+ document.querySelectorAll('.av').forEach(a=>{if(u.photo){a.style.backgroundImage=`url("${u.photo.replace(/"/g,'')}")`;a.textContent=''}else{a.style.backgroundImage='';a.textContent=(nm||'?').trim().charAt(0).toUpperCase()}});
+ $('pname').textContent=nm;$('pmail').textContent=u.email?u.email+' (Google)':'';
+ const k=typeof pathKey==='function'?pathKey():null;$('pinfo').textContent=k&&PATHS[k]?`Path: ${PATHS[k].name}`:'No learning path picked yet';
+ if(document.activeElement!==$('pnick'))$('pnick').value=S.nick||'';$('pnick').placeholder=u.name;
+}
+function closeProf(){$('pmenu').classList.remove('show')}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-prof]')){renderProfile();$('pmenu').classList.toggle('show');return}
+ if($('pmenu').classList.contains('show')&&!e.target.closest('#pmenu'))closeProf();
+ const g=e.target.closest('[data-pgo]');if(g){closeProf();go(g.dataset.pgo);if(g.id==='pchg')setTimeout(()=>{const c=$('chg');c&&c.click()},150)}
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProf()});
+$('popts').onclick=()=>{closeProf();$('opt').click()};
+$('pnsave').onclick=()=>{const v=$('pnick').value.trim().slice(0,30);S.nick=v||undefined;MYNAME=v||(GUSER?GUSER.name:'Teammate');save();try{pushTeam()}catch(e){}if(teamRef)FB.setDoc(teamRef,{name:MYNAME},{merge:true}).catch(()=>{});renderProfile();renderTeam();toast('Name saved',`Your teammate now sees you as ${MYNAME}.`,false)};
+$('pnick').onkeydown=e=>{if(e.key==='Enter')$('pnsave').click()};
+renderProfile();
 setPath();
 $('opt3').onclick=()=>$('opt').click();$('opt2').onclick=()=>$('opt').click();
 route();
