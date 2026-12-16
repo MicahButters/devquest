@@ -893,6 +893,18 @@ kbd{font:700 13px ui-monospace,monospace;border:1px solid currentColor;border-ra
 .moon{box-shadow:0 0 60px 10px color-mix(in srgb,var(--gold) 40%,transparent),0 0 140px 40px color-mix(in srgb,var(--gold) 14%,transparent)!important}
 .cloud{background:color-mix(in srgb,var(--hero-ink) 10%,transparent)!important;filter:blur(1px)}
 </style>
+<style>
+.stbar .hic svg.fl{transform-origin:50% 90%}
+.stbar.ft0 .hic svg{filter:drop-shadow(0 0 2px rgb(255 60 30/.5))}
+.stbar.ft1 .hic svg{filter:drop-shadow(0 0 4px rgb(255 60 30/.7));animation:flk 2.4s ease-in-out infinite}
+.stbar.ft2 .hic{box-shadow:0 0 0 1px rgb(255 70 30/.6),0 0 16px rgb(255 60 30/.55)}.stbar.ft2 .hic svg{filter:drop-shadow(0 0 6px rgb(255 80 30/.85));animation:flk 1.6s ease-in-out infinite}
+.stbar.ft3 .hic{background:radial-gradient(circle at 50% 70%,#5a1a0a,#1e0b0b);box-shadow:0 0 0 1.5px #ffb020,0 0 22px rgb(255 120 30/.8),0 0 40px rgb(80 180 255/.35)}.stbar.ft3 .hic svg{filter:drop-shadow(0 0 8px rgb(255 140 40/.95)) drop-shadow(0 0 3px rgb(120 200 255/.8));animation:flk 1s ease-in-out infinite}
+.stbar.ft3{border-color:#ffb020;box-shadow:0 0 0 1px rgb(255 176 32/.4),0 0 24px -6px rgb(255 120 30/.7),0 8px 22px -10px rgb(0 0 0/.6)}
+.fl-sp circle{fill:#ffe08a;animation:flsp 1.4s ease-out infinite}.fl-sp circle:nth-child(2){animation-delay:.5s}.fl-sp circle:nth-child(3){animation-delay:.9s}.fl-sp circle:nth-child(4){animation-delay:.3s}
+@keyframes flk{0%,100%{transform:scale(1,1)}30%{transform:scale(.96,1.05)}60%{transform:scale(1.03,.97)}}
+@keyframes flsp{0%{opacity:0;transform:translateY(3px)}30%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.stbar .hic svg,.fl-sp circle{animation:none!important}}
+</style>
 <script type="module">
 {
 const C={code:'#2a9d8f',art:'#ff6b4a',design:'#e8b23a',sound:'#8e6bd8',ship:'#3d7bd9',story:'#c0577e'};
@@ -2880,7 +2892,7 @@ function floatXP(n){if(!FPT||!n)return;const d=document.createElement('div');d.c
 function renderHome(){
  if(!S.badges&&P)try{checkBadges()}catch(e){}
  const st=streak(),td=todayXP(),g=goal(),n=P?nextUp():null;
- $('streakbox').innerHTML=`<div class="hbar stbar ${st?'':'cold'} ${st&&!td?'warn':''}" title="${st&&!td?`Do one task today to keep your ${st} day streak!`:st?'Keep it going every day':'Do one task to start a streak'}"><span class="hic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><defs><linearGradient id="flR" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b5121b"/><stop offset=".6" stop-color="#e8261f"/><stop offset="1" stop-color="#ff5a36"/></linearGradient><linearGradient id="flY" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffd23f"/></linearGradient></defs><path fill="url(#flR)" d="M12 1.5c.6 3.2 3.3 4.9 4.9 7.6 1.9 3.1 1.6 7.4-1 10-2.2 2.2-5.6 2.7-8.3 1.3C4.3 18.8 3 15 4.4 11.7c.7-1.6 2-2.8 2.9-4.3.3 1.4.9 2.6 2 3.4.1-3.6 1.1-6.6 2.7-9.3z"/><path fill="url(#flY)" d="M12.3 11c.4 1.8 2.3 2.9 2.6 4.8.4 2.1-1.1 4.2-3.2 4.3-2.2.2-4-1.7-3.7-3.9.2-1.4 1.2-2.4 1.9-3.5.2.8.6 1.4 1.3 1.8-.1-1.3.4-2.4 1.1-3.5z"/></svg></span><div class="hbm"><div class="hbt"><b>${st} day streak</b><span class="hbn">${td>=g?'Goal hit! ':''}Today ${td} / ${g} XP</span></div><div class="hbtrack"><i style="width:${Math.min(100,td/g*100)}%"></i></div></div></div>`;
+ $('streakbox').innerHTML=`<div class="hbar stbar ft${flameTier(st)} ${st?'':'cold'} ${st&&!td?'warn':''}" title="${flameTip(st,td)}"><span class="hic" aria-hidden="true">${flameSVG(st)}</span><div class="hbm"><div class="hbt"><b>${st} day streak</b><span class="hbn">${td>=g?'Goal hit! ':''}Today ${td} / ${g} XP</span></div><div class="hbtrack"><i style="width:${Math.min(100,td/g*100)}%"></i></div></div></div>`;
  $('mcont').innerHTML=`<div class="cont"><div style="flex:1 1 240px"><small>CONTINUE WHERE YOU LEFT OFF</small><h3>${n?esc(n.w.name)+', level '+(n.l.li+1):P?'Your path is complete!':'Pick your path to start'}</h3><p class="meta" style="margin:4px 0 0">${n?esc(n.it.t):''}</p></div><button class="go" data-cont>${n?'Continue':'Open Learner Path'}</button></div>`;
  const b=S.badges||{};$('mst').textContent=`${BADGES.filter(B=>b[B[0]]).length}/${BADGES.length} badges · best streak ${bestStreak()} days`;
 }
@@ -3448,6 +3460,17 @@ function layoutRoad(){const sv=$('vroad'),low=sv&&sv.parentElement,cas=document.
  sv.innerHTML=`<defs><radialGradient id="vrLit"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient><linearGradient id="vrWorn" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
  <path class="vr-edge" d="${poly(Le,Re)}"/><path class="vr-road" d="${poly(Lf,Rt)}"/><g class="vr-cob">${cob}</g>${lamps}${items.map(i=>i[1]).join('')}`}
 addEventListener('resize',()=>{clearTimeout(layoutRoad.t);layoutRoad.t=setTimeout(layoutRoad,120)});
+
+// ---------- streak flame grows with the streak ----------
+const flameTier=n=>n>30?3:n>15?2:n>5?1:0;
+function flameTip(st,td){const t=flameTier(st),next=[6,16,31][t],name=['Small flame','Flame','Big flame','Max flame!'][t];
+ return `${name}${t<3?` · bigger flame at ${next} days`:''}${st&&!td?` · Do one task today to keep your ${st} day streak!`:!st?' · Do one task to start a streak':''}`}
+function flameSVG(st){const t=flameTier(st),sz=[18,24,30,34][t];
+ const core=t===3?`<linearGradient id="flY${t}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4fc3ff"/><stop offset=".55" stop-color="#e8f7ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>`:`<linearGradient id="flY${t}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffd23f"/></linearGradient>`;
+ const outer=t===3?`<linearGradient id="flR${t}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c0101a"/><stop offset=".5" stop-color="#ff3b1f"/><stop offset="1" stop-color="#ffb020"/></linearGradient>`:`<linearGradient id="flR${t}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b5121b"/><stop offset=".6" stop-color="#e8261f"/><stop offset="1" stop-color="#ff5a36"/></linearGradient>`;
+ const side=t>=2?`<path fill="url(#flR${t})" opacity=".85" d="M5.2 9.5c-1.9 2-2.6 5-1.4 7.6.6 1.3 1.6 2.3 2.8 3-1.2-2.3-1.3-5.2-.2-7.6.3-.7.7-1.3.9-2-1 .2-1.7-.2-2.1-1zM18.9 9.6c.5 1-.1 1.9-.7 2.6 1 2.3.8 5.2-.6 7.4 1.3-.7 2.3-1.8 2.8-3.2 1-2.5.3-5.1-1.5-6.8z"/>`:'';
+ const sparks=t===3?'<g class="fl-sp"><circle cx="6" cy="4" r=".9"/><circle cx="18.5" cy="3" r=".7"/><circle cx="16" cy="6.5" r=".6"/><circle cx="8.5" cy="1.8" r=".6"/></g>':'';
+ return `<svg class="fl" viewBox="0 0 24 24" width="${sz}" height="${sz}"><defs>${outer}${core}</defs>${side}<path fill="url(#flR${t})" d="M12 1.5c.6 3.2 3.3 4.9 4.9 7.6 1.9 3.1 1.6 7.4-1 10-2.2 2.2-5.6 2.7-8.3 1.3C4.3 18.8 3 15 4.4 11.7c.7-1.6 2-2.8 2.9-4.3.3 1.4.9 2.6 2 3.4.1-3.6 1.1-6.6 2.7-9.3z"/><path fill="url(#flY${t})" d="M12.3 11c.4 1.8 2.3 2.9 2.6 4.8.4 2.1-1.1 4.2-3.2 4.3-2.2.2-4-1.7-3.7-3.9.2-1.4 1.2-2.4 1.9-3.5.2.8.6 1.4 1.3 1.8-.1-1.3.4-2.4 1.1-3.5z"/>${sparks}</svg>`}
 
 // ---------- Google Drive: team shared folder for big files ----------
 function driveURL(){const mine=TEAM[ME]&&TEAM[ME].drive;if(mine)return mine;for(const id of Object.keys(TEAM)){if(TEAM[id].drive)return TEAM[id].drive}return ''}
